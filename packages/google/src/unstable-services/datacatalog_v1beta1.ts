@@ -115,6 +115,15 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** Timestamps about this resource according to a particular system. */
+export interface GoogleCloudDatacatalogV1beta1SystemTimestamps {
+  /** The creation time of the resource within the given system. */
+  createTime?: string | undefined;
+  /** The last-modified time of the resource within the given system. */
+  updateTime?: string | undefined;
+  /** Output only. The expiration time of the resource within the given system. Currently only apllicable to BigQuery resources. */
+  expireTime?: string | undefined;
+}
 export type GoogleCloudDatacatalogV1beta1TaxonomyServiceNameEnum =
   | "MANAGING_SYSTEM_UNSPECIFIED"
   | "MANAGING_SYSTEM_DATAPLEX"
@@ -132,33 +141,24 @@ export type GoogleCloudDatacatalogV1beta1TaxonomyActivatedPolicyTypesItemEnum =
 export type GoogleCloudDatacatalogV1beta1TaxonomyActivatedPolicyTypesItemEnumList = Array<
   GoogleCloudDatacatalogV1beta1TaxonomyActivatedPolicyTypesItemEnum | (string & {})
 >;
-/** Timestamps about this resource according to a particular system. */
-export interface GoogleCloudDatacatalogV1beta1SystemTimestamps {
-  /** The last-modified time of the resource within the given system. */
-  updateTime?: string | undefined;
-  /** The creation time of the resource within the given system. */
-  createTime?: string | undefined;
-  /** Output only. The expiration time of the resource within the given system. Currently only apllicable to BigQuery resources. */
-  expireTime?: string | undefined;
-}
 /** A taxonomy is a collection of policy tags that classify data along a common axis. For instance a data *sensitivity* taxonomy could contain policy tags denoting PII such as age, zipcode, and SSN. A data *origin* taxonomy could contain policy tags to distinguish user data, employee data, partner data, public data. */
 export interface GoogleCloudDatacatalogV1beta1Taxonomy {
-  /** Output only. Identity of the service which owns the Taxonomy. This field is only populated when the taxonomy is created by a Google Cloud service. Currently only 'DATAPLEX' is supported. */
-  service?: GoogleCloudDatacatalogV1beta1TaxonomyService | undefined;
-  /** Optional. A list of policy types that are activated for this taxonomy. If not set, defaults to an empty list. */
-  activatedPolicyTypes?:
-    | GoogleCloudDatacatalogV1beta1TaxonomyActivatedPolicyTypesItemEnumList
-    | undefined;
   /** Output only. Timestamps about this taxonomy. Only create_time and update_time are used. */
   taxonomyTimestamps?: GoogleCloudDatacatalogV1beta1SystemTimestamps | undefined;
   /** Required. User defined name of this taxonomy. It must: contain only unicode letters, numbers, underscores, dashes and spaces; not start or end with spaces; and be at most 200 bytes long when encoded in UTF-8. The taxonomy display name must be unique within an organization. */
   displayName?: string | undefined;
   /** Optional. Description of this taxonomy. It must: contain only unicode characters, tabs, newlines, carriage returns and page breaks; and be at most 2000 bytes long when encoded in UTF-8. If not set, defaults to an empty description. */
   description?: string | undefined;
+  /** Output only. Identity of the service which owns the Taxonomy. This field is only populated when the taxonomy is created by a Google Cloud service. Currently only 'DATAPLEX' is supported. */
+  service?: GoogleCloudDatacatalogV1beta1TaxonomyService | undefined;
   /** Output only. Number of policy tags contained in this taxonomy. */
   policyTagCount?: number | undefined;
   /** Identifier. Resource name of this taxonomy, whose format is: "projects/{project_number}/locations/{location_id}/taxonomies/{id}". */
   name?: string | undefined;
+  /** Optional. A list of policy types that are activated for this taxonomy. If not set, defaults to an empty list. */
+  activatedPolicyTypes?:
+    | GoogleCloudDatacatalogV1beta1TaxonomyActivatedPolicyTypesItemEnumList
+    | undefined;
 }
 export interface CreateProjectsLocationsTaxonomiesRequest extends GoogleCloudDatacatalogV1beta1Taxonomy {
   /** Selector specifying which fields to include in a partial response. */
@@ -169,16 +169,16 @@ export interface CreateProjectsLocationsTaxonomiesRequest extends GoogleCloudDat
 export type StringList = Array<string>;
 /** Denotes one policy tag in a taxonomy (e.g. ssn). Policy Tags can be defined in a hierarchy. For example, consider the following hierarchy: Geolocation -> (LatLong, City, ZipCode). PolicyTag "Geolocation" contains three child policy tags: "LatLong", "City", and "ZipCode". */
 export interface GoogleCloudDatacatalogV1beta1PolicyTag {
-  /** Output only. Resource names of child policy tags of this policy tag. */
-  childPolicyTags?: StringList | undefined;
-  /** Resource name of this policy tag's parent policy tag (e.g. for the "LatLong" policy tag in the example above, this field contains the resource name of the "Geolocation" policy tag). If empty, it means this policy tag is a top level policy tag (e.g. this field is empty for the "Geolocation" policy tag in the example above). If not set, defaults to an empty string. */
-  parentPolicyTag?: string | undefined;
-  /** Required. User defined name of this policy tag. It must: be unique within the parent taxonomy; contain only unicode letters, numbers, underscores, dashes and spaces; not start or end with spaces; and be at most 200 bytes long when encoded in UTF-8. */
-  displayName?: string | undefined;
-  /** Description of this policy tag. It must: contain only unicode characters, tabs, newlines, carriage returns and page breaks; and be at most 2000 bytes long when encoded in UTF-8. If not set, defaults to an empty description. If not set, defaults to an empty description. */
-  description?: string | undefined;
   /** Identifier. Resource name of this policy tag, whose format is: "projects/{project_number}/locations/{location_id}/taxonomies/{taxonomy_id}/policyTags/{id}". */
   name?: string | undefined;
+  /** Required. User defined name of this policy tag. It must: be unique within the parent taxonomy; contain only unicode letters, numbers, underscores, dashes and spaces; not start or end with spaces; and be at most 200 bytes long when encoded in UTF-8. */
+  displayName?: string | undefined;
+  /** Output only. Resource names of child policy tags of this policy tag. */
+  childPolicyTags?: StringList | undefined;
+  /** Description of this policy tag. It must: contain only unicode characters, tabs, newlines, carriage returns and page breaks; and be at most 2000 bytes long when encoded in UTF-8. If not set, defaults to an empty description. If not set, defaults to an empty description. */
+  description?: string | undefined;
+  /** Resource name of this policy tag's parent policy tag (e.g. for the "LatLong" policy tag in the example above, this field contains the resource name of the "Geolocation" policy tag). If empty, it means this policy tag is a top level policy tag (e.g. this field is empty for the "Geolocation" policy tag in the example above). If not set, defaults to an empty string. */
+  parentPolicyTag?: string | undefined;
 }
 export interface CreateProjectsLocationsTaxonomiesPolicyTagsRequest extends GoogleCloudDatacatalogV1beta1PolicyTag {
   /** Selector specifying which fields to include in a partial response. */
@@ -210,18 +210,12 @@ export interface ExportProjectsLocationsTaxonomiesRequest {
   /** Export taxonomies as serialized taxonomies. */
   serializedTaxonomies?: boolean | undefined;
 }
-export type GoogleCloudDatacatalogV1beta1SerializedTaxonomyActivatedPolicyTypesItemEnum =
-  | "POLICY_TYPE_UNSPECIFIED"
-  | "FINE_GRAINED_ACCESS_CONTROL";
-export type GoogleCloudDatacatalogV1beta1SerializedTaxonomyActivatedPolicyTypesItemEnumList = Array<
-  GoogleCloudDatacatalogV1beta1SerializedTaxonomyActivatedPolicyTypesItemEnum | (string & {})
->;
 /** Message representing one policy tag when exported as a nested proto. */
 export interface GoogleCloudDatacatalogV1beta1SerializedPolicyTag {
-  /** Children of the policy tag if any. */
-  childPolicyTags?: GoogleCloudDatacatalogV1beta1SerializedPolicyTagList | undefined;
   /** Required. Display name of the policy tag. Max 200 bytes when encoded in UTF-8. */
   displayName?: string | undefined;
+  /** Children of the policy tag if any. */
+  childPolicyTags?: GoogleCloudDatacatalogV1beta1SerializedPolicyTagList | undefined;
   /** Description of the serialized policy tag. The length of the description is limited to 2000 bytes when encoded in UTF-8. If not set, defaults to an empty description. */
   description?: string | undefined;
   /** Resource name of the policy tag. This field will be ignored when calling ImportTaxonomies. */
@@ -229,18 +223,24 @@ export interface GoogleCloudDatacatalogV1beta1SerializedPolicyTag {
 }
 export type GoogleCloudDatacatalogV1beta1SerializedPolicyTagList =
   Array<GoogleCloudDatacatalogV1beta1SerializedPolicyTag>;
+export type GoogleCloudDatacatalogV1beta1SerializedTaxonomyActivatedPolicyTypesItemEnum =
+  | "POLICY_TYPE_UNSPECIFIED"
+  | "FINE_GRAINED_ACCESS_CONTROL";
+export type GoogleCloudDatacatalogV1beta1SerializedTaxonomyActivatedPolicyTypesItemEnumList = Array<
+  GoogleCloudDatacatalogV1beta1SerializedTaxonomyActivatedPolicyTypesItemEnum | (string & {})
+>;
 /** Message capturing a taxonomy and its policy tag hierarchy as a nested proto. Used for taxonomy import/export and mutation. */
 export interface GoogleCloudDatacatalogV1beta1SerializedTaxonomy {
-  /** Required. Display name of the taxonomy. Max 200 bytes when encoded in UTF-8. */
-  displayName?: string | undefined;
   /** Description of the serialized taxonomy. The length of the description is limited to 2000 bytes when encoded in UTF-8. If not set, defaults to an empty description. */
   description?: string | undefined;
+  /** Top level policy tags associated with the taxonomy if any. */
+  policyTags?: GoogleCloudDatacatalogV1beta1SerializedPolicyTagList | undefined;
   /** A list of policy types that are activated for a taxonomy. */
   activatedPolicyTypes?:
     | GoogleCloudDatacatalogV1beta1SerializedTaxonomyActivatedPolicyTypesItemEnumList
     | undefined;
-  /** Top level policy tags associated with the taxonomy if any. */
-  policyTags?: GoogleCloudDatacatalogV1beta1SerializedPolicyTagList | undefined;
+  /** Required. Display name of the taxonomy. Max 200 bytes when encoded in UTF-8. */
+  displayName?: string | undefined;
 }
 export type GoogleCloudDatacatalogV1beta1SerializedTaxonomyList =
   Array<GoogleCloudDatacatalogV1beta1SerializedTaxonomy>;
@@ -269,10 +269,10 @@ export interface GetIamPolicyProjectsLocationsTaxonomiesRequest extends GetIamPo
 export interface Expr {
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
 }
@@ -280,20 +280,20 @@ export interface Expr {
 export interface Binding {
   /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
   role?: string | undefined;
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
   /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
   members?: StringList | undefined;
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
 }
 export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsTaxonomiesPolicyTagsRequest extends GetIamPolicyRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -339,12 +339,12 @@ export interface GoogleCloudDatacatalogV1beta1ImportTaxonomiesResponse {
 export interface ListProjectsLocationsTaxonomiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The next_page_token value returned from a previous list request, if any. If not set, defaults to an empty string. */
-  pageToken?: string | undefined;
   /** Required. Resource name of the project to list the taxonomies of. */
   parent: string;
   /** Supported field for filter is 'service' and value is 'dataplex'. Eg: service=dataplex. */
   filter?: string | undefined;
+  /** The next_page_token value returned from a previous list request, if any. If not set, defaults to an empty string. */
+  pageToken?: string | undefined;
   /** The maximum number of items to return. Must be a value between 1 and 1000. If not set, defaults to 50. */
   pageSize?: number | undefined;
 }
@@ -358,21 +358,21 @@ export interface GoogleCloudDatacatalogV1beta1ListTaxonomiesResponse {
 export interface ListProjectsLocationsTaxonomiesPolicyTagsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Resource name of the taxonomy to list the policy tags of. */
+  parent: string;
   /** The next_page_token value returned from a previous List request, if any. If not set, defaults to an empty string. */
   pageToken?: string | undefined;
   /** The maximum number of items to return. Must be a value between 1 and 1000. If not set, defaults to 50. */
   pageSize?: number | undefined;
-  /** Required. Resource name of the taxonomy to list the policy tags of. */
-  parent: string;
 }
 export type GoogleCloudDatacatalogV1beta1PolicyTagList =
   Array<GoogleCloudDatacatalogV1beta1PolicyTag>;
 /** Response message for ListPolicyTags. */
 export interface GoogleCloudDatacatalogV1beta1ListPolicyTagsResponse {
-  /** The policy tags that are in the requested taxonomy. */
-  policyTags?: GoogleCloudDatacatalogV1beta1PolicyTagList | undefined;
   /** Token used to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** The policy tags that are in the requested taxonomy. */
+  policyTags?: GoogleCloudDatacatalogV1beta1PolicyTagList | undefined;
 }
 export interface PatchProjectsLocationsTaxonomiesRequest extends Omit<
   GoogleCloudDatacatalogV1beta1Taxonomy,
@@ -968,9 +968,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -995,9 +995,9 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1011,8 +1011,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          policyTags: S.optional(__S(49, __c6, 1)),
           nextPageToken: S.optional(S.String),
+          policyTags: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogV1beta1ListPolicyTagsResponse" });
   }
@@ -1184,28 +1184,28 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          expireTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDatacatalogV1beta1SystemTimestamps" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           identity: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogV1beta1TaxonomyService" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          expireTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDatacatalogV1beta1SystemTimestamps" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(__S(128, __c16, 0)),
-          activatedPolicyTypes: S.optional(__S(136, __c17, 0)),
-          taxonomyTimestamps: S.optional(__S(129, __c16, 1)),
+          taxonomyTimestamps: S.optional(__S(128, __c16, 0)),
           displayName: S.optional(S.String),
           description: S.optional(S.String),
+          service: S.optional(__S(129, __c16, 1)),
           policyTagCount: S.optional(S.Number),
           name: S.optional(S.String),
+          activatedPolicyTypes: S.optional(__S(136, __c17, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogV1beta1Taxonomy" });
   }
@@ -1241,11 +1241,11 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          childPolicyTags: S.optional(__S(160, __c20, 0)),
-          parentPolicyTag: S.optional(S.String),
-          displayName: S.optional(S.String),
-          description: S.optional(S.String),
           name: S.optional(S.String),
+          displayName: S.optional(S.String),
+          childPolicyTags: S.optional(__S(160, __c20, 0)),
+          description: S.optional(S.String),
+          parentPolicyTag: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogV1beta1PolicyTag" });
   }
@@ -1320,8 +1320,8 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          childPolicyTags: S.optional(S.suspend(() => __S(201, __c25, 1))),
           displayName: S.optional(S.String),
+          childPolicyTags: S.optional(S.suspend(() => __S(201, __c25, 1))),
           description: S.optional(S.String),
           policyTag: S.optional(S.String),
         }),
@@ -1331,10 +1331,10 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
           description: S.optional(S.String),
-          activatedPolicyTypes: S.optional(__S(136, __c17, 0)),
           policyTags: S.optional(__S(201, __c25, 1)),
+          activatedPolicyTypes: S.optional(__S(136, __c17, 0)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogV1beta1SerializedTaxonomy" });
     case 3:
@@ -1389,8 +1389,8 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           title: S.optional(S.String),
-          description: S.optional(S.String),
           location: S.optional(S.String),
+          description: S.optional(S.String),
           expression: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
@@ -1398,8 +1398,8 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           role: S.optional(S.String),
-          condition: S.optional(__S(224, __c28, 0)),
           members: S.optional(__S(160, __c20, 0)),
+          condition: S.optional(__S(224, __c28, 0)),
         }),
       ).annotate({ identifier: "Binding" });
     case 2:
@@ -1407,9 +1407,9 @@ function __c28(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
           bindings: S.optional(__S(226, __c28, 2)),
           version: S.optional(S.Number),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Policy" });
   }

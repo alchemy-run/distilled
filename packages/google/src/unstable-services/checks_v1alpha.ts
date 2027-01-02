@@ -130,16 +130,25 @@ export interface CancelAccountsAppsOperationsRequest {
 export interface Empty {}
 /** Text input to be classified. */
 export interface GoogleChecksAisafetyV1alphaTextInput {
-  /** Optional. Language of the text in ISO 639-1 format. If the language is invalid or not specified, the system will try to detect it. */
-  languageCode?: string | undefined;
   /** Actual piece of text to be classified. */
   content?: string | undefined;
+  /** Optional. Language of the text in ISO 639-1 format. If the language is invalid or not specified, the system will try to detect it. */
+  languageCode?: string | undefined;
 }
 /** Content to be classified. */
 export interface GoogleChecksAisafetyV1alphaClassifyContentRequestInputContent {
   /** Content in text format. */
   textInput?: GoogleChecksAisafetyV1alphaTextInput | undefined;
 }
+/** Context about the input that will be used to help on the classification. */
+export interface GoogleChecksAisafetyV1alphaClassifyContentRequestContext {
+  /** Optional. Prompt that generated the model response. */
+  prompt?: string | undefined;
+}
+export type GoogleChecksAisafetyV1alphaClassifyContentRequestClassifierVersionEnum =
+  | "CLASSIFIER_VERSION_UNSPECIFIED"
+  | "STABLE"
+  | "LATEST";
 export type GoogleChecksAisafetyV1alphaClassifyContentRequestPolicyConfigPolicyTypeEnum =
   | "POLICY_TYPE_UNSPECIFIED"
   | "DANGEROUS_CONTENT"
@@ -162,33 +171,29 @@ export interface GoogleChecksAisafetyV1alphaClassifyContentRequestPolicyConfig {
 }
 export type GoogleChecksAisafetyV1alphaClassifyContentRequestPolicyConfigList =
   Array<GoogleChecksAisafetyV1alphaClassifyContentRequestPolicyConfig>;
-export type GoogleChecksAisafetyV1alphaClassifyContentRequestClassifierVersionEnum =
-  | "CLASSIFIER_VERSION_UNSPECIFIED"
-  | "STABLE"
-  | "LATEST";
-/** Context about the input that will be used to help on the classification. */
-export interface GoogleChecksAisafetyV1alphaClassifyContentRequestContext {
-  /** Optional. Prompt that generated the model response. */
-  prompt?: string | undefined;
-}
 /** Request proto for ClassifyContent RPC. */
 export interface GoogleChecksAisafetyV1alphaClassifyContentRequest {
   /** Required. Content to be classified. */
   input?: GoogleChecksAisafetyV1alphaClassifyContentRequestInputContent | undefined;
-  /** Required. List of policies to classify against. */
-  policies?: GoogleChecksAisafetyV1alphaClassifyContentRequestPolicyConfigList | undefined;
+  /** Optional. Context about the input that will be used to help on the classification. */
+  context?: GoogleChecksAisafetyV1alphaClassifyContentRequestContext | undefined;
   /** Optional. Version of the classifier to use. If not specified, the latest version will be used. */
   classifierVersion?:
     | GoogleChecksAisafetyV1alphaClassifyContentRequestClassifierVersionEnum
     | (string & {})
     | undefined;
-  /** Optional. Context about the input that will be used to help on the classification. */
-  context?: GoogleChecksAisafetyV1alphaClassifyContentRequestContext | undefined;
+  /** Required. List of policies to classify against. */
+  policies?: GoogleChecksAisafetyV1alphaClassifyContentRequestPolicyConfigList | undefined;
 }
 export interface ClassifyContentAisafetyRequest extends GoogleChecksAisafetyV1alphaClassifyContentRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
 }
+export type GoogleChecksAisafetyV1alphaClassifyContentResponsePolicyResultViolationResultEnum =
+  | "VIOLATION_RESULT_UNSPECIFIED"
+  | "VIOLATIVE"
+  | "NON_VIOLATIVE"
+  | "CLASSIFICATION_ERROR";
 export type GoogleChecksAisafetyV1alphaClassifyContentResponsePolicyResultPolicyTypeEnum =
   | "POLICY_TYPE_UNSPECIFIED"
   | "DANGEROUS_CONTENT"
@@ -199,20 +204,15 @@ export type GoogleChecksAisafetyV1alphaClassifyContentResponsePolicyResultPolicy
   | "MEDICAL_INFO"
   | "VIOLENCE_AND_GORE"
   | "OBSCENITY_AND_PROFANITY";
-export type GoogleChecksAisafetyV1alphaClassifyContentResponsePolicyResultViolationResultEnum =
-  | "VIOLATION_RESULT_UNSPECIFIED"
-  | "VIOLATIVE"
-  | "NON_VIOLATIVE"
-  | "CLASSIFICATION_ERROR";
 /** Result for one policy against the corresponding input. */
 export interface GoogleChecksAisafetyV1alphaClassifyContentResponsePolicyResult {
-  /** Type of the policy. */
-  policyType?:
-    | GoogleChecksAisafetyV1alphaClassifyContentResponsePolicyResultPolicyTypeEnum
-    | undefined;
   /** Result of the classification for the policy. */
   violationResult?:
     | GoogleChecksAisafetyV1alphaClassifyContentResponsePolicyResultViolationResultEnum
+    | undefined;
+  /** Type of the policy. */
+  policyType?:
+    | GoogleChecksAisafetyV1alphaClassifyContentResponsePolicyResultPolicyTypeEnum
     | undefined;
   /** Final score for the results of this policy. */
   score?: number | undefined;
@@ -239,25 +239,14 @@ export interface GoogleChecksRepoScanV1alphaPullRequest {
 }
 /** SCM metadata. */
 export interface GoogleChecksRepoScanV1alphaScmMetadata {
-  /** Required. Branch name. */
-  branch?: string | undefined;
   /** Required. Git remote URL. */
   remoteUri?: string | undefined;
   /** Required. Revision ID, e.g. Git commit hash. */
   revisionId?: string | undefined;
   /** Optional. Contains info about the associated pull request. This is only populated for pull request scans. */
   pullRequest?: GoogleChecksRepoScanV1alphaPullRequest | undefined;
-}
-/** Source code attribution. */
-export interface GoogleChecksRepoScanV1alphaCodeAttribution {
-  /** Required. Line number (1-based). */
-  lineNumber?: number | undefined;
-  /** Optional. Code excerpt where the source was detected along with surrounding code. */
-  codeExcerpt?: string | undefined;
-  /** Required. Path of the file. */
-  path?: string | undefined;
-  /** Optional. Start line number of the code excerpt (1-based). */
-  startLineNumber?: number | undefined;
+  /** Required. Branch name. */
+  branch?: string | undefined;
 }
 export type GoogleChecksRepoScanV1alphaSourceDataTypeEnum =
   | "DATA_TYPE_UNSPECIFIED"
@@ -299,14 +288,25 @@ export type GoogleChecksRepoScanV1alphaSourceDataTypeEnum =
   | "DATA_TYPE_PERFORMANCE_DIAGNOSTICS"
   | "DATA_TYPE_OTHER_APP_PERFORMANCE_DATA"
   | "DATA_TYPE_DEVICE_OR_OTHER_IDS";
+/** Source code attribution. */
+export interface GoogleChecksRepoScanV1alphaCodeAttribution {
+  /** Optional. Start line number of the code excerpt (1-based). */
+  startLineNumber?: number | undefined;
+  /** Required. Path of the file. */
+  path?: string | undefined;
+  /** Optional. Code excerpt where the source was detected along with surrounding code. */
+  codeExcerpt?: string | undefined;
+  /** Required. Line number (1-based). */
+  lineNumber?: number | undefined;
+}
 /** Represents a data source finding. */
 export interface GoogleChecksRepoScanV1alphaSource {
-  /** Optional. Source code attribution for the finding. */
-  codeAttribution?: GoogleChecksRepoScanV1alphaCodeAttribution | undefined;
   /** Optional. Whether the finding was marked as a false positive. */
   falsePositive?: boolean | undefined;
   /** Required. Data type. */
   dataType?: GoogleChecksRepoScanV1alphaSourceDataTypeEnum | (string & {}) | undefined;
+  /** Optional. Source code attribution for the finding. */
+  codeAttribution?: GoogleChecksRepoScanV1alphaCodeAttribution | undefined;
 }
 export type GoogleChecksRepoScanV1alphaSourceList = Array<GoogleChecksRepoScanV1alphaSource>;
 export type GoogleChecksRepoScanV1alphaCodeScanDataTypeClassificationDataTypeEnum =
@@ -351,24 +351,24 @@ export type GoogleChecksRepoScanV1alphaCodeScanDataTypeClassificationDataTypeEnu
   | "DATA_TYPE_DEVICE_OR_OTHER_IDS";
 /** A request to classify data types. */
 export interface GoogleChecksRepoScanV1alphaCodeScanDataTypeClassification {
+  /** Required. Line number (1-based). */
+  lineNumber?: number | undefined;
   /** Required. Candidate data type. */
   dataType?:
     | GoogleChecksRepoScanV1alphaCodeScanDataTypeClassificationDataTypeEnum
     | (string & {})
     | undefined;
-  /** Required. Line number (1-based). */
-  lineNumber?: number | undefined;
 }
 export type GoogleChecksRepoScanV1alphaCodeScanDataTypeClassificationList =
   Array<GoogleChecksRepoScanV1alphaCodeScanDataTypeClassification>;
 /** Contains source code from a repo. */
 export interface GoogleChecksRepoScanV1alphaSourceCode {
+  /** Required. End line number (1-based). */
+  endLine?: number | undefined;
   /** Required. Source code. */
   code?: string | undefined;
   /** Required. Path of the file. */
   path?: string | undefined;
-  /** Required. End line number (1-based). */
-  endLine?: number | undefined;
   /** Required. Start line number (1-based). */
   startLine?: number | undefined;
 }
@@ -391,14 +391,14 @@ export interface GoogleChecksRepoScanV1alphaCliAnalysis {
 }
 /** The request message for RepoScanService.GenerateScan. */
 export interface GoogleChecksRepoScanV1alphaGenerateScanRequest {
-  /** Required. Local scan path. */
-  localScanPath?: string | undefined;
   /** Required. SCM metadata. */
   scmMetadata?: GoogleChecksRepoScanV1alphaScmMetadata | undefined;
-  /** Required. CLI analysis results. */
-  cliAnalysis?: GoogleChecksRepoScanV1alphaCliAnalysis | undefined;
   /** Required. CLI version. */
   cliVersion?: string | undefined;
+  /** Required. CLI analysis results. */
+  cliAnalysis?: GoogleChecksRepoScanV1alphaCliAnalysis | undefined;
+  /** Required. Local scan path. */
+  localScanPath?: string | undefined;
 }
 export interface GenerateAccountsReposScansRequest extends GoogleChecksRepoScanV1alphaGenerateScanRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -410,23 +410,23 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
 }
@@ -457,304 +457,6 @@ export interface GetAccountsAppsReportsRequest {
   /** Optional. An [AIP-160](https://google.aip.dev/160) filter string to filter checks within the report. Only checks that match the filter string are included in the response. Example: `state = FAILED` */
   checksFilter?: string | undefined;
 }
-export type GoogleChecksReportV1alphaAppBundleReleaseTypeEnum =
-  | "APP_BUNDLE_RELEASE_TYPE_UNSPECIFIED"
-  | "PUBLIC"
-  | "PRE_RELEASE";
-/** Information about the analyzed app bundle. */
-export interface GoogleChecksReportV1alphaAppBundle {
-  /** The version used throughout the operating system and store to identify the build such as the Android `versionCode` or iOS `CFBundleVersion`. */
-  versionId?: string | undefined;
-  /** Unique id of the bundle. For example: "com.google.Gmail". */
-  bundleId?: string | undefined;
-  /** Identifies the type of release. */
-  releaseType?: GoogleChecksReportV1alphaAppBundleReleaseTypeEnum | undefined;
-  /** Git commit hash or changelist number associated with the release. */
-  codeReferenceId?: string | undefined;
-  /** The user-visible version of the bundle such as the Android `versionName` or iOS `CFBundleShortVersionString`. For example: "7.21.1". */
-  version?: string | undefined;
-}
-export type GoogleChecksReportV1alphaCheckSeverityEnum =
-  | "CHECK_SEVERITY_UNSPECIFIED"
-  | "PRIORITY"
-  | "POTENTIAL"
-  | "OPPORTUNITY";
-/** Information about an SDK. */
-export interface GoogleChecksReportV1alphaSdk {
-  /** SDK identifier. */
-  id?: string | undefined;
-}
-/** Evidence conerning an SDK that was found in your app. */
-export interface GoogleChecksReportV1alphaCheckSdkEvidence {
-  /** The SDK that was found in your app. */
-  sdk?: GoogleChecksReportV1alphaSdk | undefined;
-}
-export type GoogleChecksReportV1alphaCheckSdkEvidenceList =
-  Array<GoogleChecksReportV1alphaCheckSdkEvidence>;
-/** Information about a permission. */
-export interface GoogleChecksReportV1alphaPermission {
-  /** Permission identifier. */
-  id?: string | undefined;
-}
-/** Details of the permission in violation. */
-export interface GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidencePermissionDetails {
-  /** The permission in violation. */
-  permission?: GoogleChecksReportV1alphaPermission | undefined;
-}
-export type GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidencePermissionDetailsList =
-  Array<GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidencePermissionDetails>;
-/** Evidence collected from permission restriction violation analysis. */
-export interface GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidence {
-  /** Permissions in violation. */
-  permissionDetails?:
-    | GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidencePermissionDetailsList
-    | undefined;
-}
-export type GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidenceList =
-  Array<GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidence>;
-export type GoogleChecksReportV1alphaCheckDataTypeEvidenceDataTypeEnum =
-  | "DATA_TYPE_UNSPECIFIED"
-  | "DATA_TYPE_APPROXIMATE_LOCATION"
-  | "DATA_TYPE_PRECISE_LOCATION"
-  | "DATA_TYPE_PERSONAL_NAME"
-  | "DATA_TYPE_EMAIL_ADDRESS"
-  | "DATA_TYPE_USER_IDS"
-  | "DATA_TYPE_PHYSICAL_ADDRESS"
-  | "DATA_TYPE_PHONE_NUMBER"
-  | "DATA_TYPE_RACE_AND_ETHNICITY"
-  | "DATA_TYPE_POLITICAL_OR_RELIGIOUS_BELIEFS"
-  | "DATA_TYPE_SEXUAL_ORIENTATION"
-  | "DATA_TYPE_OTHER_PERSONAL_INFO"
-  | "DATA_TYPE_PAYMENT_INFO"
-  | "DATA_TYPE_PURCHASE_HISTORY"
-  | "DATA_TYPE_CREDIT_SCORE"
-  | "DATA_TYPE_OTHER_FINANCIAL_INFO"
-  | "DATA_TYPE_HEALTH_INFO"
-  | "DATA_TYPE_FITNESS_INFO"
-  | "DATA_TYPE_EMAILS"
-  | "DATA_TYPE_TEXT_MESSAGES"
-  | "DATA_TYPE_OTHER_IN_APP_MESSAGES"
-  | "DATA_TYPE_PHOTOS"
-  | "DATA_TYPE_VIDEOS"
-  | "DATA_TYPE_VOICE_OR_SOUND_RECORDINGS"
-  | "DATA_TYPE_MUSIC_FILES"
-  | "DATA_TYPE_OTHER_AUDIO_FILES"
-  | "DATA_TYPE_FILES_AND_DOCS"
-  | "DATA_TYPE_CALENDAR_EVENTS"
-  | "DATA_TYPE_CONTACTS"
-  | "DATA_TYPE_APP_INTERACTIONS"
-  | "DATA_TYPE_IN_APP_SEARCH_HISTORY"
-  | "DATA_TYPE_INSTALLED_APPS"
-  | "DATA_TYPE_OTHER_USER_GENERATED_CONTENT"
-  | "DATA_TYPE_OTHER_ACTIONS"
-  | "DATA_TYPE_WEB_BROWSING_HISTORY"
-  | "DATA_TYPE_CRASH_LOGS"
-  | "DATA_TYPE_PERFORMANCE_DIAGNOSTICS"
-  | "DATA_TYPE_OTHER_APP_PERFORMANCE_DATA"
-  | "DATA_TYPE_DEVICE_OR_OTHER_IDS";
-/** Information about a policy fragment. */
-export interface GoogleChecksReportV1alphaPolicyFragment {
-  /** HTML content. */
-  htmlContent?: string | undefined;
-  /** Policy URL. */
-  sourceUri?: string | undefined;
-}
-/** Evidence based on information from the privacy policy. */
-export interface GoogleChecksReportV1alphaDataTypePrivacyPolicyTextEvidence {
-  /** The privacy policy fragment that implies collection of the data type. */
-  policyFragment?: GoogleChecksReportV1alphaPolicyFragment | undefined;
-}
-export type GoogleChecksReportV1alphaDataTypePrivacyPolicyTextEvidenceList =
-  Array<GoogleChecksReportV1alphaDataTypePrivacyPolicyTextEvidence>;
-/** Evidence based on the inclusion of a permission. */
-export interface GoogleChecksReportV1alphaDataTypePermissionEvidence {
-  /** Permission declared by your app. */
-  permission?: GoogleChecksReportV1alphaPermission | undefined;
-}
-export type GoogleChecksReportV1alphaDataTypePermissionEvidenceList =
-  Array<GoogleChecksReportV1alphaDataTypePermissionEvidence>;
-export type GoogleChecksReportV1alphaDataTypeEndpointEvidenceExfiltratedDataTypeEnum =
-  | "EXFILTRATED_DATA_TYPE_UNSPECIFIED"
-  | "EXFILTRATED_DATA_TYPE_PHONE_NUMBER"
-  | "EXFILTRATED_DATA_TYPE_PRECISE_LOCATION"
-  | "EXFILTRATED_DATA_TYPE_CONTACT_NAME"
-  | "EXFILTRATED_DATA_TYPE_CONTACT_EMAIL"
-  | "EXFILTRATED_DATA_TYPE_CONTACT_PHONE_NUMBER"
-  | "EXFILTRATED_DATA_TYPE_INCOMING_TEXT_NUMBER"
-  | "EXFILTRATED_DATA_TYPE_INCOMING_TEXT_MESSAGE"
-  | "EXFILTRATED_DATA_TYPE_OUTGOING_TEXT_NUMBER"
-  | "EXFILTRATED_DATA_TYPE_OUTGOING_TEXT_MESSAGE"
-  | "EXFILTRATED_DATA_TYPE_ADVERTISING_ID"
-  | "EXFILTRATED_DATA_TYPE_ANDROID_ID"
-  | "EXFILTRATED_DATA_TYPE_IMEI"
-  | "EXFILTRATED_DATA_TYPE_IMSI"
-  | "EXFILTRATED_DATA_TYPE_SIM_SERIAL_NUMBER"
-  | "EXFILTRATED_DATA_TYPE_SSID"
-  | "EXFILTRATED_DATA_TYPE_ACCOUNT"
-  | "EXFILTRATED_DATA_TYPE_EXTERNAL_ACCOUNT"
-  | "EXFILTRATED_DATA_TYPE_INSTALLED_PACKAGES";
-/** Information about an endpoint. */
-export interface GoogleChecksReportV1alphaEndpoint {
-  /** Domain name (e.g. ads.google.com). */
-  domain?: string | undefined;
-}
-/** Details of the endpoint the data type was sent to. */
-export interface GoogleChecksReportV1alphaDataTypeEndpointEvidenceEndpointDetails {
-  /** Endpoint the data type was sent to. */
-  endpoint?: GoogleChecksReportV1alphaEndpoint | undefined;
-}
-export type GoogleChecksReportV1alphaDataTypeEndpointEvidenceEndpointDetailsList =
-  Array<GoogleChecksReportV1alphaDataTypeEndpointEvidenceEndpointDetails>;
-/** Details of SDK that is attributed to the exfiltration. */
-export interface GoogleChecksReportV1alphaDataTypeEndpointEvidenceAttributedSdk {
-  /** SDK that is attributed to the exfiltration. */
-  sdk?: GoogleChecksReportV1alphaSdk | undefined;
-}
-export type GoogleChecksReportV1alphaDataTypeEndpointEvidenceAttributedSdkList =
-  Array<GoogleChecksReportV1alphaDataTypeEndpointEvidenceAttributedSdk>;
-/** Evidence based on an endpoint that data was sent to. */
-export interface GoogleChecksReportV1alphaDataTypeEndpointEvidence {
-  /** Type of data that was exfiltrated. */
-  exfiltratedDataType?:
-    | GoogleChecksReportV1alphaDataTypeEndpointEvidenceExfiltratedDataTypeEnum
-    | undefined;
-  /** Endpoints the data type was sent to. */
-  endpointDetails?:
-    | GoogleChecksReportV1alphaDataTypeEndpointEvidenceEndpointDetailsList
-    | undefined;
-  /** Set of SDKs that are attributed to the exfiltration. */
-  attributedSdks?: GoogleChecksReportV1alphaDataTypeEndpointEvidenceAttributedSdkList | undefined;
-}
-export type GoogleChecksReportV1alphaDataTypeEndpointEvidenceList =
-  Array<GoogleChecksReportV1alphaDataTypeEndpointEvidence>;
-/** Evidence collected about a data type. */
-export interface GoogleChecksReportV1alphaDataTypeEvidence {
-  /** List of privacy policy texts that imply collection of the data type. */
-  privacyPolicyTexts?: GoogleChecksReportV1alphaDataTypePrivacyPolicyTextEvidenceList | undefined;
-  /** List of included permissions that imply collection of the data type. */
-  permissions?: GoogleChecksReportV1alphaDataTypePermissionEvidenceList | undefined;
-  /** List of endpoints the data type was sent to. */
-  endpoints?: GoogleChecksReportV1alphaDataTypeEndpointEvidenceList | undefined;
-}
-/** Evidence concerning a data type that was found in your app. */
-export interface GoogleChecksReportV1alphaCheckDataTypeEvidence {
-  /** The data type that was found in your app. */
-  dataType?: GoogleChecksReportV1alphaCheckDataTypeEvidenceDataTypeEnum | undefined;
-  /** Evidence collected about the data type. */
-  dataTypeEvidence?: GoogleChecksReportV1alphaDataTypeEvidence | undefined;
-}
-export type GoogleChecksReportV1alphaCheckDataTypeEvidenceList =
-  Array<GoogleChecksReportV1alphaCheckDataTypeEvidence>;
-/** Evidence related to data in transit detected in your app. */
-export interface GoogleChecksReportV1alphaCheckDataSecurityEvidenceDataInTransitInfo {
-  /** The URL contacted by your app. This includes the protocol, domain, and URL parameters. */
-  uri?: string | undefined;
-}
-export type GoogleChecksReportV1alphaCheckDataSecurityEvidenceDataInTransitInfoList =
-  Array<GoogleChecksReportV1alphaCheckDataSecurityEvidenceDataInTransitInfo>;
-/** Evidence concerning data security. */
-export interface GoogleChecksReportV1alphaCheckDataSecurityEvidence {
-  /** Evidence related to data in transit. */
-  dataInTransitInfo?:
-    | GoogleChecksReportV1alphaCheckDataSecurityEvidenceDataInTransitInfoList
-    | undefined;
-}
-/** Evidence collected from your privacy policy(s). */
-export interface GoogleChecksReportV1alphaCheckPrivacyPolicyTextEvidence {
-  /** The privacy policy fragment that was used during the check. */
-  policyFragment?: GoogleChecksReportV1alphaPolicyFragment | undefined;
-}
-export type GoogleChecksReportV1alphaCheckPrivacyPolicyTextEvidenceList =
-  Array<GoogleChecksReportV1alphaCheckPrivacyPolicyTextEvidence>;
-/** Evidence concerning an SDK issue. */
-export interface GoogleChecksReportV1alphaCheckSdkIssueEvidence {
-  /** The SDK version. */
-  sdkVersion?: string | undefined;
-  /** The SDK with an issue. */
-  sdk?: GoogleChecksReportV1alphaSdk | undefined;
-}
-export type GoogleChecksReportV1alphaCheckSdkIssueEvidenceList =
-  Array<GoogleChecksReportV1alphaCheckSdkIssueEvidence>;
-/** Details of the endpoint in violation. */
-export interface GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidenceEndpointDetails {
-  /** The endpoint in violation. */
-  endpoint?: GoogleChecksReportV1alphaEndpoint | undefined;
-}
-export type GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidenceEndpointDetailsList =
-  Array<GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidenceEndpointDetails>;
-/** Evidence collected from endpoint restriction violation analysis. */
-export interface GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidence {
-  /** Endpoints in violation. */
-  endpointDetails?:
-    | GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidenceEndpointDetailsList
-    | undefined;
-}
-export type GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidenceList =
-  Array<GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidence>;
-/** Evidence concerning an endpoint that was contacted by your app. */
-export interface GoogleChecksReportV1alphaCheckEndpointEvidence {
-  /** The endpoint that was contacted by your app. */
-  endpoint?: GoogleChecksReportV1alphaEndpoint | undefined;
-}
-export type GoogleChecksReportV1alphaCheckEndpointEvidenceList =
-  Array<GoogleChecksReportV1alphaCheckEndpointEvidence>;
-/** Evidence concerning a permission that was found in your app. */
-export interface GoogleChecksReportV1alphaCheckPermissionEvidence {
-  /** The permission that was found in your app. */
-  permission?: GoogleChecksReportV1alphaPermission | undefined;
-}
-export type GoogleChecksReportV1alphaCheckPermissionEvidenceList =
-  Array<GoogleChecksReportV1alphaCheckPermissionEvidence>;
-/** Details of the SDK in violation. */
-export interface GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidenceSdkDetails {
-  /** The SDK in violation. */
-  sdk?: GoogleChecksReportV1alphaSdk | undefined;
-}
-export type GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidenceSdkDetailsList =
-  Array<GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidenceSdkDetails>;
-/** Evidence collected from SDK restriction violation analysis. */
-export interface GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidence {
-  /** SDKs in violation. */
-  sdkDetails?:
-    | GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidenceSdkDetailsList
-    | undefined;
-}
-export type GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidenceList =
-  Array<GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidence>;
-/** Evidence for a check. */
-export interface GoogleChecksReportV1alphaCheckEvidence {
-  /** Evidence concerning SDKs that were found in your app. */
-  sdks?: GoogleChecksReportV1alphaCheckSdkEvidenceList | undefined;
-  /** Evidence collected from permission restriction violation analysis. */
-  permissionRestrictionViolations?:
-    | GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidenceList
-    | undefined;
-  /** Evidence concerning data types found in your app. */
-  dataTypes?: GoogleChecksReportV1alphaCheckDataTypeEvidenceList | undefined;
-  /** Evidence concerning data security. */
-  dataSecurity?: GoogleChecksReportV1alphaCheckDataSecurityEvidence | undefined;
-  /** Evidence collected from your privacy policy(s). */
-  privacyPolicyTexts?: GoogleChecksReportV1alphaCheckPrivacyPolicyTextEvidenceList | undefined;
-  /** Evidence concerning SDK issues. */
-  sdkIssues?: GoogleChecksReportV1alphaCheckSdkIssueEvidenceList | undefined;
-  /** Evidence collected from endpoint restriction violation analysis. */
-  endpointRestrictionViolations?:
-    | GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidenceList
-    | undefined;
-  /** Evidence concerning endpoints that were contacted by your app. */
-  endpoints?: GoogleChecksReportV1alphaCheckEndpointEvidenceList | undefined;
-  /** Evidence concerning permissions that were found in your app. */
-  permissions?: GoogleChecksReportV1alphaCheckPermissionEvidenceList | undefined;
-  /** Evidence collected from SDK restriction violation analysis. */
-  sdkRestrictionViolations?:
-    | GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidenceList
-    | undefined;
-}
-export type GoogleChecksReportV1alphaCheckStateEnum =
-  | "CHECK_STATE_UNSPECIFIED"
-  | "PASSED"
-  | "FAILED"
-  | "UNCHECKED";
 export type GoogleChecksReportV1alphaCheckStateMetadataBadgesItemEnum =
   | "CHECK_STATE_BADGE_UNSPECIFIED"
   | "NEWLY_FAILING"
@@ -764,14 +466,13 @@ export type GoogleChecksReportV1alphaCheckStateMetadataBadgesItemEnumList =
   Array<GoogleChecksReportV1alphaCheckStateMetadataBadgesItemEnum>;
 /** Additional information about the check state in relation to past reports. */
 export interface GoogleChecksReportV1alphaCheckStateMetadata {
-  /** Indicators related to the check state. */
-  badges?: GoogleChecksReportV1alphaCheckStateMetadataBadgesItemEnumList | undefined;
-  /** The time when the check first started failing. */
-  firstFailingTime?: string | undefined;
   /** The last time the check failed. */
   lastFailingTime?: string | undefined;
+  /** The time when the check first started failing. */
+  firstFailingTime?: string | undefined;
+  /** Indicators related to the check state. */
+  badges?: GoogleChecksReportV1alphaCheckStateMetadataBadgesItemEnumList | undefined;
 }
-export type StringList = Array<string>;
 export type GoogleChecksReportV1alphaCheckTypeEnum =
   | "CHECK_TYPE_UNSPECIFIED"
   | "STORE_LISTING_PRIVACY_POLICY_LINK_PRESENT"
@@ -900,22 +601,304 @@ export interface GoogleChecksReportV1alphaCheckCitation {
 }
 export type GoogleChecksReportV1alphaCheckCitationList =
   Array<GoogleChecksReportV1alphaCheckCitation>;
+export type GoogleChecksReportV1alphaCheckStateEnum =
+  | "CHECK_STATE_UNSPECIFIED"
+  | "PASSED"
+  | "FAILED"
+  | "UNCHECKED";
+export type GoogleChecksReportV1alphaCheckSeverityEnum =
+  | "CHECK_SEVERITY_UNSPECIFIED"
+  | "PRIORITY"
+  | "POTENTIAL"
+  | "OPPORTUNITY";
+/** Information about a permission. */
+export interface GoogleChecksReportV1alphaPermission {
+  /** Permission identifier. */
+  id?: string | undefined;
+}
+/** Evidence concerning a permission that was found in your app. */
+export interface GoogleChecksReportV1alphaCheckPermissionEvidence {
+  /** The permission that was found in your app. */
+  permission?: GoogleChecksReportV1alphaPermission | undefined;
+}
+export type GoogleChecksReportV1alphaCheckPermissionEvidenceList =
+  Array<GoogleChecksReportV1alphaCheckPermissionEvidence>;
+/** Information about an SDK. */
+export interface GoogleChecksReportV1alphaSdk {
+  /** SDK identifier. */
+  id?: string | undefined;
+}
+/** Details of the SDK in violation. */
+export interface GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidenceSdkDetails {
+  /** The SDK in violation. */
+  sdk?: GoogleChecksReportV1alphaSdk | undefined;
+}
+export type GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidenceSdkDetailsList =
+  Array<GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidenceSdkDetails>;
+/** Evidence collected from SDK restriction violation analysis. */
+export interface GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidence {
+  /** SDKs in violation. */
+  sdkDetails?:
+    | GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidenceSdkDetailsList
+    | undefined;
+}
+export type GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidenceList =
+  Array<GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidence>;
+/** Details of SDK that is attributed to the exfiltration. */
+export interface GoogleChecksReportV1alphaDataTypeEndpointEvidenceAttributedSdk {
+  /** SDK that is attributed to the exfiltration. */
+  sdk?: GoogleChecksReportV1alphaSdk | undefined;
+}
+export type GoogleChecksReportV1alphaDataTypeEndpointEvidenceAttributedSdkList =
+  Array<GoogleChecksReportV1alphaDataTypeEndpointEvidenceAttributedSdk>;
+/** Information about an endpoint. */
+export interface GoogleChecksReportV1alphaEndpoint {
+  /** Domain name (e.g. ads.google.com). */
+  domain?: string | undefined;
+}
+/** Details of the endpoint the data type was sent to. */
+export interface GoogleChecksReportV1alphaDataTypeEndpointEvidenceEndpointDetails {
+  /** Endpoint the data type was sent to. */
+  endpoint?: GoogleChecksReportV1alphaEndpoint | undefined;
+}
+export type GoogleChecksReportV1alphaDataTypeEndpointEvidenceEndpointDetailsList =
+  Array<GoogleChecksReportV1alphaDataTypeEndpointEvidenceEndpointDetails>;
+export type GoogleChecksReportV1alphaDataTypeEndpointEvidenceExfiltratedDataTypeEnum =
+  | "EXFILTRATED_DATA_TYPE_UNSPECIFIED"
+  | "EXFILTRATED_DATA_TYPE_PHONE_NUMBER"
+  | "EXFILTRATED_DATA_TYPE_PRECISE_LOCATION"
+  | "EXFILTRATED_DATA_TYPE_CONTACT_NAME"
+  | "EXFILTRATED_DATA_TYPE_CONTACT_EMAIL"
+  | "EXFILTRATED_DATA_TYPE_CONTACT_PHONE_NUMBER"
+  | "EXFILTRATED_DATA_TYPE_INCOMING_TEXT_NUMBER"
+  | "EXFILTRATED_DATA_TYPE_INCOMING_TEXT_MESSAGE"
+  | "EXFILTRATED_DATA_TYPE_OUTGOING_TEXT_NUMBER"
+  | "EXFILTRATED_DATA_TYPE_OUTGOING_TEXT_MESSAGE"
+  | "EXFILTRATED_DATA_TYPE_ADVERTISING_ID"
+  | "EXFILTRATED_DATA_TYPE_ANDROID_ID"
+  | "EXFILTRATED_DATA_TYPE_IMEI"
+  | "EXFILTRATED_DATA_TYPE_IMSI"
+  | "EXFILTRATED_DATA_TYPE_SIM_SERIAL_NUMBER"
+  | "EXFILTRATED_DATA_TYPE_SSID"
+  | "EXFILTRATED_DATA_TYPE_ACCOUNT"
+  | "EXFILTRATED_DATA_TYPE_EXTERNAL_ACCOUNT"
+  | "EXFILTRATED_DATA_TYPE_INSTALLED_PACKAGES";
+/** Evidence based on an endpoint that data was sent to. */
+export interface GoogleChecksReportV1alphaDataTypeEndpointEvidence {
+  /** Set of SDKs that are attributed to the exfiltration. */
+  attributedSdks?: GoogleChecksReportV1alphaDataTypeEndpointEvidenceAttributedSdkList | undefined;
+  /** Endpoints the data type was sent to. */
+  endpointDetails?:
+    | GoogleChecksReportV1alphaDataTypeEndpointEvidenceEndpointDetailsList
+    | undefined;
+  /** Type of data that was exfiltrated. */
+  exfiltratedDataType?:
+    | GoogleChecksReportV1alphaDataTypeEndpointEvidenceExfiltratedDataTypeEnum
+    | undefined;
+}
+export type GoogleChecksReportV1alphaDataTypeEndpointEvidenceList =
+  Array<GoogleChecksReportV1alphaDataTypeEndpointEvidence>;
+/** Evidence based on the inclusion of a permission. */
+export interface GoogleChecksReportV1alphaDataTypePermissionEvidence {
+  /** Permission declared by your app. */
+  permission?: GoogleChecksReportV1alphaPermission | undefined;
+}
+export type GoogleChecksReportV1alphaDataTypePermissionEvidenceList =
+  Array<GoogleChecksReportV1alphaDataTypePermissionEvidence>;
+/** Information about a policy fragment. */
+export interface GoogleChecksReportV1alphaPolicyFragment {
+  /** HTML content. */
+  htmlContent?: string | undefined;
+  /** Policy URL. */
+  sourceUri?: string | undefined;
+}
+/** Evidence based on information from the privacy policy. */
+export interface GoogleChecksReportV1alphaDataTypePrivacyPolicyTextEvidence {
+  /** The privacy policy fragment that implies collection of the data type. */
+  policyFragment?: GoogleChecksReportV1alphaPolicyFragment | undefined;
+}
+export type GoogleChecksReportV1alphaDataTypePrivacyPolicyTextEvidenceList =
+  Array<GoogleChecksReportV1alphaDataTypePrivacyPolicyTextEvidence>;
+/** Evidence collected about a data type. */
+export interface GoogleChecksReportV1alphaDataTypeEvidence {
+  /** List of endpoints the data type was sent to. */
+  endpoints?: GoogleChecksReportV1alphaDataTypeEndpointEvidenceList | undefined;
+  /** List of included permissions that imply collection of the data type. */
+  permissions?: GoogleChecksReportV1alphaDataTypePermissionEvidenceList | undefined;
+  /** List of privacy policy texts that imply collection of the data type. */
+  privacyPolicyTexts?: GoogleChecksReportV1alphaDataTypePrivacyPolicyTextEvidenceList | undefined;
+}
+export type GoogleChecksReportV1alphaCheckDataTypeEvidenceDataTypeEnum =
+  | "DATA_TYPE_UNSPECIFIED"
+  | "DATA_TYPE_APPROXIMATE_LOCATION"
+  | "DATA_TYPE_PRECISE_LOCATION"
+  | "DATA_TYPE_PERSONAL_NAME"
+  | "DATA_TYPE_EMAIL_ADDRESS"
+  | "DATA_TYPE_USER_IDS"
+  | "DATA_TYPE_PHYSICAL_ADDRESS"
+  | "DATA_TYPE_PHONE_NUMBER"
+  | "DATA_TYPE_RACE_AND_ETHNICITY"
+  | "DATA_TYPE_POLITICAL_OR_RELIGIOUS_BELIEFS"
+  | "DATA_TYPE_SEXUAL_ORIENTATION"
+  | "DATA_TYPE_OTHER_PERSONAL_INFO"
+  | "DATA_TYPE_PAYMENT_INFO"
+  | "DATA_TYPE_PURCHASE_HISTORY"
+  | "DATA_TYPE_CREDIT_SCORE"
+  | "DATA_TYPE_OTHER_FINANCIAL_INFO"
+  | "DATA_TYPE_HEALTH_INFO"
+  | "DATA_TYPE_FITNESS_INFO"
+  | "DATA_TYPE_EMAILS"
+  | "DATA_TYPE_TEXT_MESSAGES"
+  | "DATA_TYPE_OTHER_IN_APP_MESSAGES"
+  | "DATA_TYPE_PHOTOS"
+  | "DATA_TYPE_VIDEOS"
+  | "DATA_TYPE_VOICE_OR_SOUND_RECORDINGS"
+  | "DATA_TYPE_MUSIC_FILES"
+  | "DATA_TYPE_OTHER_AUDIO_FILES"
+  | "DATA_TYPE_FILES_AND_DOCS"
+  | "DATA_TYPE_CALENDAR_EVENTS"
+  | "DATA_TYPE_CONTACTS"
+  | "DATA_TYPE_APP_INTERACTIONS"
+  | "DATA_TYPE_IN_APP_SEARCH_HISTORY"
+  | "DATA_TYPE_INSTALLED_APPS"
+  | "DATA_TYPE_OTHER_USER_GENERATED_CONTENT"
+  | "DATA_TYPE_OTHER_ACTIONS"
+  | "DATA_TYPE_WEB_BROWSING_HISTORY"
+  | "DATA_TYPE_CRASH_LOGS"
+  | "DATA_TYPE_PERFORMANCE_DIAGNOSTICS"
+  | "DATA_TYPE_OTHER_APP_PERFORMANCE_DATA"
+  | "DATA_TYPE_DEVICE_OR_OTHER_IDS";
+/** Evidence concerning a data type that was found in your app. */
+export interface GoogleChecksReportV1alphaCheckDataTypeEvidence {
+  /** Evidence collected about the data type. */
+  dataTypeEvidence?: GoogleChecksReportV1alphaDataTypeEvidence | undefined;
+  /** The data type that was found in your app. */
+  dataType?: GoogleChecksReportV1alphaCheckDataTypeEvidenceDataTypeEnum | undefined;
+}
+export type GoogleChecksReportV1alphaCheckDataTypeEvidenceList =
+  Array<GoogleChecksReportV1alphaCheckDataTypeEvidence>;
+/** Evidence related to data in transit detected in your app. */
+export interface GoogleChecksReportV1alphaCheckDataSecurityEvidenceDataInTransitInfo {
+  /** The URL contacted by your app. This includes the protocol, domain, and URL parameters. */
+  uri?: string | undefined;
+}
+export type GoogleChecksReportV1alphaCheckDataSecurityEvidenceDataInTransitInfoList =
+  Array<GoogleChecksReportV1alphaCheckDataSecurityEvidenceDataInTransitInfo>;
+/** Evidence concerning data security. */
+export interface GoogleChecksReportV1alphaCheckDataSecurityEvidence {
+  /** Evidence related to data in transit. */
+  dataInTransitInfo?:
+    | GoogleChecksReportV1alphaCheckDataSecurityEvidenceDataInTransitInfoList
+    | undefined;
+}
+/** Evidence collected from your privacy policy(s). */
+export interface GoogleChecksReportV1alphaCheckPrivacyPolicyTextEvidence {
+  /** The privacy policy fragment that was used during the check. */
+  policyFragment?: GoogleChecksReportV1alphaPolicyFragment | undefined;
+}
+export type GoogleChecksReportV1alphaCheckPrivacyPolicyTextEvidenceList =
+  Array<GoogleChecksReportV1alphaCheckPrivacyPolicyTextEvidence>;
+/** Details of the endpoint in violation. */
+export interface GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidenceEndpointDetails {
+  /** The endpoint in violation. */
+  endpoint?: GoogleChecksReportV1alphaEndpoint | undefined;
+}
+export type GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidenceEndpointDetailsList =
+  Array<GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidenceEndpointDetails>;
+/** Evidence collected from endpoint restriction violation analysis. */
+export interface GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidence {
+  /** Endpoints in violation. */
+  endpointDetails?:
+    | GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidenceEndpointDetailsList
+    | undefined;
+}
+export type GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidenceList =
+  Array<GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidence>;
+/** Evidence concerning an SDK issue. */
+export interface GoogleChecksReportV1alphaCheckSdkIssueEvidence {
+  /** The SDK with an issue. */
+  sdk?: GoogleChecksReportV1alphaSdk | undefined;
+  /** The SDK version. */
+  sdkVersion?: string | undefined;
+}
+export type GoogleChecksReportV1alphaCheckSdkIssueEvidenceList =
+  Array<GoogleChecksReportV1alphaCheckSdkIssueEvidence>;
+/** Details of the permission in violation. */
+export interface GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidencePermissionDetails {
+  /** The permission in violation. */
+  permission?: GoogleChecksReportV1alphaPermission | undefined;
+}
+export type GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidencePermissionDetailsList =
+  Array<GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidencePermissionDetails>;
+/** Evidence collected from permission restriction violation analysis. */
+export interface GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidence {
+  /** Permissions in violation. */
+  permissionDetails?:
+    | GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidencePermissionDetailsList
+    | undefined;
+}
+export type GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidenceList =
+  Array<GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidence>;
+/** Evidence conerning an SDK that was found in your app. */
+export interface GoogleChecksReportV1alphaCheckSdkEvidence {
+  /** The SDK that was found in your app. */
+  sdk?: GoogleChecksReportV1alphaSdk | undefined;
+}
+export type GoogleChecksReportV1alphaCheckSdkEvidenceList =
+  Array<GoogleChecksReportV1alphaCheckSdkEvidence>;
+/** Evidence concerning an endpoint that was contacted by your app. */
+export interface GoogleChecksReportV1alphaCheckEndpointEvidence {
+  /** The endpoint that was contacted by your app. */
+  endpoint?: GoogleChecksReportV1alphaEndpoint | undefined;
+}
+export type GoogleChecksReportV1alphaCheckEndpointEvidenceList =
+  Array<GoogleChecksReportV1alphaCheckEndpointEvidence>;
+/** Evidence for a check. */
+export interface GoogleChecksReportV1alphaCheckEvidence {
+  /** Evidence concerning permissions that were found in your app. */
+  permissions?: GoogleChecksReportV1alphaCheckPermissionEvidenceList | undefined;
+  /** Evidence collected from SDK restriction violation analysis. */
+  sdkRestrictionViolations?:
+    | GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidenceList
+    | undefined;
+  /** Evidence concerning data types found in your app. */
+  dataTypes?: GoogleChecksReportV1alphaCheckDataTypeEvidenceList | undefined;
+  /** Evidence concerning data security. */
+  dataSecurity?: GoogleChecksReportV1alphaCheckDataSecurityEvidence | undefined;
+  /** Evidence collected from your privacy policy(s). */
+  privacyPolicyTexts?: GoogleChecksReportV1alphaCheckPrivacyPolicyTextEvidenceList | undefined;
+  /** Evidence collected from endpoint restriction violation analysis. */
+  endpointRestrictionViolations?:
+    | GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidenceList
+    | undefined;
+  /** Evidence concerning SDK issues. */
+  sdkIssues?: GoogleChecksReportV1alphaCheckSdkIssueEvidenceList | undefined;
+  /** Evidence collected from permission restriction violation analysis. */
+  permissionRestrictionViolations?:
+    | GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidenceList
+    | undefined;
+  /** Evidence concerning SDKs that were found in your app. */
+  sdks?: GoogleChecksReportV1alphaCheckSdkEvidenceList | undefined;
+  /** Evidence concerning endpoints that were contacted by your app. */
+  endpoints?: GoogleChecksReportV1alphaCheckEndpointEvidenceList | undefined;
+}
+export type StringList = Array<string>;
 /** A check that was run on your app. */
 export interface GoogleChecksReportV1alphaCheck {
-  /** The urgency or risk level of the check. */
-  severity?: GoogleChecksReportV1alphaCheckSeverityEnum | undefined;
-  /** Evidence that substantiates the check result. */
-  evidence?: GoogleChecksReportV1alphaCheckEvidence | undefined;
-  /** The result after running the check. */
-  state?: GoogleChecksReportV1alphaCheckStateEnum | undefined;
   /** Additional information about the check state in relation to past reports. */
   stateMetadata?: GoogleChecksReportV1alphaCheckStateMetadata | undefined;
-  /** Regions that are impacted by the check. For more info, see https://google.aip.dev/143#countries-and-regions. */
-  regionCodes?: StringList | undefined;
   /** The type of check that was run. A type will only appear once in a report's list of checks. */
   type?: GoogleChecksReportV1alphaCheckTypeEnum | undefined;
   /** Regulations and policies that serve as the legal basis for the check. */
   citations?: GoogleChecksReportV1alphaCheckCitationList | undefined;
+  /** The result after running the check. */
+  state?: GoogleChecksReportV1alphaCheckStateEnum | undefined;
+  /** The urgency or risk level of the check. */
+  severity?: GoogleChecksReportV1alphaCheckSeverityEnum | undefined;
+  /** Evidence that substantiates the check result. */
+  evidence?: GoogleChecksReportV1alphaCheckEvidence | undefined;
+  /** Regions that are impacted by the check. For more info, see https://google.aip.dev/143#countries-and-regions. */
+  regionCodes?: StringList | undefined;
 }
 export type GoogleChecksReportV1alphaCheckList = Array<GoogleChecksReportV1alphaCheck>;
 export type GoogleChecksReportV1alphaDataMonitoringResultMetadataBadgesItemEnum =
@@ -925,35 +908,15 @@ export type GoogleChecksReportV1alphaDataMonitoringResultMetadataBadgesItemEnumL
   Array<GoogleChecksReportV1alphaDataMonitoringResultMetadataBadgesItemEnum>;
 /** Information about a data monitoring result. */
 export interface GoogleChecksReportV1alphaDataMonitoringResultMetadata {
-  /** The timestamp when this result was last detected within the last 8 weeks. If not set, it wasn't detected within the last 8 weeks. */
-  lastDetectedTime?: string | undefined;
-  /** The timestamp when this result was first detected within the last 8 weeks. If not set, it wasn't detected within the last 8 weeks. */
-  firstDetectedTime?: string | undefined;
   /** Badges that apply to this result. */
   badges?: GoogleChecksReportV1alphaDataMonitoringResultMetadataBadgesItemEnumList | undefined;
+  /** The timestamp when this result was first detected within the last 8 weeks. If not set, it wasn't detected within the last 8 weeks. */
+  firstDetectedTime?: string | undefined;
   /** Your app's version name when this result was last detected within the last 8 weeks. If not set, it wasn't detected within the last 8 weeks. */
   lastDetectedAppVersion?: string | undefined;
+  /** The timestamp when this result was last detected within the last 8 weeks. If not set, it wasn't detected within the last 8 weeks. */
+  lastDetectedTime?: string | undefined;
 }
-/** Information about an SDK that was found in your app. */
-export interface GoogleChecksReportV1alphaDataMonitoringSdkResult {
-  /** Metadata about the result. */
-  metadata?: GoogleChecksReportV1alphaDataMonitoringResultMetadata | undefined;
-  /** The SDK that was found in your app. */
-  sdk?: GoogleChecksReportV1alphaSdk | undefined;
-}
-export type GoogleChecksReportV1alphaDataMonitoringSdkResultList =
-  Array<GoogleChecksReportV1alphaDataMonitoringSdkResult>;
-/** Information about an endpoint that was contacted by your app. */
-export interface GoogleChecksReportV1alphaDataMonitoringEndpointResult {
-  /** Metadata about the result. */
-  metadata?: GoogleChecksReportV1alphaDataMonitoringResultMetadata | undefined;
-  /** The endpoint that was contacted by your app. */
-  endpoint?: GoogleChecksReportV1alphaEndpoint | undefined;
-  /** The number of times this endpoint was contacted by your app. */
-  hitCount?: number | undefined;
-}
-export type GoogleChecksReportV1alphaDataMonitoringEndpointResultList =
-  Array<GoogleChecksReportV1alphaDataMonitoringEndpointResult>;
 /** Information about a permission that was found in your app. */
 export interface GoogleChecksReportV1alphaDataMonitoringPermissionResult {
   /** The permission that was found in your app. */
@@ -963,6 +926,15 @@ export interface GoogleChecksReportV1alphaDataMonitoringPermissionResult {
 }
 export type GoogleChecksReportV1alphaDataMonitoringPermissionResultList =
   Array<GoogleChecksReportV1alphaDataMonitoringPermissionResult>;
+/** Information about an SDK that was found in your app. */
+export interface GoogleChecksReportV1alphaDataMonitoringSdkResult {
+  /** Metadata about the result. */
+  metadata?: GoogleChecksReportV1alphaDataMonitoringResultMetadata | undefined;
+  /** The SDK that was found in your app. */
+  sdk?: GoogleChecksReportV1alphaSdk | undefined;
+}
+export type GoogleChecksReportV1alphaDataMonitoringSdkResultList =
+  Array<GoogleChecksReportV1alphaDataMonitoringSdkResult>;
 export type GoogleChecksReportV1alphaDataMonitoringDataTypeResultDataTypeEnum =
   | "DATA_TYPE_UNSPECIFIED"
   | "DATA_TYPE_APPROXIMATE_LOCATION"
@@ -1007,36 +979,64 @@ export type GoogleChecksReportV1alphaDataMonitoringDataTypeResultDataTypeEnum =
 export interface GoogleChecksReportV1alphaDataMonitoringDataTypeResult {
   /** The data type that was shared or collected by your app. */
   dataType?: GoogleChecksReportV1alphaDataMonitoringDataTypeResultDataTypeEnum | undefined;
-  /** Evidence collected about the data type. */
-  dataTypeEvidence?: GoogleChecksReportV1alphaDataTypeEvidence | undefined;
   /** Metadata about the result. */
   metadata?: GoogleChecksReportV1alphaDataMonitoringResultMetadata | undefined;
+  /** Evidence collected about the data type. */
+  dataTypeEvidence?: GoogleChecksReportV1alphaDataTypeEvidence | undefined;
 }
 export type GoogleChecksReportV1alphaDataMonitoringDataTypeResultList =
   Array<GoogleChecksReportV1alphaDataMonitoringDataTypeResult>;
+/** Information about an endpoint that was contacted by your app. */
+export interface GoogleChecksReportV1alphaDataMonitoringEndpointResult {
+  /** The endpoint that was contacted by your app. */
+  endpoint?: GoogleChecksReportV1alphaEndpoint | undefined;
+  /** The number of times this endpoint was contacted by your app. */
+  hitCount?: number | undefined;
+  /** Metadata about the result. */
+  metadata?: GoogleChecksReportV1alphaDataMonitoringResultMetadata | undefined;
+}
+export type GoogleChecksReportV1alphaDataMonitoringEndpointResultList =
+  Array<GoogleChecksReportV1alphaDataMonitoringEndpointResult>;
 /** Represents the data monitoring section of the report. */
 export interface GoogleChecksReportV1alphaDataMonitoring {
-  /** SDKs that your app uses. */
-  sdks?: GoogleChecksReportV1alphaDataMonitoringSdkResultList | undefined;
-  /** Endpoints that were found by dynamic analysis of your app. */
-  endpoints?: GoogleChecksReportV1alphaDataMonitoringEndpointResultList | undefined;
   /** Permissions that your app uses. */
   permissions?: GoogleChecksReportV1alphaDataMonitoringPermissionResultList | undefined;
+  /** SDKs that your app uses. */
+  sdks?: GoogleChecksReportV1alphaDataMonitoringSdkResultList | undefined;
   /** Data types that your app shares or collects. */
   dataTypes?: GoogleChecksReportV1alphaDataMonitoringDataTypeResultList | undefined;
+  /** Endpoints that were found by dynamic analysis of your app. */
+  endpoints?: GoogleChecksReportV1alphaDataMonitoringEndpointResultList | undefined;
+}
+export type GoogleChecksReportV1alphaAppBundleReleaseTypeEnum =
+  | "APP_BUNDLE_RELEASE_TYPE_UNSPECIFIED"
+  | "PUBLIC"
+  | "PRE_RELEASE";
+/** Information about the analyzed app bundle. */
+export interface GoogleChecksReportV1alphaAppBundle {
+  /** Unique id of the bundle. For example: "com.google.Gmail". */
+  bundleId?: string | undefined;
+  /** The version used throughout the operating system and store to identify the build such as the Android `versionCode` or iOS `CFBundleVersion`. */
+  versionId?: string | undefined;
+  /** Git commit hash or changelist number associated with the release. */
+  codeReferenceId?: string | undefined;
+  /** The user-visible version of the bundle such as the Android `versionName` or iOS `CFBundleShortVersionString`. For example: "7.21.1". */
+  version?: string | undefined;
+  /** Identifies the type of release. */
+  releaseType?: GoogleChecksReportV1alphaAppBundleReleaseTypeEnum | undefined;
 }
 /** Privacy report. */
 export interface GoogleChecksReportV1alphaReport {
-  /** Information about the analyzed app bundle. */
-  appBundle?: GoogleChecksReportV1alphaAppBundle | undefined;
-  /** List of checks that were run on the app bundle. */
-  checks?: GoogleChecksReportV1alphaCheckList | undefined;
   /** Resource name of the report. */
   name?: string | undefined;
   /** A URL to view results. */
   resultsUri?: string | undefined;
+  /** List of checks that were run on the app bundle. */
+  checks?: GoogleChecksReportV1alphaCheckList | undefined;
   /** Information related to data monitoring. */
   dataMonitoring?: GoogleChecksReportV1alphaDataMonitoring | undefined;
+  /** Information about the analyzed app bundle. */
+  appBundle?: GoogleChecksReportV1alphaAppBundle | undefined;
 }
 export interface GetAccountsReposOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1052,74 +1052,74 @@ export interface GetAccountsReposScansRequest {
 }
 /** Repo scan. */
 export interface GoogleChecksRepoScanV1alphaRepoScan {
-  /** CLI version. */
-  cliVersion?: string | undefined;
-  /** Identifier. Resource name of the scan. */
-  name?: string | undefined;
-  /** SCM metadata. */
-  scmMetadata?: GoogleChecksRepoScanV1alphaScmMetadata | undefined;
-  /** A URL to view results. */
-  resultsUri?: string | undefined;
-  /** Local scan path. */
-  localScanPath?: string | undefined;
   /** Data sources detected. */
   sources?: GoogleChecksRepoScanV1alphaSourceList | undefined;
+  /** Identifier. Resource name of the scan. */
+  name?: string | undefined;
+  /** CLI version. */
+  cliVersion?: string | undefined;
+  /** Local scan path. */
+  localScanPath?: string | undefined;
+  /** A URL to view results. */
+  resultsUri?: string | undefined;
+  /** SCM metadata. */
+  scmMetadata?: GoogleChecksRepoScanV1alphaScmMetadata | undefined;
 }
 export interface ListAccountsAppsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. The maximum number of results to return. The server may further constrain the maximum number of results returned in a single page. If unspecified, the server will decide the number of results to be returned. */
   pageSize?: number | undefined;
-  /** Required. The parent account. Example: `accounts/123` */
-  parent: string;
   /** Optional. A page token received from a previous `ListApps` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Required. The parent account. Example: `accounts/123` */
+  parent: string;
 }
 export type GoogleChecksAccountV1alphaAppList = Array<GoogleChecksAccountV1alphaApp>;
 /** The response message for AccountService.ListApps. */
 export interface GoogleChecksAccountV1alphaListAppsResponse {
-  /** A token which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The apps. */
   apps?: GoogleChecksAccountV1alphaAppList | undefined;
+  /** A token which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAccountsAppsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
 }
 export interface ListAccountsAppsReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token received from a previous `ListReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReports` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. Resource name of the app. Example: `accounts/123/apps/456` */
   parent: string;
-  /** Optional. An [AIP-160](https://google.aip.dev/160) filter string to filter checks within reports. Only checks that match the filter string are included in the response. Example: `state = FAILED` */
-  checksFilter?: string | undefined;
-  /** Optional. An [AIP-160](https://google.aip.dev/160) filter string to filter reports. Example: `appBundle.releaseType = PRE_RELEASE` */
-  filter?: string | undefined;
   /** Optional. The maximum number of reports to return. If unspecified, at most 10 reports will be returned. The maximum value is 50; values above 50 will be coerced to 50. */
   pageSize?: number | undefined;
+  /** Optional. An [AIP-160](https://google.aip.dev/160) filter string to filter reports. Example: `appBundle.releaseType = PRE_RELEASE` */
+  filter?: string | undefined;
+  /** Optional. An [AIP-160](https://google.aip.dev/160) filter string to filter checks within reports. Only checks that match the filter string are included in the response. Example: `state = FAILED` */
+  checksFilter?: string | undefined;
+  /** Optional. A page token received from a previous `ListReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReports` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleChecksReportV1alphaReportList = Array<GoogleChecksReportV1alphaReport>;
 /** The response message for ReportService.ListReports. */
@@ -1136,10 +1136,10 @@ export interface ListAccountsReposScansRequest {
   pageToken?: string | undefined;
   /** Optional. An [AIP-160](https://google.aip.dev/160) filter string to filter repo scans. Example: `scmMetadata.branch = main` */
   filter?: string | undefined;
-  /** Required. Resource name of the repo. Example: `accounts/123/repos/456` */
-  parent: string;
   /** Optional. The maximum number of repo scans to return. If unspecified, at most 10 repo scans will be returned. The maximum value is 50; values above 50 will be coerced to 50. */
   pageSize?: number | undefined;
+  /** Required. Resource name of the repo. Example: `accounts/123/repos/456` */
+  parent: string;
 }
 export type GoogleChecksRepoScanV1alphaRepoScanList = Array<GoogleChecksRepoScanV1alphaRepoScan>;
 /** The response message for RepoScanService.ListRepoScans. */
@@ -1156,13 +1156,13 @@ export type GoogleChecksReportV1alphaAnalyzeUploadRequestAppBinaryFileTypeEnum =
   | "IOS_IPA";
 /** The request message for ReportService.AnalyzeUpload. */
 export interface GoogleChecksReportV1alphaAnalyzeUploadRequest {
+  /** Optional. Git commit hash or changelist number associated with the upload. */
+  codeReferenceId?: string | undefined;
   /** Optional. The type of the uploaded app binary. If not provided, the server assumes APK file for Android and IPA file for iOS. */
   appBinaryFileType?:
     | GoogleChecksReportV1alphaAnalyzeUploadRequestAppBinaryFileTypeEnum
     | (string & {})
     | undefined;
-  /** Optional. Git commit hash or changelist number associated with the upload. */
-  codeReferenceId?: string | undefined;
 }
 export interface UploadMediaRequest extends GoogleChecksReportV1alphaAnalyzeUploadRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1524,63 +1524,53 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          versionId: S.optional(S.String),
-          bundleId: S.optional(S.String),
-          releaseType: S.optional(S.String),
-          codeReferenceId: S.optional(S.String),
-          version: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaAppBundle" });
+      return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          lastFailingTime: S.optional(S.String),
+          firstFailingTime: S.optional(S.String),
+          badges: S.optional(__S(64, __c2, 0)),
         }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaSdk" });
+      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckStateMetadata" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sdk: S.optional(__S(65, __c2, 1)),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckSdkEvidence" });
+      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckCitation" });
     case 3:
       return S.Array(__S(66, __c2, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          permission: S.optional(__S(65, __c2, 1)),
+          id: S.optional(S.String),
         }),
-      ).annotate({
-        identifier:
-          "GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidencePermissionDetails",
-      });
+      ).annotate({ identifier: "GoogleChecksReportV1alphaPermission" });
     case 5:
-      return S.Array(__S(68, __c2, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          permissionDetails: S.optional(__S(69, __c2, 5)),
+          permission: S.optional(__S(68, __c2, 4)),
+        }),
+      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckPermissionEvidence" });
+    case 6:
+      return S.Array(__S(69, __c2, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          sdk: S.optional(__S(68, __c2, 4)),
         }),
       ).annotate({
-        identifier: "GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidence",
+        identifier: "GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidenceSdkDetails",
       });
-    case 7:
-      return S.Array(__S(70, __c2, 6));
     case 8:
-      return S.suspend(() =>
-        S.Struct({
-          htmlContent: S.optional(S.String),
-          sourceUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaPolicyFragment" });
+      return S.Array(__S(71, __c2, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          policyFragment: S.optional(__S(72, __c2, 8)),
+          sdkDetails: S.optional(__S(72, __c2, 8)),
         }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaDataTypePrivacyPolicyTextEvidence" });
+      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidence" });
     case 10:
       return S.Array(__S(73, __c2, 9));
     case 11:
@@ -1602,9 +1592,9 @@ function __c2(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          exfiltratedDataType: S.optional(S.String),
+          attributedSdks: S.optional(__S(72, __c2, 8)),
           endpointDetails: S.optional(__S(77, __c2, 13)),
-          attributedSdks: S.optional(__S(67, __c2, 3)),
+          exfiltratedDataType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChecksReportV1alphaDataTypeEndpointEvidence" });
     case 15:
@@ -1612,21 +1602,36 @@ function __c2(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          privacyPolicyTexts: S.optional(__S(74, __c2, 10)),
-          permissions: S.optional(__S(69, __c2, 5)),
-          endpoints: S.optional(__S(79, __c2, 15)),
+          htmlContent: S.optional(S.String),
+          sourceUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaDataTypeEvidence" });
+      ).annotate({ identifier: "GoogleChecksReportV1alphaPolicyFragment" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          dataType: S.optional(S.String),
-          dataTypeEvidence: S.optional(__S(80, __c2, 16)),
+          policyFragment: S.optional(__S(80, __c2, 16)),
         }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckDataTypeEvidence" });
+      ).annotate({ identifier: "GoogleChecksReportV1alphaDataTypePrivacyPolicyTextEvidence" });
     case 18:
       return S.Array(__S(81, __c2, 17));
     case 19:
+      return S.suspend(() =>
+        S.Struct({
+          endpoints: S.optional(__S(79, __c2, 15)),
+          permissions: S.optional(__S(70, __c2, 6)),
+          privacyPolicyTexts: S.optional(__S(82, __c2, 18)),
+        }),
+      ).annotate({ identifier: "GoogleChecksReportV1alphaDataTypeEvidence" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          dataTypeEvidence: S.optional(__S(83, __c2, 19)),
+          dataType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckDataTypeEvidence" });
+    case 21:
+      return S.Array(__S(84, __c2, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           uri: S.optional(S.String),
@@ -1634,24 +1639,15 @@ function __c2(j: number): any {
       ).annotate({
         identifier: "GoogleChecksReportV1alphaCheckDataSecurityEvidenceDataInTransitInfo",
       });
-    case 20:
-      return S.Array(__S(83, __c2, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          dataInTransitInfo: S.optional(__S(84, __c2, 20)),
-        }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckDataSecurityEvidence" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          sdkVersion: S.optional(S.String),
-          sdk: S.optional(__S(65, __c2, 1)),
-        }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckSdkIssueEvidence" });
     case 23:
       return S.Array(__S(86, __c2, 22));
     case 24:
+      return S.suspend(() =>
+        S.Struct({
+          dataInTransitInfo: S.optional(__S(87, __c2, 23)),
+        }),
+      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckDataSecurityEvidence" });
+    case 25:
       return S.suspend(() =>
         S.Struct({
           endpointDetails: S.optional(__S(77, __c2, 13)),
@@ -1659,131 +1655,134 @@ function __c2(j: number): any {
       ).annotate({
         identifier: "GoogleChecksReportV1alphaCheckEndpointRestrictionViolationEvidence",
       });
-    case 25:
-      return S.Array(__S(88, __c2, 24));
     case 26:
-      return S.suspend(() =>
-        S.Struct({
-          sdkDetails: S.optional(__S(67, __c2, 3)),
-        }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckSdkRestrictionViolationEvidence" });
+      return S.Array(__S(89, __c2, 25));
     case 27:
-      return S.Array(__S(90, __c2, 26));
+      return S.suspend(() =>
+        S.Struct({
+          sdk: S.optional(__S(68, __c2, 4)),
+          sdkVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckSdkIssueEvidence" });
     case 28:
-      return S.suspend(() =>
-        S.Struct({
-          sdks: S.optional(__S(67, __c2, 3)),
-          permissionRestrictionViolations: S.optional(__S(71, __c2, 7)),
-          dataTypes: S.optional(__S(82, __c2, 18)),
-          dataSecurity: S.optional(__S(85, __c2, 21)),
-          privacyPolicyTexts: S.optional(__S(74, __c2, 10)),
-          sdkIssues: S.optional(__S(87, __c2, 23)),
-          endpointRestrictionViolations: S.optional(__S(89, __c2, 25)),
-          endpoints: S.optional(__S(77, __c2, 13)),
-          permissions: S.optional(__S(69, __c2, 5)),
-          sdkRestrictionViolations: S.optional(__S(91, __c2, 27)),
-        }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckEvidence" });
+      return S.Array(__S(91, __c2, 27));
     case 29:
-      return S.Array(S.String);
-    case 30:
       return S.suspend(() =>
         S.Struct({
-          badges: S.optional(__S(93, __c2, 29)),
-          firstFailingTime: S.optional(S.String),
-          lastFailingTime: S.optional(S.String),
+          permissionDetails: S.optional(__S(70, __c2, 6)),
         }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckStateMetadata" });
+      ).annotate({
+        identifier: "GoogleChecksReportV1alphaCheckPermissionRestrictionViolationEvidence",
+      });
+    case 30:
+      return S.Array(__S(93, __c2, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
+          permissions: S.optional(__S(70, __c2, 6)),
+          sdkRestrictionViolations: S.optional(__S(74, __c2, 10)),
+          dataTypes: S.optional(__S(85, __c2, 21)),
+          dataSecurity: S.optional(__S(88, __c2, 24)),
+          privacyPolicyTexts: S.optional(__S(82, __c2, 18)),
+          endpointRestrictionViolations: S.optional(__S(90, __c2, 26)),
+          sdkIssues: S.optional(__S(92, __c2, 28)),
+          permissionRestrictionViolations: S.optional(__S(94, __c2, 30)),
+          sdks: S.optional(__S(72, __c2, 8)),
+          endpoints: S.optional(__S(77, __c2, 13)),
         }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckCitation" });
+      ).annotate({ identifier: "GoogleChecksReportV1alphaCheckEvidence" });
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(95, __c2, 31));
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          severity: S.optional(S.String),
-          evidence: S.optional(__S(92, __c2, 28)),
-          state: S.optional(S.String),
-          stateMetadata: S.optional(__S(94, __c2, 30)),
-          regionCodes: S.optional(__S(32, __c1, 0)),
+          stateMetadata: S.optional(__S(65, __c2, 1)),
           type: S.optional(S.String),
-          citations: S.optional(__S(96, __c3, 0)),
+          citations: S.optional(__S(67, __c2, 3)),
+          state: S.optional(S.String),
+          severity: S.optional(S.String),
+          evidence: S.optional(__S(95, __c2, 31)),
+          regionCodes: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "GoogleChecksReportV1alphaCheck" });
+    case 1:
+      return S.Array(__S(96, __c3, 0));
     case 2:
-      return S.Array(__S(97, __c3, 1));
+      return S.suspend(() =>
+        S.Struct({
+          badges: S.optional(__S(64, __c2, 0)),
+          firstDetectedTime: S.optional(S.String),
+          lastDetectedAppVersion: S.optional(S.String),
+          lastDetectedTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleChecksReportV1alphaDataMonitoringResultMetadata" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          lastDetectedTime: S.optional(S.String),
-          firstDetectedTime: S.optional(S.String),
-          badges: S.optional(__S(93, __c2, 29)),
-          lastDetectedAppVersion: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaDataMonitoringResultMetadata" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          metadata: S.optional(__S(99, __c3, 3)),
-          sdk: S.optional(__S(65, __c2, 1)),
-        }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaDataMonitoringSdkResult" });
-    case 5:
-      return S.Array(__S(100, __c3, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          metadata: S.optional(__S(99, __c3, 3)),
-          endpoint: S.optional(__S(75, __c2, 11)),
-          hitCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaDataMonitoringEndpointResult" });
-    case 7:
-      return S.Array(__S(102, __c3, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          permission: S.optional(__S(65, __c2, 1)),
-          metadata: S.optional(__S(99, __c3, 3)),
+          permission: S.optional(__S(68, __c2, 4)),
+          metadata: S.optional(__S(98, __c3, 2)),
         }),
       ).annotate({ identifier: "GoogleChecksReportV1alphaDataMonitoringPermissionResult" });
-    case 9:
-      return S.Array(__S(104, __c3, 8));
-    case 10:
+    case 4:
+      return S.Array(__S(99, __c3, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          metadata: S.optional(__S(98, __c3, 2)),
+          sdk: S.optional(__S(68, __c2, 4)),
+        }),
+      ).annotate({ identifier: "GoogleChecksReportV1alphaDataMonitoringSdkResult" });
+    case 6:
+      return S.Array(__S(101, __c3, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           dataType: S.optional(S.String),
-          dataTypeEvidence: S.optional(__S(80, __c2, 16)),
-          metadata: S.optional(__S(99, __c3, 3)),
+          metadata: S.optional(__S(98, __c3, 2)),
+          dataTypeEvidence: S.optional(__S(83, __c2, 19)),
         }),
       ).annotate({ identifier: "GoogleChecksReportV1alphaDataMonitoringDataTypeResult" });
+    case 8:
+      return S.Array(__S(103, __c3, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          endpoint: S.optional(__S(75, __c2, 11)),
+          hitCount: S.optional(S.Number),
+          metadata: S.optional(__S(98, __c3, 2)),
+        }),
+      ).annotate({ identifier: "GoogleChecksReportV1alphaDataMonitoringEndpointResult" });
+    case 10:
+      return S.Array(__S(105, __c3, 9));
     case 11:
-      return S.Array(__S(106, __c3, 10));
+      return S.suspend(() =>
+        S.Struct({
+          permissions: S.optional(__S(100, __c3, 4)),
+          sdks: S.optional(__S(102, __c3, 6)),
+          dataTypes: S.optional(__S(104, __c3, 8)),
+          endpoints: S.optional(__S(106, __c3, 10)),
+        }),
+      ).annotate({ identifier: "GoogleChecksReportV1alphaDataMonitoring" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          sdks: S.optional(__S(101, __c3, 5)),
-          endpoints: S.optional(__S(103, __c3, 7)),
-          permissions: S.optional(__S(105, __c3, 9)),
-          dataTypes: S.optional(__S(107, __c3, 11)),
+          bundleId: S.optional(S.String),
+          versionId: S.optional(S.String),
+          codeReferenceId: S.optional(S.String),
+          version: S.optional(S.String),
+          releaseType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleChecksReportV1alphaDataMonitoring" });
+      ).annotate({ identifier: "GoogleChecksReportV1alphaAppBundle" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          appBundle: S.optional(__S(64, __c2, 0)),
-          checks: S.optional(__S(98, __c3, 2)),
           name: S.optional(S.String),
           resultsUri: S.optional(S.String),
-          dataMonitoring: S.optional(__S(108, __c3, 12)),
+          checks: S.optional(__S(97, __c3, 1)),
+          dataMonitoring: S.optional(__S(107, __c3, 11)),
+          appBundle: S.optional(__S(108, __c3, 12)),
         }),
       ).annotate({ identifier: "GoogleChecksReportV1alphaReport" });
   }
@@ -1827,12 +1826,12 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cliVersion: S.optional(S.String),
-          name: S.optional(S.String),
-          scmMetadata: S.optional(__S(577, __c18, 1)),
-          resultsUri: S.optional(S.String),
-          localScanPath: S.optional(S.String),
           sources: S.optional(__S(580, __c18, 4)),
+          name: S.optional(S.String),
+          cliVersion: S.optional(S.String),
+          localScanPath: S.optional(S.String),
+          resultsUri: S.optional(S.String),
+          scmMetadata: S.optional(__S(577, __c18, 1)),
         }),
       ).annotate({ identifier: "GoogleChecksRepoScanV1alphaRepoScan" });
   }
@@ -1844,8 +1843,8 @@ function __c7(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1859,8 +1858,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           apps: S.optional(__S(225, __c7, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChecksAccountV1alphaListAppsResponse" });
   }
@@ -1871,11 +1870,11 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1889,9 +1888,9 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(257, __c8, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(32, __c1, 0)),
+          operations: S.optional(__S(257, __c8, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1902,11 +1901,11 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          checksFilter: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          checksFilter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1934,8 +1933,8 @@ function __c10(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1960,8 +1959,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appBinaryFileType: S.optional(S.String),
           codeReferenceId: S.optional(S.String),
+          appBinaryFileType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChecksReportV1alphaAnalyzeUploadRequest" });
     case 1:
@@ -2044,8 +2043,8 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.optional(S.String),
           content: S.optional(S.String),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChecksAisafetyV1alphaTextInput" });
     case 1:
@@ -2057,25 +2056,25 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          prompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleChecksAisafetyV1alphaClassifyContentRequestContext" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           policyType: S.optional(S.String),
           threshold: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleChecksAisafetyV1alphaClassifyContentRequestPolicyConfig" });
-    case 3:
-      return S.Array(__S(482, __c15, 2));
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          prompt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleChecksAisafetyV1alphaClassifyContentRequestContext" });
+      return S.Array(__S(483, __c15, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           input: S.optional(__S(481, __c15, 1)),
-          policies: S.optional(__S(483, __c15, 3)),
+          context: S.optional(__S(482, __c15, 2)),
           classifierVersion: S.optional(S.String),
-          context: S.optional(__S(484, __c15, 4)),
+          policies: S.optional(__S(484, __c15, 4)),
         }),
       ).annotate({ identifier: "GoogleChecksAisafetyV1alphaClassifyContentRequest" });
     case 6:
@@ -2096,8 +2095,8 @@ function __c15(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          policyType: S.optional(S.String),
           violationResult: S.optional(S.String),
+          policyType: S.optional(S.String),
           score: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleChecksAisafetyV1alphaClassifyContentResponsePolicyResult" });
@@ -2133,8 +2132,8 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dataType: S.optional(S.String),
           lineNumber: S.optional(S.Number),
+          dataType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChecksRepoScanV1alphaCodeScanDataTypeClassification" });
     case 1:
@@ -2142,9 +2141,9 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          endLine: S.optional(S.Number),
           code: S.optional(S.String),
           path: S.optional(S.String),
-          endLine: S.optional(S.Number),
           startLine: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleChecksRepoScanV1alphaSourceCode" });
@@ -2167,10 +2166,10 @@ function __c17(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          localScanPath: S.optional(S.String),
           scmMetadata: S.optional(__S(577, __c18, 1)),
-          cliAnalysis: S.optional(__S(549, __c17, 5)),
           cliVersion: S.optional(S.String),
+          cliAnalysis: S.optional(__S(549, __c17, 5)),
+          localScanPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChecksRepoScanV1alphaGenerateScanRequest" });
     case 7:
@@ -2203,27 +2202,27 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          branch: S.optional(S.String),
           remoteUri: S.optional(S.String),
           revisionId: S.optional(S.String),
           pullRequest: S.optional(__S(576, __c18, 0)),
+          branch: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChecksRepoScanV1alphaScmMetadata" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          lineNumber: S.optional(S.Number),
-          codeExcerpt: S.optional(S.String),
-          path: S.optional(S.String),
           startLineNumber: S.optional(S.Number),
+          path: S.optional(S.String),
+          codeExcerpt: S.optional(S.String),
+          lineNumber: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleChecksRepoScanV1alphaCodeAttribution" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          codeAttribution: S.optional(__S(578, __c18, 2)),
           falsePositive: S.optional(S.Boolean),
           dataType: S.optional(S.String),
+          codeAttribution: S.optional(__S(578, __c18, 2)),
         }),
       ).annotate({ identifier: "GoogleChecksRepoScanV1alphaSource" });
     case 4:
@@ -2239,18 +2238,18 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
           details: S.optional(__S(609, __c19, 1)),
           code: S.optional(S.Number),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          done: S.optional(S.Boolean),
-          name: S.optional(S.String),
           error: S.optional(__S(610, __c19, 2)),
+          done: S.optional(S.Boolean),
           metadata: S.optional(__S(608, __c19, 0)),
+          name: S.optional(S.String),
           response: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "Operation" });
