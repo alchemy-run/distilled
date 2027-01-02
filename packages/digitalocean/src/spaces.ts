@@ -82,7 +82,15 @@ export const layerS3Keys = (
   Layer.effect(
     S3Keys,
     Effect.gen(function* () {
-      const credentials = yield* yield* Credentials;
+      const credentials = yield* (yield* Credentials).pipe(
+        Effect.mapError(
+          (cause) =>
+            new SpacesCredentialsError({
+              message: "Could not get the DigitalOcean token to create a Spaces key.",
+              cause,
+            }),
+        ),
+      );
       const keys =
         credentials.spacesAccessKeyId !== undefined &&
         credentials.spacesSecretAccessKey !== undefined
