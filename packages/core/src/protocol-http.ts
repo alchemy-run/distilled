@@ -19,7 +19,7 @@ import { getAnn, getProps, resolveNode, someBelow } from "./annotations.ts";
 import type { BigIntCodec } from "./bigint.ts";
 import * as Category from "./category.ts";
 import { ConfigError } from "./config.ts";
-import { isEffectStream, isOpaqueValue } from "./plain-values.ts";
+import { isEffectStream, isOpaqueValue, setOwnKey } from "./plain-values.ts";
 import { parseServerRetryHint } from "./retry-after.ts";
 import { decodingDefaultOf, hasDecodingDefault } from "./schema-lite-impl.ts";
 import * as Schema from "./schema-lite-typed.ts";
@@ -174,7 +174,8 @@ const renameTable = (
   dict: KeyDictionaryEntries,
   direction: "encode" | "decode",
 ): Record<string, string> =>
-  (tablesOf(dict)[direction] ??=
+  (tablesOf(dict)[direction] ??= Object.assign(
+    Object.create(null),
     direction === "decode"
       ? Object.fromEntries(
           Object.entries(dict).flatMap(([ts, wire]) =>
@@ -186,7 +187,8 @@ const renameTable = (
             ts,
             typeof wire === "string" ? wire : wire[0]!,
           ]),
-        ));
+        ),
+  ));
 
 /** The TS name of the first entry that lists `wire` as one of its spellings. */
 const tsNameOf = (dict: KeyDictionaryEntries, wire: string): string | undefined => {
@@ -220,7 +222,7 @@ export const mapKeysByDictionary = (
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
     if (v === undefined) continue;
-    out[rename[k] ?? k] = mapKeysByDictionary(dict, v, direction);
+    setOwnKey(out, rename[k] ?? k, mapKeysByDictionary(dict, v, direction));
   }
   return out;
 };
@@ -447,7 +449,7 @@ const walkKeys = (
     const rename = dict ? renameTable(dict, direction) : undefined;
     const obj: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-      if (v !== undefined) obj[direction === "decode" ? (rename?.[k] ?? k) : k] = v;
+      if (v !== undefined) setOwnKey(obj, direction === "decode" ? (rename?.[k] ?? k) : k, v);
     }
     const present = Object.keys(obj).filter((k) => obj[k] !== undefined && obj[k] !== null);
     const disc = unionCases.discriminator;
@@ -482,10 +484,10 @@ const walkKeys = (
     const out: Record<string, unknown> = {};
     if (direction === "encode") {
       // Every given key goes out, like the plain dictionary walk.
-      for (const [k, v] of Object.entries(obj)) out[rename?.[k] ?? k] = mapValue(k, v);
+      for (const [k, v] of Object.entries(obj)) setOwnKey(out, rename?.[k] ?? k, mapValue(k, v));
     } else {
       for (const k of best ? unionCases.cases[best.index]! : Object.keys(obj)) {
-        out[k] = mapValue(k, obj[k]);
+        setOwnKey(out, k, mapValue(k, obj[k]));
       }
     }
     return out;
@@ -571,16 +573,19 @@ const walkKeys = (
       if (consumed.has(k) || v === undefined) continue;
       const renamed = dict
         ? direction === "encode"
-          ? (dict[k] ?? k)
+          ? (renameTable(dict, "encode")[k] ?? k)
           : (tsNameOf(dict, k) ?? k)
         : k;
 
-      out[typeof renamed === "string" ? renamed : renamed[0]] =
+      setOwnKey(
+        out,
+        renamed,
         isigs && isigs.length
           ? walkKeys(isigs[0]!.type, v, direction, dict, bigInts)
           : dict
             ? mapKeysByDictionary(dict, v, direction)
-            : v;
+            : v,
+      );
     }
     return out;
   }
