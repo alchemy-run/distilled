@@ -1,0 +1,180 @@
+{
+  "description": "The lists and maps the spec requires in a dashboard's or a variable's `spec` are `null` when the caller left them out, but the spec types none of them as nullable. Every operation that answers a dashboard failed under `ResponseValidation.strict` when a list or map outside a union was `null`, and code that read `spec.elements` or a variable's `options` by its type got `null`. On Grafana 13.4.0 (`grafana/grafana:13.4.0`, 2027-01-02, basic auth as the server admin), `POST /apis/dashboard.grafana.app/v2/namespaces/default/dashboards` with `{\"metadata\":{\"name\":\"n\"},\"spec\":{\"title\":\"t\"}}` answers 201 with `\"spec\":{\"annotations\":null,\"cursorSync\":\"\",\"elements\":null,\"layout\":{\"kind\":\"GridLayout\",\"spec\":{\"items\":null}},\"links\":null,\"preload\":false,\"tags\":null,\"timeSettings\":{…,\"autoRefreshIntervals\":null,…},\"title\":\"t\",\"variables\":null}`, and the `GET` answers the same. Each other member here was `null` on the create and the `GET` of a dashboard with that element, layout, link or variable and without the member. `POST …/variables` with `{\"kind\":\"CustomVariable\",\"spec\":{\"name\":\"x\"}}` answers `\"options\":null`, and an `AdhocVariable` answers `\"baseFilters\":null,\"filters\":null,\"defaultKeys\":null`. The `layout` of a row or a tab is `null` too when it was left out: `{\"kind\":\"RowsLayoutRow\",\"spec\":{\"title\":\"r\"}}` comes back with `\"layout\":null`. So are three numbers, as the spec's own descriptions say: a threshold's `value`, which the first step of `\"steps\":[{\"value\":null,\"color\":\"green\"},{\"value\":80,\"color\":\"red\"}]` has, and a range mapping's `from` and `to`, `\"options\":{\"from\":null,\"to\":null,\"result\":{\"text\":\"x\"}}`. The members are nullable. `DashboardAnnotationPanelFilter.ids` is left as it was: Grafana refuses a filter without it.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardSpec/members/annotations/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardSpec/members/elements/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardSpec/members/links/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardSpec/members/tags/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardSpec/members/variables/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardTimeSettingsSpec/members/autoRefreshIntervals/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardGridLayoutSpec/members/items/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardAutoGridLayoutSpec/members/items/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardRowsLayoutSpec/members/rows/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardTabsLayoutSpec/members/tabs/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardRowsLayoutRowSpec/members/layout/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardTabsLayoutTabSpec/members/layout/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardConditionalRenderingGroupSpec/members/items/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardQueryConditionalRenderingGroupSpec/members/items/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardPanelSpec/members/links/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardQueryGroupSpec/members/queries/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardQueryGroupSpec/members/transformations/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardDataQueryKind/members/spec/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardVizConfigSpec/members/options/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardFieldConfigSource/members/overrides/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardV2FieldConfigSourceOverrides/members/properties/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardThresholdsConfig/members/steps/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardValueMap/members/options/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardDashboardLink/members/tags/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardQueryVariableSpec/members/options/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardCustomVariableSpec/members/options/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardDatasourceVariableSpec/members/options/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardIntervalVariableSpec/members/options/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardGroupByVariableSpec/members/options/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardAdhocVariableSpec/members/baseFilters/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardAdhocVariableSpec/members/defaultKeys/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardAdhocVariableSpec/members/filters/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardThreshold/members/value/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardV2RangeMapOptions/members/from/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardV2RangeMapOptions/members/to/traits/com.distilled.openapi#nullable",
+      "value": {}
+    }
+  ]
+}

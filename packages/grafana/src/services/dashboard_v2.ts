@@ -138,7 +138,7 @@ export interface DashboardDataQueryKind {
   group: string;
   kind: string;
   labels?: DashboardDataQueryKindLabelsMap | undefined;
-  spec: DashboardDataQueryKindSpecMap;
+  spec: DashboardDataQueryKindSpecMap | null;
   version: string;
 }
 export interface DashboardAnnotationQuerySpec {
@@ -202,7 +202,7 @@ export type DashboardQueryConditionalRenderingGroupSpecItemsList =
   Array<DashboardConditionalRenderingVariableKindOrConditionalRenderingTimeRangeSizeKind>;
 export interface DashboardQueryConditionalRenderingGroupSpec {
   condition: string;
-  items: DashboardQueryConditionalRenderingGroupSpecItemsList;
+  items: DashboardQueryConditionalRenderingGroupSpecItemsList | null;
   visibility: string;
 }
 /** Conditional rendering group of a panel query. Same as ConditionalRenderingGroupKind without the data item, which cannot be evaluated for a query since it would depend on the data that the query produces. */
@@ -263,9 +263,9 @@ export interface DashboardTransformationKind {
 }
 export type DashboardQueryGroupSpecTransformationsList = Array<DashboardTransformationKind>;
 export interface DashboardQueryGroupSpec {
-  queries: DashboardQueryGroupSpecQueriesList;
+  queries: DashboardQueryGroupSpecQueriesList | null;
   queryOptions: DashboardQueryOptionsSpec;
-  transformations: DashboardQueryGroupSpecTransformationsList;
+  transformations: DashboardQueryGroupSpecTransformationsList | null;
 }
 export interface DashboardQueryGroupKind {
   kind: string;
@@ -358,11 +358,11 @@ export interface DashboardValueMappingResult {
 }
 export interface DashboardV2RangeMapOptions {
   /** Min value of the range. It can be null which means -Infinity */
-  from: number;
+  from: number | null;
   /** Config to apply when the value is within the range */
   result: DashboardValueMappingResult;
   /** Max value of the range. It can be null which means +Infinity */
-  to: number;
+  to: number | null;
 }
 /** Maps numerical ranges to a display text and color. For example, if a value is within a certain range, you can configure a range value mapping to display Low or High rather than the number. */
 export interface DashboardRangeMap {
@@ -400,7 +400,7 @@ export type DashboardValueMapOptionsMap = {
 /** Maps text values to a color or different display text and color. For example, you can configure a value mapping so that all instances of the value 10 appear as Perfection! rather than the number. */
 export interface DashboardValueMap {
   /** Map with <value_to_match>: ValueMappingResult. For example: { "10": { text: "Perfection!", color: "green" } } */
-  options: DashboardValueMapOptionsMap;
+  options: DashboardValueMapOptionsMap | null;
   type: string;
 }
 export type DashboardValueMapOrRangeMapOrRegexMapOrSpecialValueMap =
@@ -414,14 +414,14 @@ export type DashboardFieldConfigMappingsList =
 export interface DashboardThreshold {
   color: string;
   /** Value null means -Infinity */
-  value: number;
+  value: number | null;
   /** Optional dashboard-variable expression (e.g. `$myVar`) resolved at render time; `value` is the numeric fallback when the expression cannot be resolved to a single finite number. */
   valueExpr?: string | undefined;
 }
 export type DashboardThresholdsConfigStepsList = Array<DashboardThreshold>;
 export interface DashboardThresholdsConfig {
   mode: string;
-  steps: DashboardThresholdsConfigStepsList;
+  steps: DashboardThresholdsConfigStepsList | null;
 }
 /** Maps field-config property ids (e.g. `min`, `unit` or `custom.lineWidth`) to a dashboard-variable expression resolved at render time. The property's own value is the fallback when the expression doesn't resolve to a valid value for that property. */
 export type DashboardFieldConfigVarMappingsMap = { [key: string]: string | undefined };
@@ -478,7 +478,7 @@ export interface DashboardV2FieldConfigSourceOverrides {
   /** Describes config override rules created when interacting with Grafana. */
   __systemRef?: string | undefined;
   matcher: DashboardMatcherConfig;
-  properties: DashboardV2FieldConfigSourceOverridesPropertiesList;
+  properties: DashboardV2FieldConfigSourceOverridesPropertiesList | null;
 }
 /** Overrides are the options applied to specific fields overriding the defaults. */
 export type DashboardFieldConfigSourceOverridesList = Array<DashboardV2FieldConfigSourceOverrides>;
@@ -487,13 +487,13 @@ export interface DashboardFieldConfigSource {
   /** Defaults are the options applied to all fields. */
   defaults: DashboardFieldConfig;
   /** Overrides are the options applied to specific fields overriding the defaults. */
-  overrides: DashboardFieldConfigSourceOverridesList;
+  overrides: DashboardFieldConfigSourceOverridesList | null;
 }
 export type DashboardVizConfigSpecOptionsMap = { [key: string]: unknown | undefined };
 /** --- Kinds --- */
 export interface DashboardVizConfigSpec {
   fieldConfig: DashboardFieldConfigSource;
-  options: DashboardVizConfigSpecOptionsMap;
+  options: DashboardVizConfigSpecOptionsMap | null;
 }
 export interface DashboardVizConfigKind {
   /** The group is the plugin ID */
@@ -507,7 +507,7 @@ export interface DashboardPanelSpec {
   /** Shown in a info icon tooltip next to panel title */
   description?: string | undefined;
   id: number;
-  links: DashboardPanelSpecLinksList;
+  links: DashboardPanelSpecLinksList | null;
   /** Shown in a sub header below the title. */
   subtitle?: string | undefined;
   title: string;
@@ -538,7 +538,7 @@ export type DashboardConditionalRenderingGroupSpecItemsList =
   Array<DashboardConditionalRenderingVariableKindOrConditionalRenderingDataKindOrConditionalRenderingTimeRangeSizeKind>;
 export interface DashboardConditionalRenderingGroupSpec {
   condition: string;
-  items: DashboardConditionalRenderingGroupSpecItemsList;
+  items: DashboardConditionalRenderingGroupSpecItemsList | null;
   visibility: string;
 }
 export interface DashboardConditionalRenderingGroupKind {
@@ -569,7 +569,7 @@ export interface DashboardAutoGridLayoutSpec {
   columnWidthMode: string;
   fillScreen?: boolean | undefined;
   fitContent?: boolean | undefined;
-  items: DashboardAutoGridLayoutSpecItemsList;
+  items: DashboardAutoGridLayoutSpecItemsList | null;
   matchRowHeights?: boolean | undefined;
   maxColumnCount?: number | undefined;
   maxHeight?: number | undefined;
@@ -604,7 +604,7 @@ export interface DashboardGridLayoutItemKind {
 }
 export type DashboardGridLayoutSpecItemsList = Array<DashboardGridLayoutItemKind>;
 export interface DashboardGridLayoutSpec {
-  items: DashboardGridLayoutSpecItemsList;
+  items: DashboardGridLayoutSpecItemsList | null;
 }
 export interface DashboardGridLayoutKind {
   kind: string;
@@ -668,12 +668,12 @@ export interface DashboardDatasourceControlSourceRef {
 /** Adhoc variable specification */
 export interface DashboardAdhocVariableSpec {
   allowCustomValue: boolean;
-  baseFilters: DashboardAdhocVariableSpecBaseFiltersList;
-  defaultKeys: DashboardAdhocVariableSpecDefaultKeysList;
+  baseFilters: DashboardAdhocVariableSpecBaseFiltersList | null;
+  defaultKeys: DashboardAdhocVariableSpecDefaultKeysList | null;
   description?: string | undefined;
   /** Whether the group-by operator is enabled in the ad hoc filter combobox. */
   enableGroupBy?: boolean | undefined;
-  filters: DashboardAdhocVariableSpecFiltersList;
+  filters: DashboardAdhocVariableSpecFiltersList | null;
   hide: string;
   label?: string | undefined;
   name: string;
@@ -733,7 +733,7 @@ export interface DashboardCustomVariableSpec {
   label?: string | undefined;
   multi: boolean;
   name: string;
-  options: DashboardCustomVariableSpecOptionsList;
+  options: DashboardCustomVariableSpecOptionsList | null;
   origin?: DashboardDatasourceControlSourceRef | undefined;
   query: string;
   skipUrlSync: boolean;
@@ -756,7 +756,7 @@ export interface DashboardDatasourceVariableSpec {
   label?: string | undefined;
   multi: boolean;
   name: string;
-  options: DashboardDatasourceVariableSpecOptionsList;
+  options: DashboardDatasourceVariableSpecOptionsList | null;
   origin?: DashboardDatasourceControlSourceRef | undefined;
   pluginId: string;
   refresh: string;
@@ -780,7 +780,7 @@ export interface DashboardGroupByVariableSpec {
   label?: string | undefined;
   multi: boolean;
   name: string;
-  options: DashboardGroupByVariableSpecOptionsList;
+  options: DashboardGroupByVariableSpecOptionsList | null;
   origin?: DashboardDatasourceControlSourceRef | undefined;
   skipUrlSync: boolean;
 }
@@ -803,7 +803,7 @@ export interface DashboardIntervalVariableSpec {
   hide: string;
   label?: string | undefined;
   name: string;
-  options: DashboardIntervalVariableSpecOptionsList;
+  options: DashboardIntervalVariableSpecOptionsList | null;
   origin?: DashboardDatasourceControlSourceRef | undefined;
   query: string;
   refresh: string;
@@ -828,7 +828,7 @@ export interface DashboardQueryVariableSpec {
   label?: string | undefined;
   multi: boolean;
   name: string;
-  options: DashboardQueryVariableSpecOptionsList;
+  options: DashboardQueryVariableSpecOptionsList | null;
   origin?: DashboardDatasourceControlSourceRef | undefined;
   placeholder?: string | undefined;
   query: DashboardDataQueryKind;
@@ -879,7 +879,7 @@ export type DashboardTabsLayoutTabSpecVariablesList =
 export interface DashboardTabsLayoutTabSpec {
   annotations?: DashboardTabsLayoutTabSpecAnnotationsList | undefined;
   conditionalRendering?: DashboardConditionalRenderingGroupKind | undefined;
-  layout: DashboardGridLayoutKindOrRowsLayoutKindOrAutoGridLayoutKindOrTabsLayoutKind;
+  layout: DashboardGridLayoutKindOrRowsLayoutKindOrAutoGridLayoutKindOrTabsLayoutKind | null;
   /** Prompts viewers can run on the panels in this tab, offered by plugins in the tab's controls. */
   prompts?: DashboardTabsLayoutTabSpecPromptsList | undefined;
   repeat?: DashboardAutoGridRepeatOptions | undefined;
@@ -892,7 +892,7 @@ export interface DashboardTabsLayoutTabKind {
 }
 export type DashboardTabsLayoutSpecTabsList = Array<DashboardTabsLayoutTabKind>;
 export interface DashboardTabsLayoutSpec {
-  tabs: DashboardTabsLayoutSpecTabsList;
+  tabs: DashboardTabsLayoutSpecTabsList | null;
 }
 export interface DashboardTabsLayoutKind {
   kind: string;
@@ -914,7 +914,7 @@ export interface DashboardRowsLayoutRowSpec {
   conditionalRendering?: DashboardConditionalRenderingGroupKind | undefined;
   fillScreen?: boolean | undefined;
   hideHeader?: boolean | undefined;
-  layout: DashboardGridLayoutKindOrAutoGridLayoutKindOrTabsLayoutKindOrRowsLayoutKind;
+  layout: DashboardGridLayoutKindOrAutoGridLayoutKindOrTabsLayoutKindOrRowsLayoutKind | null;
   /** Prompts viewers can run on the panels in this row, offered by plugins in the row's controls. */
   prompts?: DashboardRowsLayoutRowSpecPromptsList | undefined;
   repeat?: DashboardAutoGridRepeatOptions | undefined;
@@ -927,7 +927,7 @@ export interface DashboardRowsLayoutRowKind {
 }
 export type DashboardRowsLayoutSpecRowsList = Array<DashboardRowsLayoutRowKind>;
 export interface DashboardRowsLayoutSpec {
-  rows: DashboardRowsLayoutSpecRowsList;
+  rows: DashboardRowsLayoutSpecRowsList | null;
 }
 export interface DashboardRowsLayoutKind {
   kind: string;
@@ -955,7 +955,7 @@ export interface DashboardDashboardLink {
   /** Placement can be used to display the link somewhere else on the dashboard other than above the visualisations. */
   placement?: string | undefined;
   /** List of tags to limit the linked dashboards. If empty, all dashboards will be displayed. Only valid if the type is dashboards */
-  tags: DashboardDashboardLinkTagsList;
+  tags: DashboardDashboardLinkTagsList | null;
   /** If true, the link will be opened in a new tab */
   targetBlank: boolean;
   /** Title to display with the link */
@@ -995,7 +995,7 @@ export interface DashboardTimeSettingsSpec {
   /** Refresh rate of dashboard. Represented via interval string, e.g. "5s", "1m", "1h", "1d". v1: refresh */
   autoRefresh: string;
   /** Interval options available in the refresh picker dropdown. v1: timepicker.refresh_intervals */
-  autoRefreshIntervals: DashboardTimeSettingsSpecAutoRefreshIntervalsList;
+  autoRefreshIntervals: DashboardTimeSettingsSpecAutoRefreshIntervalsList | null;
   /** The month that the fiscal year starts on. 0 = January, 11 = December */
   fiscalYearStartMonth: number;
   /** Start time range for dashboard. Accepted values are relative time strings like "now-6h" or absolute time strings like "2020-07-10T08:00:00.000Z". */
@@ -1017,17 +1017,17 @@ export interface DashboardTimeSettingsSpec {
 export type DashboardSpecVariablesList =
   Array<DashboardQueryVariableKindOrTextVariableKindOrConstantVariableKindOrDatasourceVariableKindOrIntervalVariableKindOrCustomVariableKindOrGroupByVariableKindOrAdhocVariableKindOrSwitchVariableKind>;
 export interface DashboardSpec {
-  annotations: DashboardSpecAnnotationsList;
+  annotations: DashboardSpecAnnotationsList | null;
   /** Configuration of dashboard cursor sync behavior. "Off" for no shared crosshair or tooltip (default). "Crosshair" for shared crosshair. "Tooltip" for shared crosshair AND shared tooltip. */
   cursorSync: string;
   /** Description of dashboard. */
   description?: string | undefined;
   /** Whether a dashboard is editable or not. */
   editable?: boolean | undefined;
-  elements: DashboardSpecElementsMap;
+  elements: DashboardSpecElementsMap | null;
   layout: DashboardGridLayoutKindOrRowsLayoutKindOrAutoGridLayoutKindOrTabsLayoutKind;
   /** Links with references to other dashboards or external websites. */
-  links: DashboardSpecLinksList;
+  links: DashboardSpecLinksList | null;
   /** When set to true, the dashboard will redraw panels at an interval matching the pixel width. This will keep data "moving left" regardless of the query refresh rate. This setting helps avoid dashboards presenting stale live data. */
   liveNow?: boolean | undefined;
   preferences?: DashboardPreferences | undefined;
@@ -1038,12 +1038,12 @@ export interface DashboardSpec {
   /** Plugins only. The version of the dashboard installed together with the plugin. This is used to determine if the dashboard should be updated when the plugin is updated. */
   revision?: number | undefined;
   /** Tags associated with dashboard. */
-  tags: DashboardSpecTagsList;
+  tags: DashboardSpecTagsList | null;
   timeSettings: DashboardTimeSettingsSpec;
   /** Title of dashboard. */
   title: string;
   /** Configured template variables. */
-  variables: DashboardSpecVariablesList;
+  variables: DashboardSpecVariablesList | null;
 }
 /** ConversionStatus is the status of the conversion of the dashboard. */
 export interface DashboardConversionStatus {
@@ -1923,7 +1923,7 @@ function __c3(j: number): any {
           group: S.String,
           kind: S.String,
           labels: S.optional(__S(64, __c2, 0)),
-          spec: __S(98, __c3, 2),
+          spec: S.NullOr(__S(98, __c3, 2)),
           version: S.String,
         }),
       ).annotate({ identifier: "DashboardDataQueryKind" });
@@ -1996,7 +1996,7 @@ function __c3(j: number): any {
           keepTime: S.Boolean,
           origin: S.optional(__S(112, __c3, 16)),
           placement: S.optional(S.String),
-          tags: __S(32, __c1, 0),
+          tags: S.NullOr(__S(32, __c1, 0)),
           targetBlank: S.Boolean,
           title: S.String,
           tooltip: S.String,
@@ -2026,7 +2026,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           autoRefresh: S.String,
-          autoRefreshIntervals: __S(32, __c1, 0),
+          autoRefreshIntervals: S.NullOr(__S(32, __c1, 0)),
           fiscalYearStartMonth: S.Number,
           from: S.String,
           hideTimepicker: S.Boolean,
@@ -2040,22 +2040,22 @@ function __c3(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          annotations: __S(105, __c3, 9),
+          annotations: S.NullOr(__S(105, __c3, 9)),
           cursorSync: S.String,
           description: S.optional(S.String),
           editable: S.optional(S.Boolean),
-          elements: __S(106, __c3, 10),
+          elements: S.NullOr(__S(106, __c3, 10)),
           layout: S.Unknown,
-          links: __S(115, __c3, 19),
+          links: S.NullOr(__S(115, __c3, 19)),
           liveNow: S.optional(S.Boolean),
           preferences: S.optional(__S(116, __c3, 20)),
           preload: S.Boolean,
           prompts: S.optional(__S(111, __c3, 15)),
           revision: S.optional(S.Number),
-          tags: __S(32, __c1, 0),
+          tags: S.NullOr(__S(32, __c1, 0)),
           timeSettings: __S(119, __c3, 23),
           title: S.String,
-          variables: __S(113, __c3, 17),
+          variables: S.NullOr(__S(113, __c3, 17)),
         }),
       ).annotate({ identifier: "DashboardSpec" });
     case 25:

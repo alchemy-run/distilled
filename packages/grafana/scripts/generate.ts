@@ -18,6 +18,7 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
@@ -99,6 +100,15 @@ const grafanaSpec = (apis: boolean): SdkSpec => ({
     MERGE_PATCH_TRAIT in m.traits && !m.target.startsWith("smithy.api#")
       ? `T.MergePatch<${tsRef(m.target)}>`
       : undefined,
+
+  // An error's member that holds one of the model's shapes has that shape's
+  // type (`QueryFailed.results`); core copies the value from the body as is.
+  errors: {
+    field: (name, target) => {
+      const type = target.split("#")[1] ?? "";
+      return `  ${name}: ${JSON_PRELUDE[type] ?? `S.Unknown as any as S.Schema<${type}>`},`;
+    },
+  },
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
