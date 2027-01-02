@@ -545,6 +545,28 @@ describe("key dictionary spellings", () => {
   });
 });
 
+describe("keys named like an Object.prototype member", () => {
+  const dict = { fooBar: "foo_bar" };
+  const json = '{"id":"1","__proto__":{"status":"active"},"constructor":"c"}';
+  const schemas: Record<string, S.Schema<unknown>> = {
+    "a struct that does not declare them": S.Struct({ id: S.optional(S.String) }),
+    "an opaque value": S.Unknown,
+    "a union with no matching case": S.Unknown.pipe(
+      T.UnionCases([["other"]], { key: "type", values: ["other"] }, [{}]),
+    ),
+  };
+
+  for (const [name, schema] of Object.entries(schemas)) {
+    for (const direction of ["decode", "encode"] as const) {
+      test(`${direction} keeps them own keys of ${name}`, () => {
+        const mapped = mapKeys(schema.ast, JSON.parse(json), direction, dict);
+        expect(JSON.stringify(mapped)).toBe(json);
+        expect(Object.getPrototypeOf(mapped)).toBe(Object.prototype);
+      });
+    }
+  }
+});
+
 describe("originFromConfig", () => {
   const refusal = (value: string) => {
     const origin = originFromConfig("Base URL", value);
