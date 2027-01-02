@@ -1,0 +1,55 @@
+{
+  "description": "The five lists that take `cursor` and `limit` return the next cursor as `next`, a name the converter does not recognise. Source: https://cubicle.sh/docs/api/requests/#pagination.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ListBoxes/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "next",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ListForks/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "next",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#GetCommandHistory/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "next",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ListDirectory/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "next",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ListSnapshots/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "next",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}
