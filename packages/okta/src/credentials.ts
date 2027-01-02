@@ -11,10 +11,14 @@
  * There is no global Okta host -- every org has its own domain
  * (`https://dev-123456.okta.com`, a custom domain, ...), so `apiBaseUrl` is
  * required.
+ *
+ * An OAuth access token expires after an hour: `OktaOAuth.org(...).credentials`
+ * (`@distilled.cloud/okta/OAuth`) signs the user in and refreshes it.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -30,8 +34,11 @@ export interface Config {
   readonly authScheme: AuthScheme;
 }
 
+/** `OktaOAuth.org(...).credentials` fails with `TokenError` when it can't get or refresh the user's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("OktaCredentials") {}
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
+    "OktaCredentials",
+  ) {}
 
 /**
  * The org base URL of the operations that send no credentials (the
