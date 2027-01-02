@@ -433,6 +433,8 @@ export interface Org {
   personal: boolean;
   /** Set on a disabled workspace: when its sandboxes and snapshots are deleted. Until then its people can download their `/data` (`POST /v1/orgs/{id}/exports`). */
   purgeAt?: string | undefined;
+  /** The workspace has a referral link, and the dashboard shows it. Absent: no. */
+  referrals?: boolean | undefined;
   /** Your role in the org. */
   role?: OrgRole | undefined;
   /** The dashboard shows this workspace its Templates page. On for the workspaces the server's `templatesPage` names. Absent: hidden. */
@@ -2803,6 +2805,7 @@ function __c35(j: number): any {
           name: S.String,
           personal: S.Boolean,
           purgeAt: S.optional(S.String),
+          referrals: S.optional(S.Boolean),
           role: S.optional(S.String),
           templatesPage: S.optional(S.Boolean),
           tier: S.String,

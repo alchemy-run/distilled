@@ -26,6 +26,7 @@ export const open = <R>(options: {
       transport: yield* Duplex.lineTransport(options.socket, {
         onError: (cause) =>
           new AcpConnectionError({ message: "the connection to the agent failed", cause }),
+        onTooLong: (message) => new AcpParseError({ body: message, cause: "line too long" }),
       }),
       onInvalid: onUnreadable,
       onClosed: () => new AcpConnectionError({ message: "the agent closed the connection" }),

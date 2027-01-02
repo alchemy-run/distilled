@@ -118,21 +118,21 @@ export class NotFound
 export interface AcceptPromoofferRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** device android_id */
-  androidId?: string | undefined;
-  offerId?: string | undefined;
   /** device manufacturer */
   manufacturer?: string | undefined;
-  /** Volume id to exercise the offer */
-  volumeId?: string | undefined;
-  /** device device */
-  device?: string | undefined;
-  /** device model */
-  model?: string | undefined;
-  /** device serial */
-  serial?: string | undefined;
+  offerId?: string | undefined;
   /** device product */
   product?: string | undefined;
+  /** device serial */
+  serial?: string | undefined;
+  /** device device */
+  device?: string | undefined;
+  /** Volume id to exercise the offer */
+  volumeId?: string | undefined;
+  /** device android_id */
+  androidId?: string | undefined;
+  /** device model */
+  model?: string | undefined;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
@@ -149,10 +149,10 @@ export interface AddBookCloudloadingRequest {
   name?: string | undefined;
 }
 export interface BooksCloudloadingResource {
-  processingState?: string | undefined;
+  author?: string | undefined;
   volumeId?: string | undefined;
   title?: string | undefined;
-  author?: string | undefined;
+  processingState?: string | undefined;
 }
 export type AddVolumeMylibraryBookshelvesReasonEnum =
   | "REASON_UNDEFINED"
@@ -162,22 +162,22 @@ export type AddVolumeMylibraryBookshelvesReasonEnum =
 export interface AddVolumeMylibraryBookshelvesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The reason for which the book is added to the library. */
-  reason?: AddVolumeMylibraryBookshelvesReasonEnum | (string & {}) | undefined;
   /** ID of volume to add. */
   volumeId: string;
-  /** ID of bookshelf to which to add a volume. */
-  shelf: string;
   /** String to identify the originator of this request. */
   source?: string | undefined;
+  /** ID of bookshelf to which to add a volume. */
+  shelf: string;
+  /** The reason for which the book is added to the library. */
+  reason?: AddVolumeMylibraryBookshelvesReasonEnum | (string & {}) | undefined;
 }
 export interface ClearVolumesMylibraryBookshelvesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** ID of bookshelf from which to remove a volume. */
-  shelf: string;
   /** String to identify the originator of this request. */
   source?: string | undefined;
+  /** ID of bookshelf from which to remove a volume. */
+  shelf: string;
 }
 export interface DeleteBookCloudloadingRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -198,50 +198,50 @@ export interface DismissPromoofferRequest {
   fields?: string | undefined;
   /** device device */
   device?: string | undefined;
-  /** device product */
-  product?: string | undefined;
   /** device manufacturer */
   manufacturer?: string | undefined;
-  /** device serial */
-  serial?: string | undefined;
-  /** Offer to dimiss */
-  offerId?: string | undefined;
   /** device model */
   model?: string | undefined;
+  /** device product */
+  product?: string | undefined;
+  /** Offer to dimiss */
+  offerId?: string | undefined;
+  /** device serial */
+  serial?: string | undefined;
   /** device android_id */
   androidId?: string | undefined;
 }
 export interface GetBookshelvesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** ID of bookshelf to retrieve. */
-  shelf: string;
   /** String to identify the originator of this request. */
   source?: string | undefined;
+  /** ID of bookshelf to retrieve. */
+  shelf: string;
   /** ID of user for whom to retrieve bookshelves. */
   userId: string;
 }
 export interface Bookshelf {
+  /** Last time a volume was added or removed from this bookshelf (formatted UTC timestamp with millisecond resolution). */
+  volumesLastUpdated?: string | undefined;
+  /** Id of this bookshelf, only unique by user. */
+  id?: number | undefined;
+  /** Resource type for bookshelf metadata. */
+  kind?: string | undefined;
   /** Title of this bookshelf. */
   title?: string | undefined;
+  /** Whether this bookshelf is PUBLIC or PRIVATE. */
+  access?: string | undefined;
+  /** Created time for this bookshelf (formatted UTC timestamp with millisecond resolution). */
+  created?: string | undefined;
+  /** Number of volumes in this bookshelf. */
+  volumeCount?: number | undefined;
   /** URL to this resource. */
   selfLink?: string | undefined;
   /** Description of this bookshelf. */
   description?: string | undefined;
   /** Last modified time of this bookshelf (formatted UTC timestamp with millisecond resolution). */
   updated?: string | undefined;
-  /** Number of volumes in this bookshelf. */
-  volumeCount?: number | undefined;
-  /** Id of this bookshelf, only unique by user. */
-  id?: number | undefined;
-  /** Resource type for bookshelf metadata. */
-  kind?: string | undefined;
-  /** Whether this bookshelf is PUBLIC or PRIVATE. */
-  access?: string | undefined;
-  /** Created time for this bookshelf (formatted UTC timestamp with millisecond resolution). */
-  created?: string | undefined;
-  /** Last time a volume was added or removed from this bookshelf (formatted UTC timestamp with millisecond resolution). */
-  volumesLastUpdated?: string | undefined;
 }
 export interface GetFamilyInfoFamilysharingRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -250,15 +250,15 @@ export interface GetFamilyInfoFamilysharingRequest {
   source?: string | undefined;
 }
 export interface FamilyInfoMembership {
-  /** Restrictions on user buying and acquiring content. */
-  acquirePermission?: string | undefined;
-  isInFamily?: boolean | undefined;
   /** The role of the user in the family. */
   role?: string | undefined;
+  isInFamily?: boolean | undefined;
   /** The age group of the user. */
   ageGroup?: string | undefined;
   /** The maximum allowed maturity rating for the user. */
   allowedMaturityRating?: string | undefined;
+  /** Restrictions on user buying and acquiring content. */
+  acquirePermission?: string | undefined;
 }
 export interface FamilyInfo {
   /** Resource type. */
@@ -269,133 +269,132 @@ export interface FamilyInfo {
 export interface GetLayersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** String to identify the originator of this request. */
-  source?: string | undefined;
-  /** The content version for the requested volume. */
-  contentVersion?: string | undefined;
   /** The volume to retrieve layers for. */
   volumeId: string;
+  /** The content version for the requested volume. */
+  contentVersion?: string | undefined;
   /** The ID for the layer to get the summary for. */
   summaryId: string;
+  /** String to identify the originator of this request. */
+  source?: string | undefined;
 }
 export type StringList = Array<string>;
 export interface Layersummary {
-  /** Unique id of this layer summary. */
-  id?: string | undefined;
-  /** The current version of this layer's volume annotations. Note that this version applies only to the data in the books.layers.volumeAnnotations.* responses. The actual annotation data is versioned separately. */
-  volumeAnnotationsVersion?: string | undefined;
-  /** URL to this resource. */
-  selfLink?: string | undefined;
   /** The layer id for this summary. */
   layerId?: string | undefined;
-  /** Resource Type */
-  kind?: string | undefined;
-  /** The list of annotation types contained for this layer. */
-  annotationTypes?: StringList | undefined;
-  /** The link to get the annotations for this layer. */
-  annotationsLink?: string | undefined;
-  /** The number of data items for this layer. */
-  dataCount?: number | undefined;
   /** The number of annotations for this layer. */
   annotationCount?: number | undefined;
-  /** The content version this resource is for. */
-  contentVersion?: string | undefined;
-  /** Link to get data for this annotation. */
-  annotationsDataLink?: string | undefined;
+  /** Unique id of this layer summary. */
+  id?: string | undefined;
+  /** The link to get the annotations for this layer. */
+  annotationsLink?: string | undefined;
   /** The volume id this resource is for. */
   volumeId?: string | undefined;
+  /** The number of data items for this layer. */
+  dataCount?: number | undefined;
+  /** Link to get data for this annotation. */
+  annotationsDataLink?: string | undefined;
   /** Timestamp for the last time an item in this layer was updated. (RFC 3339 UTC date-time format). */
   updated?: string | undefined;
+  /** Resource Type */
+  kind?: string | undefined;
+  /** URL to this resource. */
+  selfLink?: string | undefined;
+  /** The current version of this layer's volume annotations. Note that this version applies only to the data in the books.layers.volumeAnnotations.* responses. The actual annotation data is versioned separately. */
+  volumeAnnotationsVersion?: string | undefined;
+  /** The list of annotation types contained for this layer. */
+  annotationTypes?: StringList | undefined;
+  /** The content version this resource is for. */
+  contentVersion?: string | undefined;
 }
 export interface GetLayersAnnotationDataRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID for the layer to get the annotations. */
-  layerId: string;
+  /** For the dictionary layer. Whether or not to allow web definitions. */
+  allowWebDefinitions?: boolean | undefined;
+  /** The requested pixel width for any images. If width is provided height must also be provided. */
+  w?: number | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
   /** The locale information for the data. ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. */
   locale?: string | undefined;
-  /** The requested pixel height for any images. If height is provided width must also be provided. */
-  h?: number | undefined;
+  /** The content version for the volume you are trying to retrieve. */
+  contentVersion: string;
   /** The ID of the annotation data to retrieve. */
   annotationDataId: string;
   /** The requested scale for the image. */
   scale?: number | undefined;
-  /** The requested pixel width for any images. If width is provided height must also be provided. */
-  w?: number | undefined;
-  /** For the dictionary layer. Whether or not to allow web definitions. */
-  allowWebDefinitions?: boolean | undefined;
-  /** The content version for the volume you are trying to retrieve. */
-  contentVersion: string;
   /** The volume to retrieve annotations for. */
   volumeId: string;
+  /** The ID for the layer to get the annotations. */
+  layerId: string;
+  /** The requested pixel height for any images. If height is provided width must also be provided. */
+  h?: number | undefined;
 }
 export interface DictlayerdataDictSource {
+  url?: string | undefined;
+  attribution?: string | undefined;
+}
+export interface DictlayerdataDictWordsItemDerivativesItemSource {
   attribution?: string | undefined;
   url?: string | undefined;
 }
-export type DictlayerdataDictWordsItemSensesItemDefinitionsItemExamplesItemSource =
-  DictlayerdataDictSource;
-export interface DictlayerdataDictWordsItemSensesItemDefinitionsItemExamplesItem {
-  source?: DictlayerdataDictSource | undefined;
+export interface DictlayerdataDictWordsItemDerivativesItem {
   text?: string | undefined;
+  source?: DictlayerdataDictWordsItemDerivativesItemSource | undefined;
 }
+export type DictlayerdataDictWordsItemDerivativesItemList =
+  Array<DictlayerdataDictWordsItemDerivativesItem>;
+export type DictlayerdataDictWordsItemSource = DictlayerdataDictSource;
+export type DictlayerdataDictWordsItemExamplesItemSource =
+  DictlayerdataDictWordsItemDerivativesItemSource;
+export type DictlayerdataDictWordsItemExamplesItem = DictlayerdataDictWordsItemDerivativesItem;
+export type DictlayerdataDictWordsItemExamplesItemList =
+  Array<DictlayerdataDictWordsItemDerivativesItem>;
+export type DictlayerdataDictWordsItemSensesItemDefinitionsItemExamplesItemSource =
+  DictlayerdataDictWordsItemDerivativesItemSource;
+export type DictlayerdataDictWordsItemSensesItemDefinitionsItemExamplesItem =
+  DictlayerdataDictWordsItemDerivativesItem;
 export type DictlayerdataDictWordsItemSensesItemDefinitionsItemExamplesItemList =
-  Array<DictlayerdataDictWordsItemSensesItemDefinitionsItemExamplesItem>;
+  Array<DictlayerdataDictWordsItemDerivativesItem>;
 export interface DictlayerdataDictWordsItemSensesItemDefinitionsItem {
-  examples?: DictlayerdataDictWordsItemSensesItemDefinitionsItemExamplesItemList | undefined;
   definition?: string | undefined;
+  examples?: DictlayerdataDictWordsItemSensesItemDefinitionsItemExamplesItemList | undefined;
 }
 export type DictlayerdataDictWordsItemSensesItemDefinitionsItemList =
   Array<DictlayerdataDictWordsItemSensesItemDefinitionsItem>;
-export interface DictlayerdataDictWordsItemSensesItemConjugationsItem {
-  value?: string | undefined;
-  type?: string | undefined;
-}
-export type DictlayerdataDictWordsItemSensesItemConjugationsItemList =
-  Array<DictlayerdataDictWordsItemSensesItemConjugationsItem>;
-export interface DictlayerdataDictWordsItemSensesItemSource {
-  url?: string | undefined;
-  attribution?: string | undefined;
-}
-export type DictlayerdataDictWordsItemSensesItemSynonymsItemSource =
-  DictlayerdataDictWordsItemSensesItemSource;
+export type DictlayerdataDictWordsItemSensesItemSynonymsItemSource = DictlayerdataDictSource;
 export interface DictlayerdataDictWordsItemSensesItemSynonymsItem {
-  source?: DictlayerdataDictWordsItemSensesItemSource | undefined;
+  source?: DictlayerdataDictSource | undefined;
   text?: string | undefined;
 }
 export type DictlayerdataDictWordsItemSensesItemSynonymsItemList =
   Array<DictlayerdataDictWordsItemSensesItemSynonymsItem>;
+export type DictlayerdataDictWordsItemSensesItemSource =
+  DictlayerdataDictWordsItemDerivativesItemSource;
+export interface DictlayerdataDictWordsItemSensesItemConjugationsItem {
+  type?: string | undefined;
+  value?: string | undefined;
+}
+export type DictlayerdataDictWordsItemSensesItemConjugationsItemList =
+  Array<DictlayerdataDictWordsItemSensesItemConjugationsItem>;
 export interface DictlayerdataDictWordsItemSensesItem {
-  pronunciationUrl?: string | undefined;
   definitions?: DictlayerdataDictWordsItemSensesItemDefinitionsItemList | undefined;
-  conjugations?: DictlayerdataDictWordsItemSensesItemConjugationsItemList | undefined;
-  source?: DictlayerdataDictWordsItemSensesItemSource | undefined;
-  synonyms?: DictlayerdataDictWordsItemSensesItemSynonymsItemList | undefined;
-  syllabification?: string | undefined;
   partOfSpeech?: string | undefined;
   pronunciation?: string | undefined;
+  synonyms?: DictlayerdataDictWordsItemSensesItemSynonymsItemList | undefined;
+  source?: DictlayerdataDictWordsItemDerivativesItemSource | undefined;
+  pronunciationUrl?: string | undefined;
+  syllabification?: string | undefined;
+  conjugations?: DictlayerdataDictWordsItemSensesItemConjugationsItemList | undefined;
 }
 export type DictlayerdataDictWordsItemSensesItemList = Array<DictlayerdataDictWordsItemSensesItem>;
-export type DictlayerdataDictWordsItemDerivativesItemSource = DictlayerdataDictSource;
-export type DictlayerdataDictWordsItemDerivativesItem =
-  DictlayerdataDictWordsItemSensesItemDefinitionsItemExamplesItem;
-export type DictlayerdataDictWordsItemDerivativesItemList =
-  Array<DictlayerdataDictWordsItemSensesItemDefinitionsItemExamplesItem>;
-export type DictlayerdataDictWordsItemExamplesItemSource =
-  DictlayerdataDictWordsItemSensesItemSource;
-export type DictlayerdataDictWordsItemExamplesItem =
-  DictlayerdataDictWordsItemSensesItemSynonymsItem;
-export type DictlayerdataDictWordsItemExamplesItemList =
-  Array<DictlayerdataDictWordsItemSensesItemSynonymsItem>;
-export type DictlayerdataDictWordsItemSource = DictlayerdataDictWordsItemSensesItemSource;
 export interface DictlayerdataDictWordsItem {
-  senses?: DictlayerdataDictWordsItemSensesItemList | undefined;
   derivatives?: DictlayerdataDictWordsItemDerivativesItemList | undefined;
-  examples?: DictlayerdataDictWordsItemExamplesItemList | undefined;
   /** The words with different meanings but not related words, e.g. "go" (game) and "go" (verb). */
-  source?: DictlayerdataDictWordsItemSensesItemSource | undefined;
+  source?: DictlayerdataDictSource | undefined;
+  examples?: DictlayerdataDictWordsItemExamplesItemList | undefined;
+  senses?: DictlayerdataDictWordsItemSensesItemList | undefined;
 }
 export type DictlayerdataDictWordsItemList = Array<DictlayerdataDictWordsItem>;
 export interface DictlayerdataDict {
@@ -408,93 +407,93 @@ export interface DictlayerdataCommon {
   title?: string | undefined;
 }
 export interface Dictlayerdata {
+  kind?: string | undefined;
   dict?: DictlayerdataDict | undefined;
   common?: DictlayerdataCommon | undefined;
-  kind?: string | undefined;
 }
 export interface DictionaryAnnotationdata {
-  /** The Layer id for this data. * */
-  layerId?: string | undefined;
   /** Timestamp for the last time this data was updated. (RFC 3339 UTC date-time format). */
   updated?: string | undefined;
   /** Resource Type */
   kind?: string | undefined;
-  /** JSON encoded data for this dictionary annotation data. Emitted with name 'data' in JSON output. Either this or geo_data will be populated. */
-  data?: Dictlayerdata | undefined;
-  /** The type of annotation this data is for. */
-  annotationType?: string | undefined;
-  /** Unique id for this annotation data. */
-  id?: string | undefined;
-  /** The volume id for this data. * */
-  volumeId?: string | undefined;
+  /** The Layer id for this data. * */
+  layerId?: string | undefined;
   /** URL for this resource. * */
   selfLink?: string | undefined;
+  /** JSON encoded data for this dictionary annotation data. Emitted with name 'data' in JSON output. Either this or geo_data will be populated. */
+  data?: Dictlayerdata | undefined;
+  /** Unique id for this annotation data. */
+  id?: string | undefined;
+  /** The type of annotation this data is for. */
+  annotationType?: string | undefined;
   /** Base64 encoded data for this annotation data. */
   encodedData?: string | undefined;
+  /** The volume id for this data. * */
+  volumeId?: string | undefined;
 }
 export interface GetLayersVolumeAnnotationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The volume to retrieve annotations for. */
-  volumeId: string;
-  /** The ID for the layer to get the annotations. */
-  layerId: string;
+  /** The locale information for the data. ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. */
+  locale?: string | undefined;
   /** The ID of the volume annotation to retrieve. */
   annotationId: string;
   /** String to identify the originator of this request. */
   source?: string | undefined;
-  /** The locale information for the data. ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. */
-  locale?: string | undefined;
+  /** The volume to retrieve annotations for. */
+  volumeId: string;
+  /** The ID for the layer to get the annotations. */
+  layerId: string;
 }
 export interface BooksAnnotationsRange {
+  /** The offset from the ending position. */
+  endOffset?: string | undefined;
   /** The offset from the starting position. */
   startOffset?: string | undefined;
   /** The starting position for the range. */
   startPosition?: string | undefined;
   /** The ending position for the range. */
   endPosition?: string | undefined;
-  /** The offset from the ending position. */
-  endOffset?: string | undefined;
 }
 export interface VolumeannotationContentRanges {
-  /** Range in GB image format for this annotation for version above. */
-  gbImageRange?: BooksAnnotationsRange | undefined;
-  /** Range in GB text format for this annotation for version above. */
-  gbTextRange?: BooksAnnotationsRange | undefined;
   /** Range in CFI format for this annotation for version above. */
   cfiRange?: BooksAnnotationsRange | undefined;
   /** Content version applicable to ranges below. */
   contentVersion?: string | undefined;
+  /** Range in GB text format for this annotation for version above. */
+  gbTextRange?: BooksAnnotationsRange | undefined;
+  /** Range in GB image format for this annotation for version above. */
+  gbImageRange?: BooksAnnotationsRange | undefined;
 }
 export interface Volumeannotation {
   /** Unique id of this volume annotation. */
   id?: string | undefined;
-  /** The Volume this annotation is for. */
-  volumeId?: string | undefined;
-  /** The Layer this annotation is for. */
-  layerId?: string | undefined;
-  /** Resource Type */
-  kind?: string | undefined;
-  /** The type of annotation this is. */
-  annotationType?: string | undefined;
-  /** The content ranges to identify the selected text. */
-  contentRanges?: VolumeannotationContentRanges | undefined;
-  /** Indicates that this annotation is deleted. */
-  deleted?: boolean | undefined;
   /** URL to this resource. */
   selfLink?: string | undefined;
-  /** Timestamp for the last time this anntoation was updated. (RFC 3339 UTC date-time format). */
-  updated?: string | undefined;
+  /** Indicates that this annotation is deleted. */
+  deleted?: boolean | undefined;
   /** Pages the annotation spans. */
   pageIds?: StringList | undefined;
-  /** The annotation data id for this volume annotation. */
-  annotationDataId?: string | undefined;
-  /** Excerpt from the volume. */
-  selectedText?: string | undefined;
+  /** Resource Type */
+  kind?: string | undefined;
+  /** The Layer this annotation is for. */
+  layerId?: string | undefined;
   /** Link to get data for this annotation. */
   annotationDataLink?: string | undefined;
+  /** The Volume this annotation is for. */
+  volumeId?: string | undefined;
   /** Data for this annotation. */
   data?: string | undefined;
+  /** The content ranges to identify the selected text. */
+  contentRanges?: VolumeannotationContentRanges | undefined;
+  /** Excerpt from the volume. */
+  selectedText?: string | undefined;
+  /** Timestamp for the last time this anntoation was updated. (RFC 3339 UTC date-time format). */
+  updated?: string | undefined;
+  /** The type of annotation this is. */
+  annotationType?: string | undefined;
+  /** The annotation data id for this volume annotation. */
+  annotationDataId?: string | undefined;
 }
 export interface GetMylibraryBookshelvesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -509,57 +508,57 @@ export interface GetMylibraryReadingpositionsRequest {
   fields?: string | undefined;
   /** Volume content version for which this reading position is requested. */
   contentVersion?: string | undefined;
-  /** String to identify the originator of this request. */
-  source?: string | undefined;
   /** ID of volume for which to retrieve a reading position. */
   volumeId: string;
+  /** String to identify the originator of this request. */
+  source?: string | undefined;
 }
 export interface ReadingPosition {
-  /** Timestamp when this reading position was last updated (formatted UTC timestamp with millisecond resolution). */
-  updated?: string | undefined;
-  /** Position in a volume for image-based content. */
-  gbImagePosition?: string | undefined;
-  /** Volume id associated with this reading position. */
-  volumeId?: string | undefined;
-  /** Resource type for a reading position. */
-  kind?: string | undefined;
-  /** Position in a volume for text-based content. */
-  gbTextPosition?: string | undefined;
   /** Position in a PDF file. */
   pdfPosition?: string | undefined;
+  /** Timestamp when this reading position was last updated (formatted UTC timestamp with millisecond resolution). */
+  updated?: string | undefined;
+  /** Position in a volume for text-based content. */
+  gbTextPosition?: string | undefined;
   /** Position in an EPUB as a CFI. */
   epubCfiPosition?: string | undefined;
+  /** Position in a volume for image-based content. */
+  gbImagePosition?: string | undefined;
+  /** Resource type for a reading position. */
+  kind?: string | undefined;
+  /** Volume id associated with this reading position. */
+  volumeId?: string | undefined;
 }
 export interface GetNotificationRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** String to identify the originator of this request. */
-  source?: string | undefined;
-  /** ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. Used for generating notification title and body. */
-  locale?: string | undefined;
   /** String to identify the notification. */
   notification_id: string;
+  /** ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. Used for generating notification title and body. */
+  locale?: string | undefined;
+  /** String to identify the originator of this request. */
+  source?: string | undefined;
 }
 export type LongList = Array<bigint>;
 export interface Notification {
+  is_document_mature?: boolean | undefined;
+  doc_type?: string | undefined;
+  dont_show_notification?: boolean | undefined;
+  show_notification_settings_action?: boolean | undefined;
+  reason?: string | undefined;
+  notification_type?: string | undefined;
+  pcampaign_id?: string | undefined;
   notificationGroup?: string | undefined;
   title?: string | undefined;
-  iconUrl?: string | undefined;
-  doc_type?: string | undefined;
-  /** The list of crm experiment ids. */
-  crmExperimentIds?: LongList | undefined;
-  show_notification_settings_action?: boolean | undefined;
-  timeToExpireMs?: bigint | undefined;
-  body?: string | undefined;
-  doc_id?: string | undefined;
-  notification_type?: string | undefined;
   /** Resource type. */
   kind?: string | undefined;
-  reason?: string | undefined;
+  iconUrl?: string | undefined;
+  doc_id?: string | undefined;
+  /** The list of crm experiment ids. */
+  crmExperimentIds?: LongList | undefined;
+  body?: string | undefined;
+  timeToExpireMs?: bigint | undefined;
   targetUrl?: string | undefined;
-  dont_show_notification?: boolean | undefined;
-  pcampaign_id?: string | undefined;
-  is_document_mature?: boolean | undefined;
 }
 export type GetPersonalizedstreamMaxAllowedMaturityRatingEnum =
   | "MAX_ALLOWED_MATURITY_RATING_UNDEFINED"
@@ -568,29 +567,164 @@ export type GetPersonalizedstreamMaxAllowedMaturityRatingEnum =
 export interface GetPersonalizedstreamRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. Used for generating recommendations. */
-  locale?: string | undefined;
-  /** String to identify the originator of this request. */
-  source?: string | undefined;
   /** The maximum allowed maturity rating of returned recommendations. Books with a higher maturity rating are filtered out. */
   maxAllowedMaturityRating?:
     | GetPersonalizedstreamMaxAllowedMaturityRatingEnum
     | (string & {})
     | undefined;
+  /** String to identify the originator of this request. */
+  source?: string | undefined;
+  /** ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. Used for generating recommendations. */
+  locale?: string | undefined;
+}
+export interface VolumeRecommendedInfo {
+  /** A text explaining why this volume is recommended. */
+  explanation?: string | undefined;
+}
+export interface VolumeSaleInfoOffersItemListPrice {
+  amountInMicros?: number | undefined;
+  currencyCode?: string | undefined;
+}
+export type VolumeSaleInfoOffersItemRetailPrice = VolumeSaleInfoOffersItemListPrice;
+export interface VolumeSaleInfoOffersItemRentalDuration {
+  unit?: string | undefined;
+  count?: number | undefined;
+}
+export interface VolumeSaleInfoOffersItem {
+  /** Offer list (=undiscounted) price in Micros. */
+  listPrice?: VolumeSaleInfoOffersItemListPrice | undefined;
+  /** Indicates whether the offer is giftable. */
+  giftable?: boolean | undefined;
+  /** Offer retail (=discounted) price in Micros */
+  retailPrice?: VolumeSaleInfoOffersItemListPrice | undefined;
+  /** The rental duration (for rental offers only). */
+  rentalDuration?: VolumeSaleInfoOffersItemRentalDuration | undefined;
+  /** The finsky offer type (e.g., PURCHASE=0 RENTAL=3) */
+  finskyOfferType?: number | undefined;
+}
+export type VolumeSaleInfoOffersItemList = Array<VolumeSaleInfoOffersItem>;
+export interface VolumeSaleInfoRetailPrice {
+  /** Amount in the currency listed below. (In LITE projection.) */
+  amount?: number | undefined;
+  /** An ISO 4217, three-letter currency code. (In LITE projection.) */
+  currencyCode?: string | undefined;
+}
+export interface VolumeSaleInfoListPrice {
+  /** An ISO 4217, three-letter currency code. (In LITE projection.) */
+  currencyCode?: string | undefined;
+  /** Amount in the currency listed below. (In LITE projection.) */
+  amount?: number | undefined;
+}
+export interface VolumeSaleInfo {
+  /** Whether or not this book is available for sale or offered for free in the Google eBookstore for the country listed above. Possible values are FOR_SALE, FOR_RENTAL_ONLY, FOR_SALE_AND_RENTAL, FREE, NOT_FOR_SALE, or FOR_PREORDER. */
+  saleability?: string | undefined;
+  /** Offers available for this volume (sales and rentals). */
+  offers?: VolumeSaleInfoOffersItemList | undefined;
+  /** URL to purchase this volume on the Google Books site. (In LITE projection) */
+  buyLink?: string | undefined;
+  /** The date on which this book is available for sale. */
+  onSaleDate?: string | undefined;
+  /** The actual selling price of the book. This is the same as the suggested retail or list price unless there are offers or discounts on this volume. (In LITE projection.) */
+  retailPrice?: VolumeSaleInfoRetailPrice | undefined;
+  /** The two-letter ISO_3166-1 country code for which this sale information is valid. (In LITE projection.) */
+  country?: string | undefined;
+  /** Suggested retail price. (In LITE projection.) */
+  listPrice?: VolumeSaleInfoListPrice | undefined;
+  /** Whether or not this volume is an eBook (can be added to the My eBooks shelf). */
+  isEbook?: boolean | undefined;
+}
+export interface VolumeAccessInfoEpub {
+  /** URL to retrieve ACS token for epub download. (In LITE projection.) */
+  acsTokenLink?: string | undefined;
+  /** Is a flowing text epub available either as public domain or for purchase. (In LITE projection.) */
+  isAvailable?: boolean | undefined;
+  /** URL to download epub. (In LITE projection.) */
+  downloadLink?: string | undefined;
+}
+export interface DownloadAccessRestriction {
+  /** Client app identifier for verification. Download access and client-validation only. */
+  source?: string | undefined;
+  /** Error/warning message. */
+  message?: string | undefined;
+  /** Identifies the volume for which this entry applies. */
+  volumeId?: string | undefined;
+  /** If restricted, whether access is granted for this (user, device, volume). */
+  deviceAllowed?: boolean | undefined;
+  /** Resource type. */
+  kind?: string | undefined;
+  /** If restricted, the number of content download licenses already acquired (including the requesting client, if licensed). */
+  downloadsAcquired?: number | undefined;
+  /** Response signature. */
+  signature?: string | undefined;
+  /** Whether this volume has any download access restrictions. */
+  restricted?: boolean | undefined;
+  /** Client nonce for verification. Download access and client-validation only. */
+  nonce?: string | undefined;
+  /** Error/warning reason code. Additional codes may be added in the future. 0 OK 100 ACCESS_DENIED_PUBLISHER_LIMIT 101 ACCESS_DENIED_LIMIT 200 WARNING_USED_LAST_ACCESS */
+  reasonCode?: string | undefined;
+  /** If restricted, the maximum number of content download licenses for this volume. */
+  maxDownloadDevices?: number | undefined;
+  /** If deviceAllowed, whether access was just acquired with this request. */
+  justAcquired?: boolean | undefined;
+}
+export interface VolumeAccessInfoPdf {
+  /** URL to retrieve ACS token for pdf download. (In LITE projection.) */
+  acsTokenLink?: string | undefined;
+  /** URL to download pdf. (In LITE projection.) */
+  downloadLink?: string | undefined;
+  /** Is a scanned image pdf available either as public domain or for purchase. (In LITE projection.) */
+  isAvailable?: boolean | undefined;
+}
+export interface VolumeAccessInfo {
+  /** Information about epub content. (In LITE projection.) */
+  epub?: VolumeAccessInfoEpub | undefined;
+  /** URL to read this volume on the Google Books site. Link will not allow users to read non-viewable volumes. */
+  webReaderLink?: string | undefined;
+  /** Information about a volume's download license access restrictions. */
+  downloadAccess?: DownloadAccessRestriction | undefined;
+  /** The two-letter ISO_3166-1 country code for which this access information is valid. (In LITE projection.) */
+  country?: string | undefined;
+  /** Combines the access and viewability of this volume into a single status field for this user. Values can be FULL_PURCHASED, FULL_PUBLIC_DOMAIN, SAMPLE or NONE. (In LITE projection.) */
+  accessViewStatus?: string | undefined;
+  /** Whether quote sharing is allowed for this volume. */
+  quoteSharingAllowed?: boolean | undefined;
+  /** Whether this volume can be embedded in a viewport using the Embedded Viewer API. */
+  embeddable?: boolean | undefined;
+  /** URL to the Google Drive viewer if this volume is uploaded by the user by selecting the file from Google Drive. */
+  driveImportedContentLink?: string | undefined;
+  /** Whether this volume requires that the client explicitly request offline download license rather than have it done automatically when loading the content, if the client supports it. */
+  explicitOfflineLicenseManagement?: boolean | undefined;
+  /** Whether or not this book is public domain in the country listed above. */
+  publicDomain?: boolean | undefined;
+  /** For ordered but not yet processed orders, we give a URL that can be used to go to the appropriate Google Wallet page. */
+  viewOrderUrl?: string | undefined;
+  /** The read access of a volume. Possible values are PARTIAL, ALL_PAGES, NO_PAGES or UNKNOWN. This value depends on the country listed above. A value of PARTIAL means that the publisher has allowed some portion of the volume to be viewed publicly, without purchase. This can apply to eBooks as well as non-eBooks. Public domain books will always have a value of ALL_PAGES. */
+  viewability?: string | undefined;
+  /** Whether text-to-speech is permitted for this volume. Values can be ALLOWED, ALLOWED_FOR_ACCESSIBILITY, or NOT_ALLOWED. */
+  textToSpeechPermission?: string | undefined;
+  /** Information about pdf content. (In LITE projection.) */
+  pdf?: VolumeAccessInfoPdf | undefined;
+}
+export interface VolumeLayerInfoLayersItem {
+  /** The current version of this layer's volume annotations. Note that this version applies only to the data in the books.layers.volumeAnnotations.* responses. The actual annotation data is versioned separately. */
+  volumeAnnotationsVersion?: string | undefined;
+  /** The layer id of this layer (e.g. "geo"). */
+  layerId?: string | undefined;
+}
+export type VolumeLayerInfoLayersItemList = Array<VolumeLayerInfoLayersItem>;
+export interface VolumeLayerInfo {
+  /** A layer should appear here if and only if the layer exists for this book. */
+  layers?: VolumeLayerInfoLayersItemList | undefined;
+}
+export interface VolumeUserInfoRentalPeriod {
+  startUtcSec?: bigint | undefined;
+  endUtcSec?: bigint | undefined;
 }
 export interface VolumeUserInfoCopy {
-  updated?: string | undefined;
-  limitType?: string | undefined;
   allowedCharacterCount?: number | undefined;
   remainingCharacterCount?: number | undefined;
-}
-export interface VolumeUserInfoFamilySharing {
-  /** Whether or not sharing this volume is temporarily disabled due to issues with the Family Wallet. */
-  isSharingDisabledByFop?: boolean | undefined;
-  /** The role of the user in the family. */
-  familyRole?: string | undefined;
-  /** Whether or not this volume can be shared with the family by the user. This includes sharing eligibility of both the volume and the user. If the value is true, the user can initiate a family sharing action. */
-  isSharingAllowed?: boolean | undefined;
+  updated?: string | undefined;
+  limitType?: string | undefined;
 }
 export interface ReviewSource {
   /** URL of the source of the review. */
@@ -605,378 +739,245 @@ export interface ReviewAuthor {
   displayName?: string | undefined;
 }
 export interface Review {
+  /** Date of this review. */
+  date?: string | undefined;
   /** Volume that this review is for. */
   volumeId?: string | undefined;
-  /** Star rating for this review. Possible values are ONE, TWO, THREE, FOUR, FIVE or NOT_RATED. */
-  rating?: string | undefined;
-  /** Information regarding the source of this review, when the review is not from a Google Books user. */
-  source?: ReviewSource | undefined;
-  /** Author of this review. */
-  author?: ReviewAuthor | undefined;
   /** Source type for this review. Possible values are EDITORIAL, WEB_USER or GOOGLE_USER. */
   type?: string | undefined;
   /** Review text. */
   content?: string | undefined;
-  /** Title for this review. */
-  title?: string | undefined;
-  /** Date of this review. */
-  date?: string | undefined;
+  /** Information regarding the source of this review, when the review is not from a Google Books user. */
+  source?: ReviewSource | undefined;
   /** Resource type for a review. */
   kind?: string | undefined;
+  /** Title for this review. */
+  title?: string | undefined;
+  /** Star rating for this review. Possible values are ONE, TWO, THREE, FOUR, FIVE or NOT_RATED. */
+  rating?: string | undefined;
+  /** Author of this review. */
+  author?: ReviewAuthor | undefined;
   /** URL for the full review text, for reviews gathered from the web. */
   fullTextUrl?: string | undefined;
 }
-export interface VolumeUserInfoRentalPeriod {
-  endUtcSec?: bigint | undefined;
-  startUtcSec?: bigint | undefined;
+export interface VolumeUserInfoFamilySharing {
+  /** Whether or not this volume can be shared with the family by the user. This includes sharing eligibility of both the volume and the user. If the value is true, the user can initiate a family sharing action. */
+  isSharingAllowed?: boolean | undefined;
+  /** The role of the user in the family. */
+  familyRole?: string | undefined;
+  /** Whether or not sharing this volume is temporarily disabled due to issues with the Family Wallet. */
+  isSharingDisabledByFop?: boolean | undefined;
 }
 export interface VolumeUserInfoUserUploadedVolumeInfo {
   processingState?: string | undefined;
 }
 export interface VolumeUserInfo {
-  /** The user's current reading position in the volume, if one is available. (In LITE projection.) */
-  readingPosition?: ReadingPosition | undefined;
+  /** Whether this volume is purchased, sample, pd download etc. */
+  entitlementType?: number | undefined;
+  /** Whether or not the user received this volume through family sharing. */
+  isFamilySharedToUser?: boolean | undefined;
+  /** Whether or not the user shared this volume with the family. */
+  isFamilySharedFromUser?: boolean | undefined;
   /** Timestamp when this volume was acquired by the user. (RFC 3339 UTC date-time format) Acquiring includes purchase, user upload, receiving family sharing, etc. */
   acquiredTime?: string | undefined;
-  /** Timestamp when this volume was last modified by a user action, such as a reading position update, volume purchase or writing a review. (RFC 3339 UTC date-time format). */
-  updated?: string | undefined;
-  /** Whether or not this volume was pre-ordered by the authenticated user making the request. (In LITE projection.) */
-  isPreordered?: boolean | undefined;
+  /** Period during this book is/was a valid rental. */
+  rentalPeriod?: VolumeUserInfoRentalPeriod | undefined;
+  /** Whether or not this volume is currently in "my books." */
+  isInMyBooks?: boolean | undefined;
+  /** Whether this book is an active or an expired rental. */
+  rentalState?: string | undefined;
   /** Whether or not this volume was purchased by the authenticated user making the request. (In LITE projection.) */
   isPurchased?: boolean | undefined;
   /** Copy/Paste accounting information. */
   copy?: VolumeUserInfoCopy | undefined;
-  /** Whether this volume is purchased, sample, pd download etc. */
-  entitlementType?: number | undefined;
-  /** Information on the ability to share with the family. */
-  familySharing?: VolumeUserInfoFamilySharing | undefined;
   /** This user's review of this volume, if one exists. */
   review?: Review | undefined;
-  /** Deprecated: Replaced by familySharing. */
-  isFamilySharingAllowed?: boolean | undefined;
-  /** Whether this book is an active or an expired rental. */
-  rentalState?: string | undefined;
-  /** Whether or not the user shared this volume with the family. */
-  isFamilySharedFromUser?: boolean | undefined;
-  /** Whether or not this volume is currently in "my books." */
-  isInMyBooks?: boolean | undefined;
-  /** How this volume was acquired. */
-  acquisitionType?: number | undefined;
-  /** Deprecated: Replaced by familySharing. */
-  isFamilySharingDisabledByFop?: boolean | undefined;
   /** Whether or not this volume was user uploaded. */
   isUploaded?: boolean | undefined;
-  /** Period during this book is/was a valid rental. */
-  rentalPeriod?: VolumeUserInfoRentalPeriod | undefined;
+  /** Whether or not this volume was pre-ordered by the authenticated user making the request. (In LITE projection.) */
+  isPreordered?: boolean | undefined;
+  /** Deprecated: Replaced by familySharing. */
+  isFamilySharingAllowed?: boolean | undefined;
+  /** How this volume was acquired. */
+  acquisitionType?: number | undefined;
+  /** Information on the ability to share with the family. */
+  familySharing?: VolumeUserInfoFamilySharing | undefined;
+  /** Deprecated: Replaced by familySharing. */
+  isFamilySharingDisabledByFop?: boolean | undefined;
+  /** The user's current reading position in the volume, if one is available. (In LITE projection.) */
+  readingPosition?: ReadingPosition | undefined;
   userUploadedVolumeInfo?: VolumeUserInfoUserUploadedVolumeInfo | undefined;
-  /** Whether or not the user received this volume through family sharing. */
-  isFamilySharedToUser?: boolean | undefined;
-}
-export interface VolumeLayerInfoLayersItem {
-  /** The current version of this layer's volume annotations. Note that this version applies only to the data in the books.layers.volumeAnnotations.* responses. The actual annotation data is versioned separately. */
-  volumeAnnotationsVersion?: string | undefined;
-  /** The layer id of this layer (e.g. "geo"). */
-  layerId?: string | undefined;
-}
-export type VolumeLayerInfoLayersItemList = Array<VolumeLayerInfoLayersItem>;
-export interface VolumeLayerInfo {
-  /** A layer should appear here if and only if the layer exists for this book. */
-  layers?: VolumeLayerInfoLayersItemList | undefined;
-}
-export interface VolumeSaleInfoListPrice {
-  /** Amount in the currency listed below. (In LITE projection.) */
-  amount?: number | undefined;
-  /** An ISO 4217, three-letter currency code. (In LITE projection.) */
-  currencyCode?: string | undefined;
-}
-export interface VolumeSaleInfoOffersItemRentalDuration {
-  unit?: string | undefined;
-  count?: number | undefined;
-}
-export interface VolumeSaleInfoOffersItemRetailPrice {
-  currencyCode?: string | undefined;
-  amountInMicros?: number | undefined;
-}
-export interface VolumeSaleInfoOffersItemListPrice {
-  amountInMicros?: number | undefined;
-  currencyCode?: string | undefined;
-}
-export interface VolumeSaleInfoOffersItem {
-  /** The rental duration (for rental offers only). */
-  rentalDuration?: VolumeSaleInfoOffersItemRentalDuration | undefined;
-  /** Offer retail (=discounted) price in Micros */
-  retailPrice?: VolumeSaleInfoOffersItemRetailPrice | undefined;
-  /** Offer list (=undiscounted) price in Micros. */
-  listPrice?: VolumeSaleInfoOffersItemListPrice | undefined;
-  /** Indicates whether the offer is giftable. */
-  giftable?: boolean | undefined;
-  /** The finsky offer type (e.g., PURCHASE=0 RENTAL=3) */
-  finskyOfferType?: number | undefined;
-}
-export type VolumeSaleInfoOffersItemList = Array<VolumeSaleInfoOffersItem>;
-export type VolumeSaleInfoRetailPrice = VolumeSaleInfoListPrice;
-export interface VolumeSaleInfo {
-  /** Whether or not this book is available for sale or offered for free in the Google eBookstore for the country listed above. Possible values are FOR_SALE, FOR_RENTAL_ONLY, FOR_SALE_AND_RENTAL, FREE, NOT_FOR_SALE, or FOR_PREORDER. */
-  saleability?: string | undefined;
-  /** The date on which this book is available for sale. */
-  onSaleDate?: string | undefined;
-  /** Suggested retail price. (In LITE projection.) */
-  listPrice?: VolumeSaleInfoListPrice | undefined;
-  /** The two-letter ISO_3166-1 country code for which this sale information is valid. (In LITE projection.) */
-  country?: string | undefined;
-  /** Whether or not this volume is an eBook (can be added to the My eBooks shelf). */
-  isEbook?: boolean | undefined;
-  /** Offers available for this volume (sales and rentals). */
-  offers?: VolumeSaleInfoOffersItemList | undefined;
-  /** URL to purchase this volume on the Google Books site. (In LITE projection) */
-  buyLink?: string | undefined;
-  /** The actual selling price of the book. This is the same as the suggested retail or list price unless there are offers or discounts on this volume. (In LITE projection.) */
-  retailPrice?: VolumeSaleInfoListPrice | undefined;
-}
-export interface DownloadAccessRestriction {
-  /** Identifies the volume for which this entry applies. */
-  volumeId?: string | undefined;
-  /** Client app identifier for verification. Download access and client-validation only. */
-  source?: string | undefined;
-  /** If deviceAllowed, whether access was just acquired with this request. */
-  justAcquired?: boolean | undefined;
-  /** If restricted, the number of content download licenses already acquired (including the requesting client, if licensed). */
-  downloadsAcquired?: number | undefined;
-  /** Client nonce for verification. Download access and client-validation only. */
-  nonce?: string | undefined;
-  /** Error/warning reason code. Additional codes may be added in the future. 0 OK 100 ACCESS_DENIED_PUBLISHER_LIMIT 101 ACCESS_DENIED_LIMIT 200 WARNING_USED_LAST_ACCESS */
-  reasonCode?: string | undefined;
-  /** Whether this volume has any download access restrictions. */
-  restricted?: boolean | undefined;
-  /** Resource type. */
-  kind?: string | undefined;
-  /** If restricted, whether access is granted for this (user, device, volume). */
-  deviceAllowed?: boolean | undefined;
-  /** If restricted, the maximum number of content download licenses for this volume. */
-  maxDownloadDevices?: number | undefined;
-  /** Response signature. */
-  signature?: string | undefined;
-  /** Error/warning message. */
-  message?: string | undefined;
-}
-export interface VolumeAccessInfoPdf {
-  /** URL to retrieve ACS token for pdf download. (In LITE projection.) */
-  acsTokenLink?: string | undefined;
-  /** URL to download pdf. (In LITE projection.) */
-  downloadLink?: string | undefined;
-  /** Is a scanned image pdf available either as public domain or for purchase. (In LITE projection.) */
-  isAvailable?: boolean | undefined;
-}
-export interface VolumeAccessInfoEpub {
-  /** URL to retrieve ACS token for epub download. (In LITE projection.) */
-  acsTokenLink?: string | undefined;
-  /** Is a flowing text epub available either as public domain or for purchase. (In LITE projection.) */
-  isAvailable?: boolean | undefined;
-  /** URL to download epub. (In LITE projection.) */
-  downloadLink?: string | undefined;
-}
-export interface VolumeAccessInfo {
-  /** Information about a volume's download license access restrictions. */
-  downloadAccess?: DownloadAccessRestriction | undefined;
-  /** Information about pdf content. (In LITE projection.) */
-  pdf?: VolumeAccessInfoPdf | undefined;
-  /** For ordered but not yet processed orders, we give a URL that can be used to go to the appropriate Google Wallet page. */
-  viewOrderUrl?: string | undefined;
-  /** URL to read this volume on the Google Books site. Link will not allow users to read non-viewable volumes. */
-  webReaderLink?: string | undefined;
-  /** Whether this volume can be embedded in a viewport using the Embedded Viewer API. */
-  embeddable?: boolean | undefined;
-  /** Whether text-to-speech is permitted for this volume. Values can be ALLOWED, ALLOWED_FOR_ACCESSIBILITY, or NOT_ALLOWED. */
-  textToSpeechPermission?: string | undefined;
-  /** Whether quote sharing is allowed for this volume. */
-  quoteSharingAllowed?: boolean | undefined;
-  /** Whether or not this book is public domain in the country listed above. */
-  publicDomain?: boolean | undefined;
-  /** The two-letter ISO_3166-1 country code for which this access information is valid. (In LITE projection.) */
-  country?: string | undefined;
-  /** Whether this volume requires that the client explicitly request offline download license rather than have it done automatically when loading the content, if the client supports it. */
-  explicitOfflineLicenseManagement?: boolean | undefined;
-  /** Information about epub content. (In LITE projection.) */
-  epub?: VolumeAccessInfoEpub | undefined;
-  /** URL to the Google Drive viewer if this volume is uploaded by the user by selecting the file from Google Drive. */
-  driveImportedContentLink?: string | undefined;
-  /** Combines the access and viewability of this volume into a single status field for this user. Values can be FULL_PURCHASED, FULL_PUBLIC_DOMAIN, SAMPLE or NONE. (In LITE projection.) */
-  accessViewStatus?: string | undefined;
-  /** The read access of a volume. Possible values are PARTIAL, ALL_PAGES, NO_PAGES or UNKNOWN. This value depends on the country listed above. A value of PARTIAL means that the publisher has allowed some portion of the volume to be viewed publicly, without purchase. This can apply to eBooks as well as non-eBooks. Public domain books will always have a value of ALL_PAGES. */
-  viewability?: string | undefined;
-}
-export interface VolumeseriesinfoVolumeSeriesItemIssueItem {
-  issueDisplayNumber?: string | undefined;
-  issueOrderNumber?: number | undefined;
-}
-export type VolumeseriesinfoVolumeSeriesItemIssueItemList =
-  Array<VolumeseriesinfoVolumeSeriesItemIssueItem>;
-export interface VolumeseriesinfoVolumeSeriesItem {
-  /** List of issues. Applicable only for Collection Edition and Omnibus. */
-  issue?: VolumeseriesinfoVolumeSeriesItemIssueItemList | undefined;
-  /** The book order number in the series. */
-  orderNumber?: number | undefined;
-  /** The book type in the context of series. Examples - Single Issue, Collection Edition, etc. */
-  seriesBookType?: string | undefined;
-  /** The series id. */
-  seriesId?: string | undefined;
-}
-export type VolumeseriesinfoVolumeSeriesItemList = Array<VolumeseriesinfoVolumeSeriesItem>;
-export interface Volumeseriesinfo {
-  /** The display number string. This should be used only for display purposes and the actual sequence should be inferred from the below orderNumber. */
-  bookDisplayNumber?: string | undefined;
-  /** Short book title in the context of the series. */
-  shortSeriesBookTitle?: string | undefined;
-  volumeSeries?: VolumeseriesinfoVolumeSeriesItemList | undefined;
-  /** Resource type. */
-  kind?: string | undefined;
-}
-export interface VolumeVolumeInfoPanelizationSummary {
-  epubBubbleVersion?: string | undefined;
-  imageBubbleVersion?: string | undefined;
-  containsEpubBubbles?: boolean | undefined;
-  containsImageBubbles?: boolean | undefined;
-}
-export interface VolumeVolumeInfoIndustryIdentifiersItem {
-  /** Identifier type. Possible values are ISBN_10, ISBN_13, ISSN and OTHER. */
-  type?: string | undefined;
-  /** Industry specific volume identifier. */
-  identifier?: string | undefined;
-}
-export type VolumeVolumeInfoIndustryIdentifiersItemList =
-  Array<VolumeVolumeInfoIndustryIdentifiersItem>;
-export interface VolumeVolumeInfoImageLinks {
-  /** Image link for large size (width of ~800 pixels). (In LITE projection) */
-  large?: string | undefined;
-  /** Image link for extra large size (width of ~1280 pixels). (In LITE projection) */
-  extraLarge?: string | undefined;
-  /** Image link for medium size (width of ~575 pixels). (In LITE projection) */
-  medium?: string | undefined;
-  /** Image link for small thumbnail size (width of ~80 pixels). (In LITE projection) */
-  smallThumbnail?: string | undefined;
-  /** Image link for thumbnail size (width of ~128 pixels). (In LITE projection) */
-  thumbnail?: string | undefined;
-  /** Image link for small size (width of ~300 pixels). (In LITE projection) */
-  small?: string | undefined;
+  /** Timestamp when this volume was last modified by a user action, such as a reading position update, volume purchase or writing a review. (RFC 3339 UTC date-time format). */
+  updated?: string | undefined;
 }
 export interface VolumeVolumeInfoReadingModes {
   image?: boolean | undefined;
   text?: boolean | undefined;
 }
+export interface VolumeseriesinfoVolumeSeriesItemIssueItem {
+  issueOrderNumber?: number | undefined;
+  issueDisplayNumber?: string | undefined;
+}
+export type VolumeseriesinfoVolumeSeriesItemIssueItemList =
+  Array<VolumeseriesinfoVolumeSeriesItemIssueItem>;
+export interface VolumeseriesinfoVolumeSeriesItem {
+  /** The series id. */
+  seriesId?: string | undefined;
+  /** The book order number in the series. */
+  orderNumber?: number | undefined;
+  /** List of issues. Applicable only for Collection Edition and Omnibus. */
+  issue?: VolumeseriesinfoVolumeSeriesItemIssueItemList | undefined;
+  /** The book type in the context of series. Examples - Single Issue, Collection Edition, etc. */
+  seriesBookType?: string | undefined;
+}
+export type VolumeseriesinfoVolumeSeriesItemList = Array<VolumeseriesinfoVolumeSeriesItem>;
+export interface Volumeseriesinfo {
+  /** Short book title in the context of the series. */
+  shortSeriesBookTitle?: string | undefined;
+  /** The display number string. This should be used only for display purposes and the actual sequence should be inferred from the below orderNumber. */
+  bookDisplayNumber?: string | undefined;
+  volumeSeries?: VolumeseriesinfoVolumeSeriesItemList | undefined;
+  /** Resource type. */
+  kind?: string | undefined;
+}
+export interface VolumeVolumeInfoPanelizationSummary {
+  containsImageBubbles?: boolean | undefined;
+  epubBubbleVersion?: string | undefined;
+  containsEpubBubbles?: boolean | undefined;
+  imageBubbleVersion?: string | undefined;
+}
+export interface VolumeVolumeInfoIndustryIdentifiersItem {
+  /** Industry specific volume identifier. */
+  identifier?: string | undefined;
+  /** Identifier type. Possible values are ISBN_10, ISBN_13, ISSN and OTHER. */
+  type?: string | undefined;
+}
+export type VolumeVolumeInfoIndustryIdentifiersItemList =
+  Array<VolumeVolumeInfoIndustryIdentifiersItem>;
+export interface VolumeVolumeInfoImageLinks {
+  /** Image link for small size (width of ~300 pixels). (In LITE projection) */
+  small?: string | undefined;
+  /** Image link for small thumbnail size (width of ~80 pixels). (In LITE projection) */
+  smallThumbnail?: string | undefined;
+  /** Image link for large size (width of ~800 pixels). (In LITE projection) */
+  large?: string | undefined;
+  /** Image link for medium size (width of ~575 pixels). (In LITE projection) */
+  medium?: string | undefined;
+  /** Image link for thumbnail size (width of ~128 pixels). (In LITE projection) */
+  thumbnail?: string | undefined;
+  /** Image link for extra large size (width of ~1280 pixels). (In LITE projection) */
+  extraLarge?: string | undefined;
+}
 export interface VolumeVolumeInfoDimensions {
+  /** Width of this volume (in cm). */
+  width?: string | undefined;
   /** Height or length of this volume (in cm). */
   height?: string | undefined;
   /** Thickness of this volume (in cm). */
   thickness?: string | undefined;
-  /** Width of this volume (in cm). */
-  width?: string | undefined;
 }
 export interface VolumeVolumeInfo {
-  /** Total number of sample pages as per publisher metadata. */
-  samplePageCount?: number | undefined;
+  /** The mean review rating for this volume. (min = 1.0, max = 5.0) */
+  averageRating?: number | undefined;
+  /** URL to view information about this volume on the Google Books site. (In LITE projection) */
+  infoLink?: string | undefined;
+  /** Whether the volume has comics content. */
+  comicsContent?: boolean | undefined;
   /** Total number of pages as per publisher metadata. */
   pageCount?: number | undefined;
+  /** Total number of sample pages as per publisher metadata. */
+  samplePageCount?: number | undefined;
   /** Type of publication of this volume. Possible values are BOOK or MAGAZINE. */
   printType?: string | undefined;
+  /** The reading modes available for this volume. */
+  readingModes?: VolumeVolumeInfoReadingModes | undefined;
+  seriesInfo?: Volumeseriesinfo | undefined;
+  /** A list of subject categories, such as "Fiction", "Suspense", etc. */
+  categories?: StringList | undefined;
   /** Total number of printed pages in generated pdf representation. */
   printedPageCount?: number | undefined;
-  /** The number of review ratings for this volume. */
-  ratingsCount?: number | undefined;
-  seriesInfo?: Volumeseriesinfo | undefined;
-  /** Whether anonymous logging should be allowed. */
-  allowAnonLogging?: boolean | undefined;
   /** A synopsis of the volume. The text of the description is formatted in HTML and includes simple formatting elements, such as b, i, and br tags. (In LITE projection.) */
   description?: string | undefined;
   /** A top-level summary of the panelization info in this volume. */
   panelizationSummary?: VolumeVolumeInfoPanelizationSummary | undefined;
-  /** Date of publication. (In LITE projection.) */
-  publishedDate?: string | undefined;
-  /** The mean review rating for this volume. (min = 1.0, max = 5.0) */
-  averageRating?: number | undefined;
-  /** URL to preview this volume on the Google Books site. */
-  previewLink?: string | undefined;
   /** Industry standard identifiers for this volume. */
   industryIdentifiers?: VolumeVolumeInfoIndustryIdentifiersItemList | undefined;
-  /** The main category to which this volume belongs. It will be the category from the categories list returned below that has the highest weight. */
-  mainCategory?: string | undefined;
-  /** A list of image links for all the sizes that are available. (In LITE projection.) */
-  imageLinks?: VolumeVolumeInfoImageLinks | undefined;
-  /** An identifier for the version of the volume content (text & images). (In LITE projection) */
-  contentVersion?: string | undefined;
-  /** A list of subject categories, such as "Fiction", "Suspense", etc. */
-  categories?: StringList | undefined;
-  /** The reading modes available for this volume. */
-  readingModes?: VolumeVolumeInfoReadingModes | undefined;
-  maturityRating?: string | undefined;
-  /** Volume subtitle. (In LITE projection.) */
-  subtitle?: string | undefined;
   /** Best language for this volume (based on content). It is the two-letter ISO 639-1 code such as 'fr', 'en', etc. */
   language?: string | undefined;
-  /** Canonical URL for a volume. (In LITE projection.) */
-  canonicalVolumeLink?: string | undefined;
-  /** Physical dimensions of this volume. */
-  dimensions?: VolumeVolumeInfoDimensions | undefined;
-  /** Whether the volume has comics content. */
-  comicsContent?: boolean | undefined;
+  /** The main category to which this volume belongs. It will be the category from the categories list returned below that has the highest weight. */
+  mainCategory?: string | undefined;
+  /** Date of publication. (In LITE projection.) */
+  publishedDate?: string | undefined;
+  /** A list of image links for all the sizes that are available. (In LITE projection.) */
+  imageLinks?: VolumeVolumeInfoImageLinks | undefined;
   /** Volume title. (In LITE projection.) */
   title?: string | undefined;
-  /** URL to view information about this volume on the Google Books site. (In LITE projection) */
-  infoLink?: string | undefined;
-  /** Publisher of this volume. (In LITE projection.) */
-  publisher?: string | undefined;
+  maturityRating?: string | undefined;
+  /** The number of review ratings for this volume. */
+  ratingsCount?: number | undefined;
+  /** An identifier for the version of the volume content (text & images). (In LITE projection) */
+  contentVersion?: string | undefined;
   /** The names of the authors and/or editors for this volume. (In LITE projection) */
   authors?: StringList | undefined;
+  /** URL to preview this volume on the Google Books site. */
+  previewLink?: string | undefined;
+  /** Physical dimensions of this volume. */
+  dimensions?: VolumeVolumeInfoDimensions | undefined;
+  /** Whether anonymous logging should be allowed. */
+  allowAnonLogging?: boolean | undefined;
+  /** Publisher of this volume. (In LITE projection.) */
+  publisher?: string | undefined;
+  /** Volume subtitle. (In LITE projection.) */
+  subtitle?: string | undefined;
+  /** Canonical URL for a volume. (In LITE projection.) */
+  canonicalVolumeLink?: string | undefined;
 }
 export interface VolumeSearchInfo {
   /** A text snippet containing the search query. */
   textSnippet?: string | undefined;
 }
-export interface VolumeRecommendedInfo {
-  /** A text explaining why this volume is recommended. */
-  explanation?: string | undefined;
-}
 export interface Volume {
   /** Unique identifier for a volume. (In LITE projection.) */
   id?: string | undefined;
-  /** Opaque identifier for a specific version of a volume resource. (In LITE projection) */
-  etag?: string | undefined;
-  /** User specific information related to this volume. (e.g. page this user last read or whether they purchased this book) */
-  userInfo?: VolumeUserInfo | undefined;
-  /** What layers exist in this volume and high level information about them. */
-  layerInfo?: VolumeLayerInfo | undefined;
+  /** Recommendation related information for this volume. */
+  recommendedInfo?: VolumeRecommendedInfo | undefined;
+  /** URL to this resource. (In LITE projection.) */
+  selfLink?: string | undefined;
   /** Any information about a volume related to the eBookstore and/or purchaseability. This information can depend on the country where the request originates from (i.e. books may not be for sale in certain countries). */
   saleInfo?: VolumeSaleInfo | undefined;
   /** Any information about a volume related to reading or obtaining that volume text. This information can depend on country (books may be public domain in one country but not in another, e.g.). */
   accessInfo?: VolumeAccessInfo | undefined;
+  /** What layers exist in this volume and high level information about them. */
+  layerInfo?: VolumeLayerInfo | undefined;
+  /** User specific information related to this volume. (e.g. page this user last read or whether they purchased this book) */
+  userInfo?: VolumeUserInfo | undefined;
+  /** Opaque identifier for a specific version of a volume resource. (In LITE projection) */
+  etag?: string | undefined;
+  /** Resource type for a volume. (In LITE projection.) */
+  kind?: string | undefined;
   /** General volume information. */
   volumeInfo?: VolumeVolumeInfo | undefined;
   /** Search result information related to this volume. */
   searchInfo?: VolumeSearchInfo | undefined;
-  /** URL to this resource. (In LITE projection.) */
-  selfLink?: string | undefined;
-  /** Recommendation related information for this volume. */
-  recommendedInfo?: VolumeRecommendedInfo | undefined;
-  /** Resource type for a volume. (In LITE projection.) */
-  kind?: string | undefined;
 }
 export type VolumeList = Array<Volume>;
 export interface DiscoveryclustersClustersItemBanner_with_content_container {
-  moreButtonUrl?: string | undefined;
   fillColorArgb?: string | undefined;
-  textColorArgb?: string | undefined;
-  imageUrl?: string | undefined;
-  moreButtonText?: string | undefined;
+  moreButtonUrl?: string | undefined;
   maskColorArgb?: string | undefined;
+  textColorArgb?: string | undefined;
+  moreButtonText?: string | undefined;
+  imageUrl?: string | undefined;
 }
 export interface DiscoveryclustersClustersItem {
-  volumes?: VolumeList | undefined;
-  totalVolumes?: number | undefined;
   uid?: string | undefined;
+  title?: string | undefined;
+  totalVolumes?: number | undefined;
+  subTitle?: string | undefined;
+  volumes?: VolumeList | undefined;
   banner_with_content_container?:
     | DiscoveryclustersClustersItemBanner_with_content_container
     | undefined;
-  title?: string | undefined;
-  subTitle?: string | undefined;
 }
 export type DiscoveryclustersClustersItemList = Array<DiscoveryclustersClustersItem>;
 export interface Discoveryclusters {
@@ -988,33 +989,33 @@ export interface Discoveryclusters {
 export interface GetPromoofferRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** device manufacturer */
-  manufacturer?: string | undefined;
-  /** device serial */
-  serial?: string | undefined;
-  /** device device */
-  device?: string | undefined;
-  /** device model */
-  model?: string | undefined;
   /** device product */
   product?: string | undefined;
   /** device android_id */
   androidId?: string | undefined;
+  /** device manufacturer */
+  manufacturer?: string | undefined;
+  /** device device */
+  device?: string | undefined;
+  /** device model */
+  model?: string | undefined;
+  /** device serial */
+  serial?: string | undefined;
 }
 export interface OffersItemsItemItemsItem {
-  author?: string | undefined;
   description?: string | undefined;
-  volumeId?: string | undefined;
-  coverUrl?: string | undefined;
+  author?: string | undefined;
   title?: string | undefined;
   canonicalVolumeLink?: string | undefined;
+  coverUrl?: string | undefined;
+  volumeId?: string | undefined;
 }
 export type OffersItemsItemItemsItemList = Array<OffersItemsItemItemsItem>;
 export interface OffersItemsItem {
+  gservicesKey?: string | undefined;
+  artUrl?: string | undefined;
   items?: OffersItemsItemItemsItemList | undefined;
   id?: string | undefined;
-  artUrl?: string | undefined;
-  gservicesKey?: string | undefined;
 }
 export type OffersItemsItemList = Array<OffersItemsItem>;
 export interface Offers {
@@ -1030,16 +1031,16 @@ export interface GetSeriesRequest {
   series_id: StringList;
 }
 export interface SeriesSeriesItemSeriesSubscriptionReleaseInfoNextReleaseInfo {
-  releaseTime?: string | undefined;
+  amountInMicros?: number | undefined;
   currencyCode?: string | undefined;
   releaseNumber?: string | undefined;
-  amountInMicros?: number | undefined;
+  releaseTime?: string | undefined;
 }
 export interface SeriesSeriesItemSeriesSubscriptionReleaseInfoCurrentReleaseInfo {
-  currencyCode?: string | undefined;
   amountInMicros?: number | undefined;
-  releaseTime?: string | undefined;
   releaseNumber?: string | undefined;
+  releaseTime?: string | undefined;
+  currencyCode?: string | undefined;
 }
 export interface SeriesSeriesItemSeriesSubscriptionReleaseInfo {
   cancelTime?: string | undefined;
@@ -1049,15 +1050,15 @@ export interface SeriesSeriesItemSeriesSubscriptionReleaseInfo {
 }
 export interface SeriesSeriesItem {
   seriesId?: string | undefined;
-  subscriptionId?: string | undefined;
+  seriesFormatType?: string | undefined;
+  seriesType?: string | undefined;
   isComplete?: boolean | undefined;
   imageUrl?: string | undefined;
-  bannerImageUrl?: string | undefined;
-  seriesSubscriptionReleaseInfo?: SeriesSeriesItemSeriesSubscriptionReleaseInfo | undefined;
-  seriesFormatType?: string | undefined;
   eligibleForSubscription?: boolean | undefined;
-  seriesType?: string | undefined;
+  subscriptionId?: string | undefined;
   title?: string | undefined;
+  seriesSubscriptionReleaseInfo?: SeriesSeriesItemSeriesSubscriptionReleaseInfo | undefined;
+  bannerImageUrl?: string | undefined;
 }
 export type SeriesSeriesItemList = Array<SeriesSeriesItem>;
 export interface Series {
@@ -1070,15 +1071,15 @@ export interface GetSeriesMembershipRequest {
   fields?: string | undefined;
   /** The value of the nextToken from the previous page. */
   page_token?: string | undefined;
-  /** String that identifies the series */
-  series_id: string;
   /** Number of maximum results per page to be included in the response. */
   page_size?: number | undefined;
+  /** String that identifies the series */
+  series_id: string;
 }
 export interface Seriesmembership {
-  member?: VolumeList | undefined;
   /** Resorce type. */
   kind?: string | undefined;
+  member?: VolumeList | undefined;
   nextPageToken?: string | undefined;
 }
 export interface GetUserSettingsMyconfigRequest {
@@ -1087,23 +1088,23 @@ export interface GetUserSettingsMyconfigRequest {
   /** Unused. Added only to workaround TEX mandatory request template requirement */
   country?: string | undefined;
 }
-export interface UsersettingsNotificationMoreFromAuthors {
+export interface UsersettingsNotificationMoreFromSeries {
   opted_state?: string | undefined;
 }
-export type UsersettingsNotificationMatchMyInterests = UsersettingsNotificationMoreFromAuthors;
-export type UsersettingsNotificationPriceDrop = UsersettingsNotificationMoreFromAuthors;
-export type UsersettingsNotificationMoreFromSeries = UsersettingsNotificationMoreFromAuthors;
-export type UsersettingsNotificationRewardExpirations = UsersettingsNotificationMoreFromAuthors;
+export type UsersettingsNotificationMoreFromAuthors = UsersettingsNotificationMoreFromSeries;
+export type UsersettingsNotificationRewardExpirations = UsersettingsNotificationMoreFromSeries;
+export type UsersettingsNotificationPriceDrop = UsersettingsNotificationMoreFromSeries;
+export type UsersettingsNotificationMatchMyInterests = UsersettingsNotificationMoreFromSeries;
 export interface UsersettingsNotification {
-  moreFromAuthors?: UsersettingsNotificationMoreFromAuthors | undefined;
-  matchMyInterests?: UsersettingsNotificationMoreFromAuthors | undefined;
-  priceDrop?: UsersettingsNotificationMoreFromAuthors | undefined;
-  moreFromSeries?: UsersettingsNotificationMoreFromAuthors | undefined;
-  rewardExpirations?: UsersettingsNotificationMoreFromAuthors | undefined;
+  moreFromSeries?: UsersettingsNotificationMoreFromSeries | undefined;
+  moreFromAuthors?: UsersettingsNotificationMoreFromSeries | undefined;
+  rewardExpirations?: UsersettingsNotificationMoreFromSeries | undefined;
+  priceDrop?: UsersettingsNotificationMoreFromSeries | undefined;
+  matchMyInterests?: UsersettingsNotificationMoreFromSeries | undefined;
 }
 export interface UsersettingsNotesExport {
-  folderName?: string | undefined;
   isEnabled?: boolean | undefined;
+  folderName?: string | undefined;
 }
 export interface Usersettings {
   notification?: UsersettingsNotification | undefined;
@@ -1116,98 +1117,98 @@ export type GetVolumesProjectionEnum = "PROJECTION_UNDEFINED" | "FULL" | "LITE";
 export interface GetVolumesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Set to true to include non-comics series. Defaults to false. */
-  includeNonComicsSeries?: boolean | undefined;
-  /** Brand results for partner ID. */
-  partner?: string | undefined;
-  /** ISO-3166-1 code to override the IP-based location. */
-  country?: string | undefined;
-  /** ID of volume to retrieve. */
-  volumeId: string;
-  /** string to identify the originator of this request. */
-  source?: string | undefined;
-  user_library_consistent_read?: boolean | undefined;
   /** Restrict information returned to a set of selected fields. */
   projection?: GetVolumesProjectionEnum | (string & {}) | undefined;
-}
-export interface AnnotationLayerSummary {
-  /** Maximum allowed characters on this layer, especially for the "copy" layer. */
-  allowedCharacterCount?: number | undefined;
-  /** Type of limitation on this layer. "limited" or "unlimited" for the "copy" layer. */
-  limitType?: string | undefined;
-  /** Remaining allowed characters on this layer, especially for the "copy" layer. */
-  remainingCharacterCount?: number | undefined;
+  user_library_consistent_read?: boolean | undefined;
+  /** string to identify the originator of this request. */
+  source?: string | undefined;
+  /** ISO-3166-1 code to override the IP-based location. */
+  country?: string | undefined;
+  /** Brand results for partner ID. */
+  partner?: string | undefined;
+  /** Set to true to include non-comics series. Defaults to false. */
+  includeNonComicsSeries?: boolean | undefined;
+  /** ID of volume to retrieve. */
+  volumeId: string;
 }
 export interface AnnotationClientVersionRanges {
-  /** Range in GB image format for this annotation sent by client. */
-  gbImageRange?: BooksAnnotationsRange | undefined;
-  /** Range in CFI format for this annotation sent by client. */
-  cfiRange?: BooksAnnotationsRange | undefined;
+  /** Range in GB text format for this annotation sent by client. */
+  gbTextRange?: BooksAnnotationsRange | undefined;
   /** Content version the client sent in. */
   contentVersion?: string | undefined;
   /** Range in image CFI format for this annotation sent by client. */
   imageCfiRange?: BooksAnnotationsRange | undefined;
-  /** Range in GB text format for this annotation sent by client. */
-  gbTextRange?: BooksAnnotationsRange | undefined;
+  /** Range in CFI format for this annotation sent by client. */
+  cfiRange?: BooksAnnotationsRange | undefined;
+  /** Range in GB image format for this annotation sent by client. */
+  gbImageRange?: BooksAnnotationsRange | undefined;
 }
 export interface AnnotationCurrentVersionRanges {
-  /** Range in image CFI format for this annotation for version above. */
-  imageCfiRange?: BooksAnnotationsRange | undefined;
   /** Content version applicable to ranges below. */
   contentVersion?: string | undefined;
+  /** Range in CFI format for this annotation for version above. */
+  cfiRange?: BooksAnnotationsRange | undefined;
+  /** Range in image CFI format for this annotation for version above. */
+  imageCfiRange?: BooksAnnotationsRange | undefined;
   /** Range in GB image format for this annotation for version above. */
   gbImageRange?: BooksAnnotationsRange | undefined;
   /** Range in GB text format for this annotation for version above. */
   gbTextRange?: BooksAnnotationsRange | undefined;
-  /** Range in CFI format for this annotation for version above. */
-  cfiRange?: BooksAnnotationsRange | undefined;
+}
+export interface AnnotationLayerSummary {
+  /** Type of limitation on this layer. "limited" or "unlimited" for the "copy" layer. */
+  limitType?: string | undefined;
+  /** Remaining allowed characters on this layer, especially for the "copy" layer. */
+  remainingCharacterCount?: number | undefined;
+  /** Maximum allowed characters on this layer, especially for the "copy" layer. */
+  allowedCharacterCount?: number | undefined;
 }
 export interface Annotation {
-  /** The layer this annotation is for. */
-  layerId?: string | undefined;
   /** Anchor text after excerpt. For requests, if the user bookmarked a screen that has no flowing text on it, then this field should be empty. */
   afterSelectedText?: string | undefined;
-  layerSummary?: AnnotationLayerSummary | undefined;
-  /** User-created data for this annotation. */
-  data?: string | undefined;
-  /** Timestamp for the created time of this annotation. */
-  created?: string | undefined;
-  /** Id of this annotation, in the form of a GUID. */
-  id?: string | undefined;
-  /** Excerpt from the volume. */
-  selectedText?: string | undefined;
-  /** URL to this resource. */
-  selfLink?: string | undefined;
-  /** Indicates that this annotation is deleted. */
-  deleted?: boolean | undefined;
-  /** Pages that this annotation spans. */
-  pageIds?: StringList | undefined;
+  /** The layer this annotation is for. */
+  layerId?: string | undefined;
   /** Resource type. */
   kind?: string | undefined;
-  /** Timestamp for the last time this annotation was modified. */
-  updated?: string | undefined;
   /** Anchor text before excerpt. For requests, if the user bookmarked a screen that has no flowing text on it, then this field should be empty. */
   beforeSelectedText?: string | undefined;
+  /** Timestamp for the created time of this annotation. */
+  created?: string | undefined;
   /** Selection ranges sent from the client. */
   clientVersionRanges?: AnnotationClientVersionRanges | undefined;
-  /** The volume that this annotation belongs to. */
-  volumeId?: string | undefined;
   /** The highlight style for this annotation. */
   highlightStyle?: string | undefined;
+  /** Pages that this annotation spans. */
+  pageIds?: StringList | undefined;
+  /** Excerpt from the volume. */
+  selectedText?: string | undefined;
+  /** Indicates that this annotation is deleted. */
+  deleted?: boolean | undefined;
+  /** URL to this resource. */
+  selfLink?: string | undefined;
+  /** Timestamp for the last time this annotation was modified. */
+  updated?: string | undefined;
+  /** User-created data for this annotation. */
+  data?: string | undefined;
   /** Selection ranges for the most recent content version. */
   currentVersionRanges?: AnnotationCurrentVersionRanges | undefined;
+  layerSummary?: AnnotationLayerSummary | undefined;
+  /** Id of this annotation, in the form of a GUID. */
+  id?: string | undefined;
+  /** The volume that this annotation belongs to. */
+  volumeId?: string | undefined;
 }
 export interface InsertMylibraryAnnotationsRequest extends Annotation {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID for the annotation to insert. */
-  annotationId?: string | undefined;
-  /** String to identify the originator of this request. */
-  source?: string | undefined;
-  /** ISO-3166-1 code to override the IP-based location. */
-  country?: string | undefined;
   /** Requests that only the summary of the specified layer be provided in the response. */
   showOnlySummaryInResponse?: boolean | undefined;
+  /** String to identify the originator of this request. */
+  source?: string | undefined;
+  /** The ID for the annotation to insert. */
+  annotationId?: string | undefined;
+  /** ISO-3166-1 code to override the IP-based location. */
+  country?: string | undefined;
 }
 export interface ListBookshelvesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1227,26 +1228,26 @@ export interface Bookshelves {
 export interface ListBookshelvesVolumesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** String to identify the originator of this request. */
-  source?: string | undefined;
-  /** Set to true to show pre-ordered books. Defaults to false. */
-  showPreorders?: boolean | undefined;
+  /** ID of user for whom to retrieve bookshelf volumes. */
+  userId: string;
   /** Maximum number of results to return */
   maxResults?: number | undefined;
   /** Index of the first element to return (starts at 0) */
   startIndex?: number | undefined;
-  /** ID of user for whom to retrieve bookshelf volumes. */
-  userId: string;
   /** ID of bookshelf to retrieve volumes. */
   shelf: string;
+  /** String to identify the originator of this request. */
+  source?: string | undefined;
+  /** Set to true to show pre-ordered books. Defaults to false. */
+  showPreorders?: boolean | undefined;
 }
 export interface Volumes {
-  /** Total number of volumes found. This might be greater than the number of volumes returned in this response if results have been paginated. */
-  totalItems?: number | undefined;
-  /** A list of volumes. */
-  items?: VolumeList | undefined;
   /** Resource type. */
   kind?: string | undefined;
+  /** A list of volumes. */
+  items?: VolumeList | undefined;
+  /** Total number of volumes found. This might be greater than the number of volumes returned in this response if results have been paginated. */
+  totalItems?: number | undefined;
 }
 export interface ListCategoriesOnboardingRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1256,15 +1257,15 @@ export interface ListCategoriesOnboardingRequest {
 }
 export interface CategoryItemsItem {
   name?: string | undefined;
-  categoryId?: string | undefined;
   badgeUrl?: string | undefined;
+  categoryId?: string | undefined;
 }
 export type CategoryItemsItemList = Array<CategoryItemsItem>;
 export interface Category {
-  /** Resource type. */
-  kind?: string | undefined;
   /** A list of onboarding categories. */
   items?: CategoryItemsItemList | undefined;
+  /** Resource type. */
+  kind?: string | undefined;
 }
 export type ListCategoryVolumesOnboardingMaxAllowedMaturityRatingEnum =
   | "MAX_ALLOWED_MATURITY_RATING_UNDEFINED"
@@ -1273,236 +1274,239 @@ export type ListCategoryVolumesOnboardingMaxAllowedMaturityRatingEnum =
 export interface ListCategoryVolumesOnboardingRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Number of maximum results per page to be included in the response. */
+  pageSize?: number | undefined;
   /** List of category ids requested. */
   categoryId?: StringList | undefined;
+  /** ISO-639-1 language and ISO-3166-1 country code. Default is en-US if unset. */
+  locale?: string | undefined;
+  /** The value of the nextToken from the previous page. */
+  pageToken?: string | undefined;
   /** The maximum allowed maturity rating of returned volumes. Books with a higher maturity rating are filtered out. */
   maxAllowedMaturityRating?:
     | ListCategoryVolumesOnboardingMaxAllowedMaturityRatingEnum
     | (string & {})
     | undefined;
-  /** The value of the nextToken from the previous page. */
-  pageToken?: string | undefined;
-  /** ISO-639-1 language and ISO-3166-1 country code. Default is en-US if unset. */
-  locale?: string | undefined;
-  /** Number of maximum results per page to be included in the response. */
-  pageSize?: number | undefined;
 }
 export interface Volume2 {
+  /** A list of volumes. */
+  items?: VolumeList | undefined;
   nextPageToken?: string | undefined;
   /** Resource type. */
   kind?: string | undefined;
-  /** A list of volumes. */
-  items?: VolumeList | undefined;
 }
 export interface ListLayersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Maximum number of results to return */
-  maxResults?: number | undefined;
   /** The volume to retrieve layers for. */
   volumeId: string;
-  /** String to identify the originator of this request. */
-  source?: string | undefined;
   /** The value of the nextToken from the previous page. */
   pageToken?: string | undefined;
   /** The content version for the requested volume. */
   contentVersion?: string | undefined;
+  /** Maximum number of results to return */
+  maxResults?: number | undefined;
+  /** String to identify the originator of this request. */
+  source?: string | undefined;
 }
 export type LayersummaryList = Array<Layersummary>;
 export interface Layersummaries {
   /** A list of layer summary items. */
   items?: LayersummaryList | undefined;
-  /** Resource type. */
-  kind?: string | undefined;
   /** The total number of layer summaries found. */
   totalItems?: number | undefined;
+  /** Resource type. */
+  kind?: string | undefined;
 }
 export interface ListLayersAnnotationDataRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID for the layer to get the annotation data. */
-  layerId: string;
-  /** The requested pixel height for any images. If height is provided width must also be provided. */
-  h?: number | undefined;
-  /** The requested pixel width for any images. If width is provided height must also be provided. */
-  w?: number | undefined;
   /** The list of Annotation Data Ids to retrieve. Pagination is ignored if this is set. */
   annotationDataId?: StringList | undefined;
-  /** Maximum number of results to return */
-  maxResults?: number | undefined;
-  /** String to identify the originator of this request. */
-  source?: string | undefined;
-  /** RFC 3339 timestamp to restrict to items updated prior to this timestamp (exclusive). */
-  updatedMax?: string | undefined;
-  /** RFC 3339 timestamp to restrict to items updated since this timestamp (inclusive). */
-  updatedMin?: string | undefined;
+  /** The requested pixel width for any images. If width is provided height must also be provided. */
+  w?: number | undefined;
   /** The content version for the requested volume. */
   contentVersion: string;
-  /** The locale information for the data. ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. */
-  locale?: string | undefined;
+  /** The requested pixel height for any images. If height is provided width must also be provided. */
+  h?: number | undefined;
   /** The requested scale for the image. */
   scale?: number | undefined;
+  /** The locale information for the data. ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. */
+  locale?: string | undefined;
+  /** String to identify the originator of this request. */
+  source?: string | undefined;
+  /** The ID for the layer to get the annotation data. */
+  layerId: string;
   /** The volume to retrieve annotation data for. */
   volumeId: string;
+  /** RFC 3339 timestamp to restrict to items updated since this timestamp (inclusive). */
+  updatedMin?: string | undefined;
   /** The value of the nextToken from the previous page. */
   pageToken?: string | undefined;
+  /** Maximum number of results to return */
+  maxResults?: number | undefined;
+  /** RFC 3339 timestamp to restrict to items updated prior to this timestamp (exclusive). */
+  updatedMax?: string | undefined;
+}
+export interface GeolayerdataCommon {
+  /** The URL for the preview image information. */
+  previewImageUrl?: string | undefined;
+  /** The display title and localized canonical name to use when searching for this entity on Google search. */
+  title?: string | undefined;
+  /** The description for this location. */
+  snippet?: string | undefined;
+  /** The URL for information for this location. Ex: wikipedia link. */
+  snippetUrl?: string | undefined;
+  /** The language of the information url and description. */
+  lang?: string | undefined;
 }
 export interface GeolayerdataGeoViewportLo {
   longitude?: number | undefined;
   latitude?: number | undefined;
 }
-export type GeolayerdataGeoViewportHi = GeolayerdataGeoViewportLo;
+export interface GeolayerdataGeoViewportHi {
+  latitude?: number | undefined;
+  longitude?: number | undefined;
+}
 export interface GeolayerdataGeoViewport {
   lo?: GeolayerdataGeoViewportLo | undefined;
-  hi?: GeolayerdataGeoViewportLo | undefined;
+  hi?: GeolayerdataGeoViewportHi | undefined;
 }
 export interface GeolayerdataGeo {
-  /** The cache policy active for this data. EX: UNRESTRICTED, RESTRICTED, NEVER */
-  cachePolicy?: string | undefined;
-  /** The country code of the location. */
-  countryCode?: string | undefined;
-  /** The longitude of the location. */
-  longitude?: number | undefined;
-  /** The latitude of the location. */
-  latitude?: number | undefined;
-  /** The boundary of the location as a set of loops containing pairs of latitude, longitude coordinates. */
-  boundary?: StringList | undefined;
   /** The type of map that should be used for this location. EX: HYBRID, ROADMAP, SATELLITE, TERRAIN */
   mapType?: string | undefined;
   /** The viewport for showing this location. This is a latitude, longitude rectangle. */
   viewport?: GeolayerdataGeoViewport | undefined;
+  /** The latitude of the location. */
+  latitude?: number | undefined;
+  /** The cache policy active for this data. EX: UNRESTRICTED, RESTRICTED, NEVER */
+  cachePolicy?: string | undefined;
+  /** The longitude of the location. */
+  longitude?: number | undefined;
+  /** The boundary of the location as a set of loops containing pairs of latitude, longitude coordinates. */
+  boundary?: StringList | undefined;
+  /** The country code of the location. */
+  countryCode?: string | undefined;
   /** The Zoom level to use for the map. Zoom levels between 0 (the lowest zoom level, in which the entire world can be seen on one map) to 21+ (down to individual buildings). See: https: //developers.google.com/maps/documentation/staticmaps/#Zoomlevels */
   zoom?: number | undefined;
 }
-export interface GeolayerdataCommon {
-  /** The language of the information url and description. */
-  lang?: string | undefined;
-  /** The display title and localized canonical name to use when searching for this entity on Google search. */
-  title?: string | undefined;
-  /** The description for this location. */
-  snippet?: string | undefined;
-  /** The URL for the preview image information. */
-  previewImageUrl?: string | undefined;
-  /** The URL for information for this location. Ex: wikipedia link. */
-  snippetUrl?: string | undefined;
-}
 export interface Geolayerdata {
+  common?: GeolayerdataCommon | undefined;
   geo?: GeolayerdataGeo | undefined;
   kind?: string | undefined;
-  common?: GeolayerdataCommon | undefined;
 }
 export interface GeoAnnotationdata {
-  /** Unique id for this annotation data. */
-  id?: string | undefined;
   /** The type of annotation this data is for. */
   annotationType?: string | undefined;
   /** JSON encoded data for this geo annotation data. Emitted with name 'data' in JSON output. Either this or dict_data will be populated. */
   data?: Geolayerdata | undefined;
-  /** URL for this resource. * */
-  selfLink?: string | undefined;
   /** The volume id for this data. * */
   volumeId?: string | undefined;
-  /** Resource Type */
-  kind?: string | undefined;
   /** Timestamp for the last time this data was updated. (RFC 3339 UTC date-time format). */
   updated?: string | undefined;
+  /** Resource Type */
+  kind?: string | undefined;
   /** Base64 encoded data for this annotation data. */
   encodedData?: string | undefined;
   /** The Layer id for this data. * */
   layerId?: string | undefined;
+  /** Unique id for this annotation data. */
+  id?: string | undefined;
+  /** URL for this resource. * */
+  selfLink?: string | undefined;
 }
 export type GeoAnnotationdataList = Array<GeoAnnotationdata>;
 export interface Annotationsdata {
-  /** A list of Annotation Data. */
-  items?: GeoAnnotationdataList | undefined;
   /** The total number of volume annotations found. */
   totalItems?: number | undefined;
   /** Resource type */
   kind?: string | undefined;
   /** Token to pass in for pagination for the next page. This will not be present if this request does not have more results. */
   nextPageToken?: string | undefined;
+  /** A list of Annotation Data. */
+  items?: GeoAnnotationdataList | undefined;
 }
 export interface ListLayersVolumeAnnotationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Maximum number of results to return */
-  maxResults?: number | undefined;
-  /** The end offset to end retrieving data from. */
-  endOffset?: string | undefined;
-  /** The content version for the requested volume. */
-  contentVersion: string;
-  /** RFC 3339 timestamp to restrict to items updated prior to this timestamp (exclusive). */
-  updatedMax?: string | undefined;
-  /** The start offset to start retrieving data from. */
-  startOffset?: string | undefined;
   /** The locale information for the data. ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. */
   locale?: string | undefined;
-  /** The value of the nextToken from the previous page. */
-  pageToken?: string | undefined;
-  /** The end position to end retrieving data from. */
-  endPosition?: string | undefined;
-  /** The version of the volume annotations that you are requesting. */
-  volumeAnnotationsVersion?: string | undefined;
-  /** Set to true to return deleted annotations. updatedMin must be in the request to use this. Defaults to false. */
-  showDeleted?: boolean | undefined;
-  /** The volume to retrieve annotations for. */
-  volumeId: string;
-  /** RFC 3339 timestamp to restrict to items updated since this timestamp (inclusive). */
-  updatedMin?: string | undefined;
-  /** The start position to start retrieving data from. */
-  startPosition?: string | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
   /** The ID for the layer to get the annotations. */
   layerId: string;
+  /** The start position to start retrieving data from. */
+  startPosition?: string | undefined;
+  /** The value of the nextToken from the previous page. */
+  pageToken?: string | undefined;
+  /** Set to true to return deleted annotations. updatedMin must be in the request to use this. Defaults to false. */
+  showDeleted?: boolean | undefined;
+  /** The volume to retrieve annotations for. */
+  volumeId: string;
+  /** The version of the volume annotations that you are requesting. */
+  volumeAnnotationsVersion?: string | undefined;
+  /** The end position to end retrieving data from. */
+  endPosition?: string | undefined;
+  /** The start offset to start retrieving data from. */
+  startOffset?: string | undefined;
+  /** RFC 3339 timestamp to restrict to items updated prior to this timestamp (exclusive). */
+  updatedMax?: string | undefined;
+  /** The end offset to end retrieving data from. */
+  endOffset?: string | undefined;
+  /** RFC 3339 timestamp to restrict to items updated since this timestamp (inclusive). */
+  updatedMin?: string | undefined;
+  /** The content version for the requested volume. */
+  contentVersion: string;
+  /** Maximum number of results to return */
+  maxResults?: number | undefined;
 }
 export type VolumeannotationList = Array<Volumeannotation>;
 export interface Volumeannotations {
-  /** A list of volume annotations. */
-  items?: VolumeannotationList | undefined;
-  /** The version string for all of the volume annotations in this layer (not just the ones in this response). Note: the version string doesn't apply to the annotation data, just the information in this response (e.g. the location of annotations in the book). */
-  version?: string | undefined;
   /** Token to pass in for pagination for the next page. This will not be present if this request does not have more results. */
   nextPageToken?: string | undefined;
   /** Resource type */
   kind?: string | undefined;
+  /** A list of volume annotations. */
+  items?: VolumeannotationList | undefined;
+  /** The version string for all of the volume annotations in this layer (not just the ones in this response). Note: the version string doesn't apply to the annotation data, just the information in this response (e.g. the location of annotations in the book). */
+  version?: string | undefined;
   /** The total number of volume annotations found. */
   totalItems?: number | undefined;
 }
 export interface ListMylibraryAnnotationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Maximum number of results to return */
-  maxResults?: number | undefined;
-  /** Set to true to return deleted annotations. updatedMin must be in the request to use this. Defaults to false. */
-  showDeleted?: boolean | undefined;
   /** RFC 3339 timestamp to restrict to items updated prior to this timestamp (exclusive). */
   updatedMax?: string | undefined;
-  /** The value of the nextToken from the previous page. */
-  pageToken?: string | undefined;
-  /** The layer ID to limit annotation by. */
-  layerId?: string | undefined;
-  /** The volume to restrict annotations to. */
-  volumeId?: string | undefined;
   /** RFC 3339 timestamp to restrict to items updated since this timestamp (inclusive). */
   updatedMin?: string | undefined;
+  /** The layer ID to limit annotation by. */
+  layerId?: string | undefined;
   /** The content version for the requested volume. */
   contentVersion?: string | undefined;
+  /** The volume to restrict annotations to. */
+  volumeId?: string | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
+  /** Maximum number of results to return */
+  maxResults?: number | undefined;
+  /** The value of the nextToken from the previous page. */
+  pageToken?: string | undefined;
+  /** Set to true to return deleted annotations. updatedMin must be in the request to use this. Defaults to false. */
+  showDeleted?: boolean | undefined;
   /** The layer ID(s) to limit annotation by. */
   layerIds?: StringList | undefined;
 }
 export type AnnotationList = Array<Annotation>;
 export interface Annotations {
-  /** Token to pass in for pagination for the next page. This will not be present if this request does not have more results. */
-  nextPageToken?: string | undefined;
-  /** A list of annotations. */
-  items?: AnnotationList | undefined;
   /** Total number of annotations found. This may be greater than the number of notes returned in this response if results have been paginated. */
   totalItems?: number | undefined;
+  /** Token to pass in for pagination for the next page. This will not be present if this request does not have more results. */
+  nextPageToken?: string | undefined;
   /** Resource type. */
   kind?: string | undefined;
+  /** A list of annotations. */
+  items?: AnnotationList | undefined;
 }
 export interface ListMylibraryBookshelvesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1517,22 +1521,22 @@ export type ListMylibraryBookshelvesVolumesProjectionEnum =
 export interface ListMylibraryBookshelvesVolumesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The bookshelf ID or name retrieve volumes for. */
-  shelf: string;
   /** Set to true to show pre-ordered books. Defaults to false. */
   showPreorders?: boolean | undefined;
-  /** ISO-3166-1 code to override the IP-based location. */
-  country?: string | undefined;
-  /** Restrict information returned to a set of selected fields. */
-  projection?: ListMylibraryBookshelvesVolumesProjectionEnum | (string & {}) | undefined;
   /** Maximum number of results to return */
   maxResults?: number | undefined;
-  /** Index of the first element to return (starts at 0) */
-  startIndex?: number | undefined;
-  /** Full-text search query string in this bookshelf. */
-  q?: string | undefined;
+  /** Restrict information returned to a set of selected fields. */
+  projection?: ListMylibraryBookshelvesVolumesProjectionEnum | (string & {}) | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
+  /** Full-text search query string in this bookshelf. */
+  q?: string | undefined;
+  /** The bookshelf ID or name retrieve volumes for. */
+  shelf: string;
+  /** ISO-3166-1 code to override the IP-based location. */
+  country?: string | undefined;
+  /** Index of the first element to return (starts at 0) */
+  startIndex?: number | undefined;
 }
 export interface ListOfflineMetadataDictionaryRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1541,24 +1545,23 @@ export interface ListOfflineMetadataDictionaryRequest {
   cpksver: string;
 }
 export interface MetadataItemsItem {
-  download_url?: string | undefined;
-  language?: string | undefined;
-  size?: bigint | undefined;
-  version?: bigint | undefined;
   encrypted_key?: string | undefined;
+  version?: bigint | undefined;
+  language?: string | undefined;
+  download_url?: string | undefined;
+  size?: bigint | undefined;
 }
 export type MetadataItemsItemList = Array<MetadataItemsItem>;
 export interface Metadata {
-  /** Resource type. */
-  kind?: string | undefined;
   /** A list of offline dictionary metadata. */
   items?: MetadataItemsItemList | undefined;
+  /** Resource type. */
+  kind?: string | undefined;
 }
 export type ListVolumesLibraryRestrictEnum =
   | "LIBRARY_RESTRICT_UNDEFINED"
   | "my-library"
   | "no-restrict";
-export type ListVolumesDownloadEnum = "DOWNLOAD_UNDEFINED" | "EPUB";
 export type ListVolumesFilterEnum =
   | "FILTER_UNDEFINED"
   | "ebooks"
@@ -1566,44 +1569,45 @@ export type ListVolumesFilterEnum =
   | "full"
   | "paid-ebooks"
   | "partial";
-export type ListVolumesOrderByEnum = "ORDER_BY_UNDEFINED" | "newest" | "relevance";
-export type ListVolumesProjectionEnum = "PROJECTION_UNDEFINED" | "FULL" | "LITE";
-export type ListVolumesPrintTypeEnum = "PRINT_TYPE_UNDEFINED" | "ALL" | "BOOKS" | "MAGAZINES";
 export type ListVolumesMaxAllowedMaturityRatingEnum =
   | "MAX_ALLOWED_MATURITY_RATING_UNDEFINED"
   | "MATURE"
   | "not-mature";
+export type ListVolumesPrintTypeEnum = "PRINT_TYPE_UNDEFINED" | "ALL" | "BOOKS" | "MAGAZINES";
+export type ListVolumesDownloadEnum = "DOWNLOAD_UNDEFINED" | "EPUB";
+export type ListVolumesOrderByEnum = "ORDER_BY_UNDEFINED" | "newest" | "relevance";
+export type ListVolumesProjectionEnum = "PROJECTION_UNDEFINED" | "FULL" | "LITE";
 export interface ListVolumesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Restrict search to this user's library. */
   libraryRestrict?: ListVolumesLibraryRestrictEnum | (string & {}) | undefined;
-  /** Restrict to volumes by download availability. */
-  download?: ListVolumesDownloadEnum | (string & {}) | undefined;
+  /** Restrict results to books with this language code. */
+  langRestrict?: string | undefined;
+  /** Full-text search query string. */
+  q: string;
   /** Restrict and brand results for partner ID. */
   partner?: string | undefined;
   /** Filter search results. */
   filter?: ListVolumesFilterEnum | (string & {}) | undefined;
-  /** String to identify the originator of this request. */
-  source?: string | undefined;
-  /** Sort search results. */
-  orderBy?: ListVolumesOrderByEnum | (string & {}) | undefined;
-  /** Full-text search query string. */
-  q: string;
-  /** Restrict information returned to a set of selected fields. */
-  projection?: ListVolumesProjectionEnum | (string & {}) | undefined;
-  /** Restrict results to books with this language code. */
-  langRestrict?: string | undefined;
-  /** Index of the first result to return (starts at 0) */
-  startIndex?: number | undefined;
-  /** Set to true to show books available for preorder. Defaults to false. */
-  showPreorders?: boolean | undefined;
-  /** Restrict to books or magazines. */
-  printType?: ListVolumesPrintTypeEnum | (string & {}) | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
   /** The maximum allowed maturity rating of returned recommendations. Books with a higher maturity rating are filtered out. */
   maxAllowedMaturityRating?: ListVolumesMaxAllowedMaturityRatingEnum | (string & {}) | undefined;
+  /** String to identify the originator of this request. */
+  source?: string | undefined;
+  /** Restrict to books or magazines. */
+  printType?: ListVolumesPrintTypeEnum | (string & {}) | undefined;
+  /** Set to true to show books available for preorder. Defaults to false. */
+  showPreorders?: boolean | undefined;
+  /** Restrict to volumes by download availability. */
+  download?: ListVolumesDownloadEnum | (string & {}) | undefined;
+  /** Sort search results. */
+  orderBy?: ListVolumesOrderByEnum | (string & {}) | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** Index of the first result to return (starts at 0) */
+  startIndex?: number | undefined;
+  /** Restrict information returned to a set of selected fields. */
+  projection?: ListVolumesProjectionEnum | (string & {}) | undefined;
 }
 export type ListVolumesAssociatedMaxAllowedMaturityRatingEnum =
   | "MAX_ALLOWED_MATURITY_RATING_UNDEFINED"
@@ -1624,21 +1628,13 @@ export interface ListVolumesAssociatedRequest {
     | ListVolumesAssociatedMaxAllowedMaturityRatingEnum
     | (string & {})
     | undefined;
-  /** Association type. */
-  association?: ListVolumesAssociatedAssociationEnum | (string & {}) | undefined;
   /** ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. Used for generating recommendations. */
   locale?: string | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
+  /** Association type. */
+  association?: ListVolumesAssociatedAssociationEnum | (string & {}) | undefined;
 }
-export type ListVolumesMybooksProcessingStateEnum =
-  | "PROCESSING_STATE_UNDEFINED"
-  | "COMPLETED_FAILED"
-  | "COMPLETED_SUCCESS"
-  | "RUNNING";
-export type ListVolumesMybooksProcessingStateEnumList = Array<
-  ListVolumesMybooksProcessingStateEnum | (string & {})
->;
 export type ListVolumesMybooksAcquireMethodEnum =
   | "ACQUIRE_METHOD_UNDEFINED"
   | "FAMILY_SHARED"
@@ -1652,23 +1648,31 @@ export type ListVolumesMybooksAcquireMethodEnum =
 export type ListVolumesMybooksAcquireMethodEnumList = Array<
   ListVolumesMybooksAcquireMethodEnum | (string & {})
 >;
+export type ListVolumesMybooksProcessingStateEnum =
+  | "PROCESSING_STATE_UNDEFINED"
+  | "COMPLETED_FAILED"
+  | "COMPLETED_SUCCESS"
+  | "RUNNING";
+export type ListVolumesMybooksProcessingStateEnumList = Array<
+  ListVolumesMybooksProcessingStateEnum | (string & {})
+>;
 export interface ListVolumesMybooksRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** ISO-639-1 language and ISO-3166-1 country code. Ex:'en_US'. Used for generating recommendations. */
   locale?: string | undefined;
-  /** The processing state of the user uploaded volumes to be returned. Applicable only if the UPLOADED is specified in the acquireMethod. */
-  processingState?: ListVolumesMybooksProcessingStateEnumList | undefined;
-  /** String to identify the originator of this request. */
-  source?: string | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** Index of the first result to return (starts at 0) */
-  startIndex?: number | undefined;
   /** How the book was acquired */
   acquireMethod?: ListVolumesMybooksAcquireMethodEnumList | undefined;
+  /** Index of the first result to return (starts at 0) */
+  startIndex?: number | undefined;
+  /** String to identify the originator of this request. */
+  source?: string | undefined;
+  /** The processing state of the user uploaded volumes to be returned. Applicable only if the UPLOADED is specified in the acquireMethod. */
+  processingState?: ListVolumesMybooksProcessingStateEnumList | undefined;
   /** ISO-3166-1 code to override the IP-based location. */
   country?: string | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
 }
 export type ListVolumesRecommendedMaxAllowedMaturityRatingEnum =
   | "MAX_ALLOWED_MATURITY_RATING_UNDEFINED"
@@ -1677,15 +1681,15 @@ export type ListVolumesRecommendedMaxAllowedMaturityRatingEnum =
 export interface ListVolumesRecommendedRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. Used for generating recommendations. */
+  locale?: string | undefined;
+  /** String to identify the originator of this request. */
+  source?: string | undefined;
   /** The maximum allowed maturity rating of returned recommendations. Books with a higher maturity rating are filtered out. */
   maxAllowedMaturityRating?:
     | ListVolumesRecommendedMaxAllowedMaturityRatingEnum
     | (string & {})
     | undefined;
-  /** String to identify the originator of this request. */
-  source?: string | undefined;
-  /** ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. Used for generating recommendations. */
-  locale?: string | undefined;
 }
 export type ListVolumesUseruploadedProcessingStateEnum =
   | "PROCESSING_STATE_UNDEFINED"
@@ -1698,28 +1702,28 @@ export type ListVolumesUseruploadedProcessingStateEnumList = Array<
 export interface ListVolumesUseruploadedRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Index of the first result to return (starts at 0) */
+  startIndex?: number | undefined;
   /** The ids of the volumes to be returned. If not specified all that match the processingState are returned. */
   volumeId?: StringList | undefined;
   /** ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. Used for generating recommendations. */
   locale?: string | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** Index of the first result to return (starts at 0) */
-  startIndex?: number | undefined;
   /** The processing state of the user uploaded volumes to be returned. */
   processingState?: ListVolumesUseruploadedProcessingStateEnumList | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
 }
 export interface MoveVolumeMylibraryBookshelvesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** String to identify the originator of this request. */
-  source?: string | undefined;
   /** Position on shelf to move the item (0 puts the item before the current first item, 1 puts it between the first and the second and so on.) */
   volumePosition: number;
   /** ID of bookshelf with the volume. */
   shelf: string;
+  /** String to identify the originator of this request. */
+  source?: string | undefined;
   /** ID of volume to move. */
   volumeId: string;
 }
@@ -1731,10 +1735,10 @@ export interface RateVolumesRecommendedRequest {
   source?: string | undefined;
   /** ISO-639-1 language and ISO-3166-1 country code. Ex: 'en_US'. Used for generating recommendations. */
   locale?: string | undefined;
-  /** ID of the source volume. */
-  volumeId: string;
   /** Rating to be given to the volume. */
   rating: RateVolumesRecommendedRatingEnum | (string & {});
+  /** ID of the source volume. */
+  volumeId: string;
 }
 export interface BooksVolumesRecommendedRateResponse {
   consistency_token?: string | undefined;
@@ -1742,14 +1746,14 @@ export interface BooksVolumesRecommendedRateResponse {
 export interface ReleaseDownloadAccessMyconfigRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The device/version ID from which to release the restriction. */
-  cpksver: string;
   /** String to identify the originator of this request. */
   source?: string | undefined;
-  /** The volume(s) to release restrictions for. */
-  volumeIds: StringList;
   /** ISO-639-1, ISO-3166-1 codes for message localization, i.e. en_US. */
   locale?: string | undefined;
+  /** The volume(s) to release restrictions for. */
+  volumeIds: StringList;
+  /** The device/version ID from which to release the restriction. */
+  cpksver: string;
 }
 export type DownloadAccessRestrictionList = Array<DownloadAccessRestriction>;
 export interface DownloadAccesses {
@@ -1762,14 +1766,14 @@ export type RemoveVolumeMylibraryBookshelvesReasonEnum = "REASON_UNDEFINED" | "O
 export interface RemoveVolumeMylibraryBookshelvesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** ID of bookshelf from which to remove a volume. */
-  shelf: string;
   /** The reason for which the book is removed from the library. */
   reason?: RemoveVolumeMylibraryBookshelvesReasonEnum | (string & {}) | undefined;
   /** ID of volume to remove. */
   volumeId: string;
   /** String to identify the originator of this request. */
   source?: string | undefined;
+  /** ID of bookshelf from which to remove a volume. */
+  shelf: string;
 }
 export type RequestAccessMyconfigLicenseTypesEnum =
   | "LICENSE_TYPES_UNDEFINED"
@@ -1779,48 +1783,48 @@ export type RequestAccessMyconfigLicenseTypesEnum =
 export interface RequestAccessMyconfigRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The type of access license to request. If not specified, the default is BOTH. */
-  licenseTypes?: RequestAccessMyconfigLicenseTypesEnum | (string & {}) | undefined;
-  /** The client nonce value. */
-  nonce: string;
   /** The volume to request concurrent/download restrictions for. */
   volumeId: string;
+  /** ISO-639-1, ISO-3166-1 codes for message localization, i.e. en_US. */
+  locale?: string | undefined;
   /** The device/version ID from which to request the restrictions. */
   cpksver: string;
   /** String to identify the originator of this request. */
   source: string;
-  /** ISO-639-1, ISO-3166-1 codes for message localization, i.e. en_US. */
-  locale?: string | undefined;
+  /** The type of access license to request. If not specified, the default is BOTH. */
+  licenseTypes?: RequestAccessMyconfigLicenseTypesEnum | (string & {}) | undefined;
+  /** The client nonce value. */
+  nonce: string;
 }
 export interface ConcurrentAccessRestriction {
-  /** Resource type. */
-  kind?: string | undefined;
-  /** The maximum number of concurrent access licenses for this volume. */
-  maxConcurrentDevices?: number | undefined;
-  /** Error/warning message. */
-  message?: string | undefined;
+  /** Whether access is granted for this (user, device, volume). */
+  deviceAllowed?: boolean | undefined;
+  /** Time in seconds for license auto-expiration. */
+  timeWindowSeconds?: number | undefined;
   /** Identifies the volume for which this entry applies. */
   volumeId?: string | undefined;
+  /** Error/warning message. */
+  message?: string | undefined;
+  /** Resource type. */
+  kind?: string | undefined;
+  /** Response signature. */
+  signature?: string | undefined;
+  /** Client app identifier for verification. Download access and client-validation only. */
+  source?: string | undefined;
+  /** The maximum number of concurrent access licenses for this volume. */
+  maxConcurrentDevices?: number | undefined;
+  /** Client nonce for verification. Download access and client-validation only. */
+  nonce?: string | undefined;
   /** Error/warning reason code. */
   reasonCode?: string | undefined;
   /** Whether this volume has any concurrent access restrictions. */
   restricted?: boolean | undefined;
-  /** Client app identifier for verification. Download access and client-validation only. */
-  source?: string | undefined;
-  /** Response signature. */
-  signature?: string | undefined;
-  /** Time in seconds for license auto-expiration. */
-  timeWindowSeconds?: number | undefined;
-  /** Whether access is granted for this (user, device, volume). */
-  deviceAllowed?: boolean | undefined;
-  /** Client nonce for verification. Download access and client-validation only. */
-  nonce?: string | undefined;
 }
 export interface RequestAccessData {
-  /** A download access response. */
-  downloadAccess?: DownloadAccessRestriction | undefined;
   /** Resource type. */
   kind?: string | undefined;
+  /** A download access response. */
+  downloadAccess?: DownloadAccessRestriction | undefined;
   /** A concurrent access response. */
   concurrentAccess?: ConcurrentAccessRestriction | undefined;
 }
@@ -1835,47 +1839,47 @@ export type SetPositionMylibraryReadingpositionsActionEnum =
 export interface SetPositionMylibraryReadingpositionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Volume content version for which this reading position applies. */
-  contentVersion?: string | undefined;
-  /** String to identify the originator of this request. */
-  source?: string | undefined;
-  /** Random persistent device cookie optional on set position. */
-  deviceCookie?: string | undefined;
   /** ID of volume for which to update the reading position. */
   volumeId: string;
-  /** Action that caused this reading position to be set. */
-  action?: SetPositionMylibraryReadingpositionsActionEnum | (string & {}) | undefined;
-  /** Position string for the new volume reading position. */
-  position: string;
+  /** Volume content version for which this reading position applies. */
+  contentVersion?: string | undefined;
+  /** Random persistent device cookie optional on set position. */
+  deviceCookie?: string | undefined;
   /** RFC 3339 UTC format timestamp associated with this reading position. */
   timestamp: string;
+  /** Action that caused this reading position to be set. */
+  action?: SetPositionMylibraryReadingpositionsActionEnum | (string & {}) | undefined;
+  /** String to identify the originator of this request. */
+  source?: string | undefined;
+  /** Position string for the new volume reading position. */
+  position: string;
 }
 export interface ShareFamilysharingRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The docid to share. */
+  docId?: string | undefined;
   /** String to identify the originator of this request. */
   source?: string | undefined;
   /** The volume to share. */
   volumeId?: string | undefined;
-  /** The docid to share. */
-  docId?: string | undefined;
 }
 export interface SummaryMylibraryAnnotationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. String to identify the originator of this request. */
+  source?: string | undefined;
   /** Array of layer IDs to get the summary for. */
   layerIds: StringList;
   /** Volume id to get the summary for. */
   volumeId: string;
-  /** Optional. String to identify the originator of this request. */
-  source?: string | undefined;
 }
 export interface AnnotationsSummaryLayersItem {
+  allowedCharacterCount?: number | undefined;
+  limitType?: string | undefined;
+  remainingCharacterCount?: number | undefined;
   layerId?: string | undefined;
   updated?: string | undefined;
-  remainingCharacterCount?: number | undefined;
-  limitType?: string | undefined;
-  allowedCharacterCount?: number | undefined;
 }
 export type AnnotationsSummaryLayersItemList = Array<AnnotationsSummaryLayersItem>;
 export interface AnnotationsSummary {
@@ -1889,32 +1893,32 @@ export type SyncVolumeLicensesMyconfigFeaturesEnumList = Array<
 export interface SyncVolumeLicensesMyconfigRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The device/version ID from which to release the restriction. */
-  cpksver: string;
-  /** The volume(s) to request download restrictions for. */
-  volumeIds?: StringList | undefined;
   /** Set to true to show pre-ordered books. Defaults to false. */
   showPreorders?: boolean | undefined;
-  /** Set to true to include non-comics series. Defaults to false. */
-  includeNonComicsSeries?: boolean | undefined;
-  /** String to identify the originator of this request. */
-  source: string;
-  /** ISO-639-1, ISO-3166-1 codes for message localization, i.e. en_US. */
-  locale?: string | undefined;
-  /** The client nonce value. */
-  nonce: string;
   /** List of features supported by the client, i.e., 'RENTALS' */
   features?: SyncVolumeLicensesMyconfigFeaturesEnumList | undefined;
+  /** The device/version ID from which to release the restriction. */
+  cpksver: string;
+  /** ISO-639-1, ISO-3166-1 codes for message localization, i.e. en_US. */
+  locale?: string | undefined;
+  /** The volume(s) to request download restrictions for. */
+  volumeIds?: StringList | undefined;
+  /** String to identify the originator of this request. */
+  source: string;
+  /** Set to true to include non-comics series. Defaults to false. */
+  includeNonComicsSeries?: boolean | undefined;
+  /** The client nonce value. */
+  nonce: string;
 }
 export interface UnshareFamilysharingRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** String to identify the originator of this request. */
-  source?: string | undefined;
   /** The docid to unshare. */
   docId?: string | undefined;
   /** The volume to unshare. */
   volumeId?: string | undefined;
+  /** String to identify the originator of this request. */
+  source?: string | undefined;
 }
 export interface UpdateBookCloudloadingRequest extends BooksCloudloadingResource {
   /** Selector specifying which fields to include in a partial response. */
@@ -2450,7 +2454,7 @@ export const listLayersAnnotationData: API.PaginatedOperationMethod<
   GeoAnnotationdata
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<ListLayersAnnotationDataRequest>,
-  output: __S(1128, __c35, 8) as any as S.Schema<Annotationsdata>,
+  output: __S(1129, __c35, 9) as any as S.Schema<Annotationsdata>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2926,11 +2930,11 @@ function __c0(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           device: S.optional(S.String.pipe(T.Query())),
-          product: S.optional(S.String.pipe(T.Query())),
           manufacturer: S.optional(S.String.pipe(T.Query())),
-          serial: S.optional(S.String.pipe(T.Query())),
-          offerId: S.optional(S.String.pipe(T.Query())),
           model: S.optional(S.String.pipe(T.Query())),
+          product: S.optional(S.String.pipe(T.Query())),
+          offerId: S.optional(S.String.pipe(T.Query())),
+          serial: S.optional(S.String.pipe(T.Query())),
           androidId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2948,8 +2952,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          shelf: S.String.pipe(T.Label()),
           source: S.optional(S.String.pipe(T.Query())),
+          shelf: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2966,16 +2970,16 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          volumesLastUpdated: S.optional(S.String),
+          id: S.optional(S.Number),
+          kind: S.optional(S.String),
           title: S.optional(S.String),
+          access: S.optional(S.String),
+          created: S.optional(S.String),
+          volumeCount: S.optional(S.Number),
           selfLink: S.optional(S.String),
           description: S.optional(S.String),
           updated: S.optional(S.String),
-          volumeCount: S.optional(S.Number),
-          id: S.optional(S.Number),
-          kind: S.optional(S.String),
-          access: S.optional(S.String),
-          created: S.optional(S.String),
-          volumesLastUpdated: S.optional(S.String),
         }),
       ).annotate({ identifier: "Bookshelf" });
   }
@@ -2998,11 +3002,11 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          acquirePermission: S.optional(S.String),
-          isInFamily: S.optional(S.Boolean),
           role: S.optional(S.String),
+          isInFamily: S.optional(S.Boolean),
           ageGroup: S.optional(S.String),
           allowedMaturityRating: S.optional(S.String),
+          acquirePermission: S.optional(S.String),
         }),
       ).annotate({ identifier: "FamilyInfoMembership" });
     case 2:
@@ -3020,10 +3024,10 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          contentVersion: S.optional(S.String.pipe(T.Query())),
           volumeId: S.String.pipe(T.Label()),
+          contentVersion: S.optional(S.String.pipe(T.Query())),
           summaryId: S.String.pipe(T.Label()),
+          source: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3045,19 +3049,19 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          volumeAnnotationsVersion: S.optional(S.String),
-          selfLink: S.optional(S.String),
           layerId: S.optional(S.String),
-          kind: S.optional(S.String),
-          annotationTypes: S.optional(__S(160, __c5, 0)),
-          annotationsLink: S.optional(S.String),
-          dataCount: S.optional(S.Number),
           annotationCount: S.optional(S.Number),
-          contentVersion: S.optional(S.String),
-          annotationsDataLink: S.optional(S.String),
+          id: S.optional(S.String),
+          annotationsLink: S.optional(S.String),
           volumeId: S.optional(S.String),
+          dataCount: S.optional(S.Number),
+          annotationsDataLink: S.optional(S.String),
           updated: S.optional(S.String),
+          kind: S.optional(S.String),
+          selfLink: S.optional(S.String),
+          volumeAnnotationsVersion: S.optional(S.String),
+          annotationTypes: S.optional(__S(160, __c5, 0)),
+          contentVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "Layersummary" });
   }
@@ -3068,16 +3072,16 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          layerId: S.String.pipe(T.Label()),
+          allowWebDefinitions: S.optional(S.Boolean.pipe(T.Query())),
+          w: S.optional(S.Number.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
-          h: S.optional(S.Number.pipe(T.Query())),
+          contentVersion: S.String.pipe(T.Query()),
           annotationDataId: S.String.pipe(T.Label()),
           scale: S.optional(S.Number.pipe(T.Query())),
-          w: S.optional(S.Number.pipe(T.Query())),
-          allowWebDefinitions: S.optional(S.Boolean.pipe(T.Query())),
-          contentVersion: S.String.pipe(T.Query()),
           volumeId: S.String.pipe(T.Label()),
+          layerId: S.String.pipe(T.Label()),
+          h: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3089,64 +3093,64 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attribution: S.optional(S.String),
           url: S.optional(S.String),
+          attribution: S.optional(S.String),
         }),
       ).annotate({ identifier: "DictlayerdataDictSource" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          attribution: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DictlayerdataDictWordsItemDerivativesItemSource" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+          source: S.optional(__S(226, __c7, 2)),
+        }),
+      ).annotate({ identifier: "DictlayerdataDictWordsItemDerivativesItem" });
+    case 4:
+      return S.Array(__S(227, __c7, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          definition: S.optional(S.String),
+          examples: S.optional(__S(228, __c7, 4)),
+        }),
+      ).annotate({ identifier: "DictlayerdataDictWordsItemSensesItemDefinitionsItem" });
+    case 6:
+      return S.Array(__S(229, __c7, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           source: S.optional(__S(225, __c7, 1)),
           text: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DictlayerdataDictWordsItemSensesItemDefinitionsItemExamplesItem" });
-    case 3:
-      return S.Array(__S(226, __c7, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          examples: S.optional(__S(227, __c7, 3)),
-          definition: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DictlayerdataDictWordsItemSensesItemDefinitionsItem" });
-    case 5:
-      return S.Array(__S(228, __c7, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DictlayerdataDictWordsItemSensesItemConjugationsItem" });
-    case 7:
-      return S.Array(__S(230, __c7, 6));
+      ).annotate({ identifier: "DictlayerdataDictWordsItemSensesItemSynonymsItem" });
     case 8:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-          attribution: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DictlayerdataDictWordsItemSensesItemSource" });
+      return S.Array(__S(231, __c7, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(232, __c7, 8)),
-          text: S.optional(S.String),
+          type: S.optional(S.String),
+          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DictlayerdataDictWordsItemSensesItemSynonymsItem" });
+      ).annotate({ identifier: "DictlayerdataDictWordsItemSensesItemConjugationsItem" });
     case 10:
       return S.Array(__S(233, __c7, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          pronunciationUrl: S.optional(S.String),
-          definitions: S.optional(__S(229, __c7, 5)),
-          conjugations: S.optional(__S(231, __c7, 7)),
-          source: S.optional(__S(232, __c7, 8)),
-          synonyms: S.optional(__S(234, __c7, 10)),
-          syllabification: S.optional(S.String),
+          definitions: S.optional(__S(230, __c7, 6)),
           partOfSpeech: S.optional(S.String),
           pronunciation: S.optional(S.String),
+          synonyms: S.optional(__S(232, __c7, 8)),
+          source: S.optional(__S(226, __c7, 2)),
+          pronunciationUrl: S.optional(S.String),
+          syllabification: S.optional(S.String),
+          conjugations: S.optional(__S(234, __c7, 10)),
         }),
       ).annotate({ identifier: "DictlayerdataDictWordsItemSensesItem" });
     case 12:
@@ -3154,10 +3158,10 @@ function __c7(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
+          derivatives: S.optional(__S(228, __c7, 4)),
+          source: S.optional(__S(225, __c7, 1)),
+          examples: S.optional(__S(228, __c7, 4)),
           senses: S.optional(__S(236, __c7, 12)),
-          derivatives: S.optional(__S(227, __c7, 3)),
-          examples: S.optional(__S(234, __c7, 10)),
-          source: S.optional(__S(232, __c7, 8)),
         }),
       ).annotate({ identifier: "DictlayerdataDictWordsItem" });
     case 14:
@@ -3178,23 +3182,23 @@ function __c7(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
+          kind: S.optional(S.String),
           dict: S.optional(__S(239, __c7, 15)),
           common: S.optional(__S(240, __c7, 16)),
-          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Dictlayerdata" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          layerId: S.optional(S.String),
           updated: S.optional(S.String),
           kind: S.optional(S.String),
-          data: S.optional(__S(241, __c7, 17)),
-          annotationType: S.optional(S.String),
-          id: S.optional(S.String),
-          volumeId: S.optional(S.String),
+          layerId: S.optional(S.String),
           selfLink: S.optional(S.String),
+          data: S.optional(__S(241, __c7, 17)),
+          id: S.optional(S.String),
+          annotationType: S.optional(S.String),
           encodedData: S.optional(S.String),
+          volumeId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DictionaryAnnotationdata" });
   }
@@ -3205,11 +3209,11 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          volumeId: S.String.pipe(T.Label()),
-          layerId: S.String.pipe(T.Label()),
+          locale: S.optional(S.String.pipe(T.Query())),
           annotationId: S.String.pipe(T.Label()),
           source: S.optional(S.String.pipe(T.Query())),
-          locale: S.optional(S.String.pipe(T.Query())),
+          volumeId: S.String.pipe(T.Label()),
+          layerId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3225,10 +3229,10 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          endOffset: S.optional(S.String),
           startOffset: S.optional(S.String),
           startPosition: S.optional(S.String),
           endPosition: S.optional(S.String),
-          endOffset: S.optional(S.String),
         }),
       ).annotate({ identifier: "BooksAnnotationsRange" });
   }
@@ -3238,29 +3242,29 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          gbImageRange: S.optional(__S(288, __c9, 0)),
-          gbTextRange: S.optional(__S(288, __c9, 0)),
           cfiRange: S.optional(__S(288, __c9, 0)),
           contentVersion: S.optional(S.String),
+          gbTextRange: S.optional(__S(288, __c9, 0)),
+          gbImageRange: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "VolumeannotationContentRanges" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          volumeId: S.optional(S.String),
-          layerId: S.optional(S.String),
-          kind: S.optional(S.String),
-          annotationType: S.optional(S.String),
-          contentRanges: S.optional(__S(320, __c10, 0)),
-          deleted: S.optional(S.Boolean),
           selfLink: S.optional(S.String),
-          updated: S.optional(S.String),
+          deleted: S.optional(S.Boolean),
           pageIds: S.optional(__S(160, __c5, 0)),
-          annotationDataId: S.optional(S.String),
-          selectedText: S.optional(S.String),
+          kind: S.optional(S.String),
+          layerId: S.optional(S.String),
           annotationDataLink: S.optional(S.String),
+          volumeId: S.optional(S.String),
           data: S.optional(S.String),
+          contentRanges: S.optional(__S(320, __c10, 0)),
+          selectedText: S.optional(S.String),
+          updated: S.optional(S.String),
+          annotationType: S.optional(S.String),
+          annotationDataId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Volumeannotation" });
   }
@@ -3290,8 +3294,8 @@ function __c12(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           contentVersion: S.optional(S.String.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
           volumeId: S.String.pipe(T.Label()),
+          source: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3307,13 +3311,13 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updated: S.optional(S.String),
-          gbImagePosition: S.optional(S.String),
-          volumeId: S.optional(S.String),
-          kind: S.optional(S.String),
-          gbTextPosition: S.optional(S.String),
           pdfPosition: S.optional(S.String),
+          updated: S.optional(S.String),
+          gbTextPosition: S.optional(S.String),
           epubCfiPosition: S.optional(S.String),
+          gbImagePosition: S.optional(S.String),
+          kind: S.optional(S.String),
+          volumeId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReadingPosition" });
   }
@@ -3324,9 +3328,9 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          locale: S.optional(S.String.pipe(T.Query())),
           notification_id: S.String.pipe(T.Query()),
+          locale: S.optional(S.String.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3340,22 +3344,22 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          is_document_mature: S.optional(S.Boolean),
+          doc_type: S.optional(S.String),
+          dont_show_notification: S.optional(S.Boolean),
+          show_notification_settings_action: S.optional(S.Boolean),
+          reason: S.optional(S.String),
+          notification_type: S.optional(S.String),
+          pcampaign_id: S.optional(S.String),
           notificationGroup: S.optional(S.String),
           title: S.optional(S.String),
-          iconUrl: S.optional(S.String),
-          doc_type: S.optional(S.String),
-          crmExperimentIds: S.optional(__S(449, __c14, 1)),
-          show_notification_settings_action: S.optional(S.Boolean),
-          timeToExpireMs: S.optional(S.BigInt.pipe(T.BigIntString())),
-          body: S.optional(S.String),
-          doc_id: S.optional(S.String),
-          notification_type: S.optional(S.String),
           kind: S.optional(S.String),
-          reason: S.optional(S.String),
+          iconUrl: S.optional(S.String),
+          doc_id: S.optional(S.String),
+          crmExperimentIds: S.optional(__S(449, __c14, 1)),
+          body: S.optional(S.String),
+          timeToExpireMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           targetUrl: S.optional(S.String),
-          dont_show_notification: S.optional(S.Boolean),
-          pcampaign_id: S.optional(S.String),
-          is_document_mature: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Notification" });
   }
@@ -3366,9 +3370,9 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          locale: S.optional(S.String.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
           maxAllowedMaturityRating: S.optional(S.String.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          locale: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3380,23 +3384,23 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          moreButtonUrl: S.optional(S.String),
           fillColorArgb: S.optional(S.String),
-          textColorArgb: S.optional(S.String),
-          imageUrl: S.optional(S.String),
-          moreButtonText: S.optional(S.String),
+          moreButtonUrl: S.optional(S.String),
           maskColorArgb: S.optional(S.String),
+          textColorArgb: S.optional(S.String),
+          moreButtonText: S.optional(S.String),
+          imageUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "DiscoveryclustersClustersItemBanner_with_content_container" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          volumes: S.optional(__S(608, __c19, 0)),
-          totalVolumes: S.optional(S.Number),
           uid: S.optional(S.String),
-          banner_with_content_container: S.optional(__S(481, __c15, 1)),
           title: S.optional(S.String),
+          totalVolumes: S.optional(S.Number),
           subTitle: S.optional(S.String),
+          volumes: S.optional(__S(608, __c19, 0)),
+          banner_with_content_container: S.optional(__S(481, __c15, 1)),
         }),
       ).annotate({ identifier: "DiscoveryclustersClustersItem" });
     case 3:
@@ -3416,18 +3420,18 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          volumeId: S.optional(S.String),
           source: S.optional(S.String),
-          justAcquired: S.optional(S.Boolean),
+          message: S.optional(S.String),
+          volumeId: S.optional(S.String),
+          deviceAllowed: S.optional(S.Boolean),
+          kind: S.optional(S.String),
           downloadsAcquired: S.optional(S.Number),
+          signature: S.optional(S.String),
+          restricted: S.optional(S.Boolean),
           nonce: S.optional(S.String),
           reasonCode: S.optional(S.String),
-          restricted: S.optional(S.Boolean),
-          kind: S.optional(S.String),
-          deviceAllowed: S.optional(S.Boolean),
           maxDownloadDevices: S.optional(S.Number),
-          signature: S.optional(S.String),
-          message: S.optional(S.String),
+          justAcquired: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DownloadAccessRestriction" });
   }
@@ -3437,163 +3441,63 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updated: S.optional(S.String),
-          limitType: S.optional(S.String),
-          allowedCharacterCount: S.optional(S.Number),
-          remainingCharacterCount: S.optional(S.Number),
+          explanation: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VolumeUserInfoCopy" });
+      ).annotate({ identifier: "VolumeRecommendedInfo" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          isSharingDisabledByFop: S.optional(S.Boolean),
-          familyRole: S.optional(S.String),
-          isSharingAllowed: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "VolumeUserInfoFamilySharing" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-          extraDescription: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReviewSource" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReviewAuthor" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          volumeId: S.optional(S.String),
-          rating: S.optional(S.String),
-          source: S.optional(__S(546, __c17, 2)),
-          author: S.optional(__S(547, __c17, 3)),
-          type: S.optional(S.String),
-          content: S.optional(S.String),
-          title: S.optional(S.String),
-          date: S.optional(S.String),
-          kind: S.optional(S.String),
-          fullTextUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Review" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          endUtcSec: S.optional(S.BigInt.pipe(T.BigIntString())),
-          startUtcSec: S.optional(S.BigInt.pipe(T.BigIntString())),
-        }),
-      ).annotate({ identifier: "VolumeUserInfoRentalPeriod" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          processingState: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VolumeUserInfoUserUploadedVolumeInfo" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          readingPosition: S.optional(__S(416, __c13, 0)),
-          acquiredTime: S.optional(S.String),
-          updated: S.optional(S.String),
-          isPreordered: S.optional(S.Boolean),
-          isPurchased: S.optional(S.Boolean),
-          copy: S.optional(__S(544, __c17, 0)),
-          entitlementType: S.optional(S.Number),
-          familySharing: S.optional(__S(545, __c17, 1)),
-          review: S.optional(__S(548, __c17, 4)),
-          isFamilySharingAllowed: S.optional(S.Boolean),
-          rentalState: S.optional(S.String),
-          isFamilySharedFromUser: S.optional(S.Boolean),
-          isInMyBooks: S.optional(S.Boolean),
-          acquisitionType: S.optional(S.Number),
-          isFamilySharingDisabledByFop: S.optional(S.Boolean),
-          isUploaded: S.optional(S.Boolean),
-          rentalPeriod: S.optional(__S(549, __c17, 5)),
-          userUploadedVolumeInfo: S.optional(__S(550, __c17, 6)),
-          isFamilySharedToUser: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "VolumeUserInfo" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          volumeAnnotationsVersion: S.optional(S.String),
-          layerId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VolumeLayerInfoLayersItem" });
-    case 9:
-      return S.Array(__S(552, __c17, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          layers: S.optional(__S(553, __c17, 9)),
-        }),
-      ).annotate({ identifier: "VolumeLayerInfo" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          amount: S.optional(S.Number),
-          currencyCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VolumeSaleInfoListPrice" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          unit: S.optional(S.String),
-          count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "VolumeSaleInfoOffersItemRentalDuration" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          currencyCode: S.optional(S.String),
-          amountInMicros: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "VolumeSaleInfoOffersItemRetailPrice" });
-    case 14:
       return S.suspend(() =>
         S.Struct({
           amountInMicros: S.optional(S.Number),
           currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "VolumeSaleInfoOffersItemListPrice" });
-    case 15:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          rentalDuration: S.optional(__S(556, __c17, 12)),
-          retailPrice: S.optional(__S(557, __c17, 13)),
-          listPrice: S.optional(__S(558, __c17, 14)),
+          unit: S.optional(S.String),
+          count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "VolumeSaleInfoOffersItemRentalDuration" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          listPrice: S.optional(__S(545, __c17, 1)),
           giftable: S.optional(S.Boolean),
+          retailPrice: S.optional(__S(545, __c17, 1)),
+          rentalDuration: S.optional(__S(546, __c17, 2)),
           finskyOfferType: S.optional(S.Number),
         }),
       ).annotate({ identifier: "VolumeSaleInfoOffersItem" });
-    case 16:
-      return S.Array(__S(559, __c17, 15));
-    case 17:
+    case 4:
+      return S.Array(__S(547, __c17, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.optional(S.Number),
+          currencyCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VolumeSaleInfoRetailPrice" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          currencyCode: S.optional(S.String),
+          amount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "VolumeSaleInfoListPrice" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           saleability: S.optional(S.String),
-          onSaleDate: S.optional(S.String),
-          listPrice: S.optional(__S(555, __c17, 11)),
-          country: S.optional(S.String),
-          isEbook: S.optional(S.Boolean),
-          offers: S.optional(__S(560, __c17, 16)),
+          offers: S.optional(__S(548, __c17, 4)),
           buyLink: S.optional(S.String),
-          retailPrice: S.optional(__S(555, __c17, 11)),
+          onSaleDate: S.optional(S.String),
+          retailPrice: S.optional(__S(549, __c17, 5)),
+          country: S.optional(S.String),
+          listPrice: S.optional(__S(550, __c17, 6)),
+          isEbook: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "VolumeSaleInfo" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          acsTokenLink: S.optional(S.String),
-          downloadLink: S.optional(S.String),
-          isAvailable: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "VolumeAccessInfoPdf" });
-    case 19:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           acsTokenLink: S.optional(S.String),
@@ -3601,98 +3505,196 @@ function __c17(j: number): any {
           downloadLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "VolumeAccessInfoEpub" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          acsTokenLink: S.optional(S.String),
+          downloadLink: S.optional(S.String),
+          isAvailable: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "VolumeAccessInfoPdf" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          epub: S.optional(__S(552, __c17, 8)),
+          webReaderLink: S.optional(S.String),
+          downloadAccess: S.optional(__S(512, __c16, 0)),
+          country: S.optional(S.String),
+          accessViewStatus: S.optional(S.String),
+          quoteSharingAllowed: S.optional(S.Boolean),
+          embeddable: S.optional(S.Boolean),
+          driveImportedContentLink: S.optional(S.String),
+          explicitOfflineLicenseManagement: S.optional(S.Boolean),
+          publicDomain: S.optional(S.Boolean),
+          viewOrderUrl: S.optional(S.String),
+          viewability: S.optional(S.String),
+          textToSpeechPermission: S.optional(S.String),
+          pdf: S.optional(__S(553, __c17, 9)),
+        }),
+      ).annotate({ identifier: "VolumeAccessInfo" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          volumeAnnotationsVersion: S.optional(S.String),
+          layerId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VolumeLayerInfoLayersItem" });
+    case 12:
+      return S.Array(__S(555, __c17, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          layers: S.optional(__S(556, __c17, 12)),
+        }),
+      ).annotate({ identifier: "VolumeLayerInfo" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          startUtcSec: S.optional(S.BigInt.pipe(T.BigIntString())),
+          endUtcSec: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "VolumeUserInfoRentalPeriod" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          allowedCharacterCount: S.optional(S.Number),
+          remainingCharacterCount: S.optional(S.Number),
+          updated: S.optional(S.String),
+          limitType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VolumeUserInfoCopy" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
+          extraDescription: S.optional(S.String),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReviewSource" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReviewAuthor" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.optional(S.String),
+          volumeId: S.optional(S.String),
+          type: S.optional(S.String),
+          content: S.optional(S.String),
+          source: S.optional(__S(560, __c17, 16)),
+          kind: S.optional(S.String),
+          title: S.optional(S.String),
+          rating: S.optional(S.String),
+          author: S.optional(__S(561, __c17, 17)),
+          fullTextUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Review" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          isSharingAllowed: S.optional(S.Boolean),
+          familyRole: S.optional(S.String),
+          isSharingDisabledByFop: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "VolumeUserInfoFamilySharing" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          downloadAccess: S.optional(__S(512, __c16, 0)),
-          pdf: S.optional(__S(562, __c17, 18)),
-          viewOrderUrl: S.optional(S.String),
-          webReaderLink: S.optional(S.String),
-          embeddable: S.optional(S.Boolean),
-          textToSpeechPermission: S.optional(S.String),
-          quoteSharingAllowed: S.optional(S.Boolean),
-          publicDomain: S.optional(S.Boolean),
-          country: S.optional(S.String),
-          explicitOfflineLicenseManagement: S.optional(S.Boolean),
-          epub: S.optional(__S(563, __c17, 19)),
-          driveImportedContentLink: S.optional(S.String),
-          accessViewStatus: S.optional(S.String),
-          viewability: S.optional(S.String),
+          processingState: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VolumeAccessInfo" });
+      ).annotate({ identifier: "VolumeUserInfoUserUploadedVolumeInfo" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          issueDisplayNumber: S.optional(S.String),
-          issueOrderNumber: S.optional(S.Number),
+          entitlementType: S.optional(S.Number),
+          isFamilySharedToUser: S.optional(S.Boolean),
+          isFamilySharedFromUser: S.optional(S.Boolean),
+          acquiredTime: S.optional(S.String),
+          rentalPeriod: S.optional(__S(558, __c17, 14)),
+          isInMyBooks: S.optional(S.Boolean),
+          rentalState: S.optional(S.String),
+          isPurchased: S.optional(S.Boolean),
+          copy: S.optional(__S(559, __c17, 15)),
+          review: S.optional(__S(562, __c17, 18)),
+          isUploaded: S.optional(S.Boolean),
+          isPreordered: S.optional(S.Boolean),
+          isFamilySharingAllowed: S.optional(S.Boolean),
+          acquisitionType: S.optional(S.Number),
+          familySharing: S.optional(__S(563, __c17, 19)),
+          isFamilySharingDisabledByFop: S.optional(S.Boolean),
+          readingPosition: S.optional(__S(416, __c13, 0)),
+          userUploadedVolumeInfo: S.optional(__S(564, __c17, 20)),
+          updated: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VolumeseriesinfoVolumeSeriesItemIssueItem" });
+      ).annotate({ identifier: "VolumeUserInfo" });
     case 22:
-      return S.Array(__S(565, __c17, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          issue: S.optional(__S(566, __c17, 22)),
-          orderNumber: S.optional(S.Number),
-          seriesBookType: S.optional(S.String),
-          seriesId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VolumeseriesinfoVolumeSeriesItem" });
-    case 24:
-      return S.Array(__S(567, __c17, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          bookDisplayNumber: S.optional(S.String),
-          shortSeriesBookTitle: S.optional(S.String),
-          volumeSeries: S.optional(__S(568, __c17, 24)),
-          kind: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Volumeseriesinfo" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          epubBubbleVersion: S.optional(S.String),
-          imageBubbleVersion: S.optional(S.String),
-          containsEpubBubbles: S.optional(S.Boolean),
-          containsImageBubbles: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "VolumeVolumeInfoPanelizationSummary" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          identifier: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VolumeVolumeInfoIndustryIdentifiersItem" });
-    case 28:
-      return S.Array(__S(571, __c17, 27));
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          large: S.optional(S.String),
-          extraLarge: S.optional(S.String),
-          medium: S.optional(S.String),
-          smallThumbnail: S.optional(S.String),
-          thumbnail: S.optional(S.String),
-          small: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VolumeVolumeInfoImageLinks" });
-    case 30:
       return S.suspend(() =>
         S.Struct({
           image: S.optional(S.Boolean),
           text: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "VolumeVolumeInfoReadingModes" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          issueOrderNumber: S.optional(S.Number),
+          issueDisplayNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VolumeseriesinfoVolumeSeriesItemIssueItem" });
+    case 24:
+      return S.Array(__S(567, __c17, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          seriesId: S.optional(S.String),
+          orderNumber: S.optional(S.Number),
+          issue: S.optional(__S(568, __c17, 24)),
+          seriesBookType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VolumeseriesinfoVolumeSeriesItem" });
+    case 26:
+      return S.Array(__S(569, __c17, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          shortSeriesBookTitle: S.optional(S.String),
+          bookDisplayNumber: S.optional(S.String),
+          volumeSeries: S.optional(__S(570, __c17, 26)),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Volumeseriesinfo" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          containsImageBubbles: S.optional(S.Boolean),
+          epubBubbleVersion: S.optional(S.String),
+          containsEpubBubbles: S.optional(S.Boolean),
+          imageBubbleVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VolumeVolumeInfoPanelizationSummary" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          identifier: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VolumeVolumeInfoIndustryIdentifiersItem" });
+    case 30:
+      return S.Array(__S(573, __c17, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          height: S.optional(S.String),
-          thickness: S.optional(S.String),
-          width: S.optional(S.String),
+          small: S.optional(S.String),
+          smallThumbnail: S.optional(S.String),
+          large: S.optional(S.String),
+          medium: S.optional(S.String),
+          thumbnail: S.optional(S.String),
+          extraLarge: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VolumeVolumeInfoDimensions" });
+      ).annotate({ identifier: "VolumeVolumeInfoImageLinks" });
   }
 }
 function __c18(j: number): any {
@@ -3700,62 +3702,64 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          samplePageCount: S.optional(S.Number),
-          pageCount: S.optional(S.Number),
-          printType: S.optional(S.String),
-          printedPageCount: S.optional(S.Number),
-          ratingsCount: S.optional(S.Number),
-          seriesInfo: S.optional(__S(569, __c17, 25)),
-          allowAnonLogging: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          panelizationSummary: S.optional(__S(570, __c17, 26)),
-          publishedDate: S.optional(S.String),
+          width: S.optional(S.String),
+          height: S.optional(S.String),
+          thickness: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VolumeVolumeInfoDimensions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           averageRating: S.optional(S.Number),
-          previewLink: S.optional(S.String),
-          industryIdentifiers: S.optional(__S(572, __c17, 28)),
-          mainCategory: S.optional(S.String),
-          imageLinks: S.optional(__S(573, __c17, 29)),
-          contentVersion: S.optional(S.String),
-          categories: S.optional(__S(160, __c5, 0)),
-          readingModes: S.optional(__S(574, __c17, 30)),
-          maturityRating: S.optional(S.String),
-          subtitle: S.optional(S.String),
-          language: S.optional(S.String),
-          canonicalVolumeLink: S.optional(S.String),
-          dimensions: S.optional(__S(575, __c17, 31)),
-          comicsContent: S.optional(S.Boolean),
-          title: S.optional(S.String),
           infoLink: S.optional(S.String),
-          publisher: S.optional(S.String),
+          comicsContent: S.optional(S.Boolean),
+          pageCount: S.optional(S.Number),
+          samplePageCount: S.optional(S.Number),
+          printType: S.optional(S.String),
+          readingModes: S.optional(__S(566, __c17, 22)),
+          seriesInfo: S.optional(__S(571, __c17, 27)),
+          categories: S.optional(__S(160, __c5, 0)),
+          printedPageCount: S.optional(S.Number),
+          description: S.optional(S.String),
+          panelizationSummary: S.optional(__S(572, __c17, 28)),
+          industryIdentifiers: S.optional(__S(574, __c17, 30)),
+          language: S.optional(S.String),
+          mainCategory: S.optional(S.String),
+          publishedDate: S.optional(S.String),
+          imageLinks: S.optional(__S(575, __c17, 31)),
+          title: S.optional(S.String),
+          maturityRating: S.optional(S.String),
+          ratingsCount: S.optional(S.Number),
+          contentVersion: S.optional(S.String),
           authors: S.optional(__S(160, __c5, 0)),
+          previewLink: S.optional(S.String),
+          dimensions: S.optional(__S(576, __c18, 0)),
+          allowAnonLogging: S.optional(S.Boolean),
+          publisher: S.optional(S.String),
+          subtitle: S.optional(S.String),
+          canonicalVolumeLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "VolumeVolumeInfo" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           textSnippet: S.optional(S.String),
         }),
       ).annotate({ identifier: "VolumeSearchInfo" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          explanation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VolumeRecommendedInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          etag: S.optional(S.String),
-          userInfo: S.optional(__S(551, __c17, 7)),
-          layerInfo: S.optional(__S(554, __c17, 10)),
-          saleInfo: S.optional(__S(561, __c17, 17)),
-          accessInfo: S.optional(__S(564, __c17, 20)),
-          volumeInfo: S.optional(__S(576, __c18, 0)),
-          searchInfo: S.optional(__S(577, __c18, 1)),
+          recommendedInfo: S.optional(__S(544, __c17, 0)),
           selfLink: S.optional(S.String),
-          recommendedInfo: S.optional(__S(578, __c18, 2)),
+          saleInfo: S.optional(__S(551, __c17, 7)),
+          accessInfo: S.optional(__S(554, __c17, 10)),
+          layerInfo: S.optional(__S(557, __c17, 13)),
+          userInfo: S.optional(__S(565, __c17, 21)),
+          etag: S.optional(S.String),
           kind: S.optional(S.String),
+          volumeInfo: S.optional(__S(577, __c18, 1)),
+          searchInfo: S.optional(__S(578, __c18, 2)),
         }),
       ).annotate({ identifier: "Volume" });
   }
@@ -3772,12 +3776,12 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          manufacturer: S.optional(S.String.pipe(T.Query())),
-          serial: S.optional(S.String.pipe(T.Query())),
-          device: S.optional(S.String.pipe(T.Query())),
-          model: S.optional(S.String.pipe(T.Query())),
           product: S.optional(S.String.pipe(T.Query())),
           androidId: S.optional(S.String.pipe(T.Query())),
+          manufacturer: S.optional(S.String.pipe(T.Query())),
+          device: S.optional(S.String.pipe(T.Query())),
+          model: S.optional(S.String.pipe(T.Query())),
+          serial: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3789,12 +3793,12 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          author: S.optional(S.String),
           description: S.optional(S.String),
-          volumeId: S.optional(S.String),
-          coverUrl: S.optional(S.String),
+          author: S.optional(S.String),
           title: S.optional(S.String),
           canonicalVolumeLink: S.optional(S.String),
+          coverUrl: S.optional(S.String),
+          volumeId: S.optional(S.String),
         }),
       ).annotate({ identifier: "OffersItemsItemItemsItem" });
     case 2:
@@ -3802,10 +3806,10 @@ function __c20(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          gservicesKey: S.optional(S.String),
+          artUrl: S.optional(S.String),
           items: S.optional(__S(642, __c20, 2)),
           id: S.optional(S.String),
-          artUrl: S.optional(S.String),
-          gservicesKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "OffersItemsItem" });
     case 4:
@@ -3837,19 +3841,19 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          releaseTime: S.optional(S.String),
+          amountInMicros: S.optional(S.Number),
           currencyCode: S.optional(S.String),
           releaseNumber: S.optional(S.String),
-          amountInMicros: S.optional(S.Number),
+          releaseTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "SeriesSeriesItemSeriesSubscriptionReleaseInfoNextReleaseInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          currencyCode: S.optional(S.String),
           amountInMicros: S.optional(S.Number),
-          releaseTime: S.optional(S.String),
           releaseNumber: S.optional(S.String),
+          releaseTime: S.optional(S.String),
+          currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "SeriesSeriesItemSeriesSubscriptionReleaseInfoCurrentReleaseInfo" });
     case 3:
@@ -3865,15 +3869,15 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           seriesId: S.optional(S.String),
-          subscriptionId: S.optional(S.String),
+          seriesFormatType: S.optional(S.String),
+          seriesType: S.optional(S.String),
           isComplete: S.optional(S.Boolean),
           imageUrl: S.optional(S.String),
-          bannerImageUrl: S.optional(S.String),
-          seriesSubscriptionReleaseInfo: S.optional(__S(675, __c21, 3)),
-          seriesFormatType: S.optional(S.String),
           eligibleForSubscription: S.optional(S.Boolean),
-          seriesType: S.optional(S.String),
+          subscriptionId: S.optional(S.String),
           title: S.optional(S.String),
+          seriesSubscriptionReleaseInfo: S.optional(__S(675, __c21, 3)),
+          bannerImageUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "SeriesSeriesItem" });
     case 5:
@@ -3894,8 +3898,8 @@ function __c22(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           page_token: S.optional(S.String.pipe(T.Query())),
-          series_id: S.String.pipe(T.Query()),
           page_size: S.optional(S.Number.pipe(T.Query())),
+          series_id: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3907,8 +3911,8 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          member: S.optional(__S(608, __c19, 0)),
           kind: S.optional(S.String),
+          member: S.optional(__S(608, __c19, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "Seriesmembership" });
@@ -3938,22 +3942,22 @@ function __c24(j: number): any {
         S.Struct({
           opted_state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UsersettingsNotificationMoreFromAuthors" });
+      ).annotate({ identifier: "UsersettingsNotificationMoreFromSeries" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          moreFromAuthors: S.optional(__S(768, __c24, 0)),
-          matchMyInterests: S.optional(__S(768, __c24, 0)),
-          priceDrop: S.optional(__S(768, __c24, 0)),
           moreFromSeries: S.optional(__S(768, __c24, 0)),
+          moreFromAuthors: S.optional(__S(768, __c24, 0)),
           rewardExpirations: S.optional(__S(768, __c24, 0)),
+          priceDrop: S.optional(__S(768, __c24, 0)),
+          matchMyInterests: S.optional(__S(768, __c24, 0)),
         }),
       ).annotate({ identifier: "UsersettingsNotification" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          folderName: S.optional(S.String),
           isEnabled: S.optional(S.Boolean),
+          folderName: S.optional(S.String),
         }),
       ).annotate({ identifier: "UsersettingsNotesExport" });
     case 3:
@@ -3972,13 +3976,13 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          includeNonComicsSeries: S.optional(S.Boolean.pipe(T.Query())),
-          partner: S.optional(S.String.pipe(T.Query())),
-          country: S.optional(S.String.pipe(T.Query())),
-          volumeId: S.String.pipe(T.Label()),
-          source: S.optional(S.String.pipe(T.Query())),
-          user_library_consistent_read: S.optional(S.Boolean.pipe(T.Query())),
           projection: S.optional(S.String.pipe(T.Query())),
+          user_library_consistent_read: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          country: S.optional(S.String.pipe(T.Query())),
+          partner: S.optional(S.String.pipe(T.Query())),
+          includeNonComicsSeries: S.optional(S.Boolean.pipe(T.Query())),
+          volumeId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3997,10 +4001,10 @@ function __c26(j: number): any {
           __S(867, __c27, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            annotationId: S.optional(S.String.pipe(T.Query())),
-            source: S.optional(S.String.pipe(T.Query())),
-            country: S.optional(S.String.pipe(T.Query())),
             showOnlySummaryInResponse: S.optional(S.Boolean.pipe(T.Query())),
+            source: S.optional(S.String.pipe(T.Query())),
+            annotationId: S.optional(S.String.pipe(T.Query())),
+            country: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4017,51 +4021,51 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowedCharacterCount: S.optional(S.Number),
-          limitType: S.optional(S.String),
-          remainingCharacterCount: S.optional(S.Number),
+          gbTextRange: S.optional(__S(288, __c9, 0)),
+          contentVersion: S.optional(S.String),
+          imageCfiRange: S.optional(__S(288, __c9, 0)),
+          cfiRange: S.optional(__S(288, __c9, 0)),
+          gbImageRange: S.optional(__S(288, __c9, 0)),
         }),
-      ).annotate({ identifier: "AnnotationLayerSummary" });
+      ).annotate({ identifier: "AnnotationClientVersionRanges" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gbImageRange: S.optional(__S(288, __c9, 0)),
-          cfiRange: S.optional(__S(288, __c9, 0)),
           contentVersion: S.optional(S.String),
+          cfiRange: S.optional(__S(288, __c9, 0)),
           imageCfiRange: S.optional(__S(288, __c9, 0)),
+          gbImageRange: S.optional(__S(288, __c9, 0)),
           gbTextRange: S.optional(__S(288, __c9, 0)),
         }),
-      ).annotate({ identifier: "AnnotationClientVersionRanges" });
+      ).annotate({ identifier: "AnnotationCurrentVersionRanges" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          imageCfiRange: S.optional(__S(288, __c9, 0)),
-          contentVersion: S.optional(S.String),
-          gbImageRange: S.optional(__S(288, __c9, 0)),
-          gbTextRange: S.optional(__S(288, __c9, 0)),
-          cfiRange: S.optional(__S(288, __c9, 0)),
+          limitType: S.optional(S.String),
+          remainingCharacterCount: S.optional(S.Number),
+          allowedCharacterCount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "AnnotationCurrentVersionRanges" });
+      ).annotate({ identifier: "AnnotationLayerSummary" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          layerId: S.optional(S.String),
           afterSelectedText: S.optional(S.String),
-          layerSummary: S.optional(__S(864, __c27, 0)),
-          data: S.optional(S.String),
-          created: S.optional(S.String),
-          id: S.optional(S.String),
-          selectedText: S.optional(S.String),
-          selfLink: S.optional(S.String),
-          deleted: S.optional(S.Boolean),
-          pageIds: S.optional(__S(160, __c5, 0)),
+          layerId: S.optional(S.String),
           kind: S.optional(S.String),
-          updated: S.optional(S.String),
           beforeSelectedText: S.optional(S.String),
-          clientVersionRanges: S.optional(__S(865, __c27, 1)),
-          volumeId: S.optional(S.String),
+          created: S.optional(S.String),
+          clientVersionRanges: S.optional(__S(864, __c27, 0)),
           highlightStyle: S.optional(S.String),
-          currentVersionRanges: S.optional(__S(866, __c27, 2)),
+          pageIds: S.optional(__S(160, __c5, 0)),
+          selectedText: S.optional(S.String),
+          deleted: S.optional(S.Boolean),
+          selfLink: S.optional(S.String),
+          updated: S.optional(S.String),
+          data: S.optional(S.String),
+          currentVersionRanges: S.optional(__S(865, __c27, 1)),
+          layerSummary: S.optional(__S(866, __c27, 2)),
+          id: S.optional(S.String),
+          volumeId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Annotation" });
   }
@@ -4103,12 +4107,12 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          showPreorders: S.optional(S.Boolean.pipe(T.Query())),
+          userId: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           startIndex: S.optional(S.Number.pipe(T.Query())),
-          userId: S.String.pipe(T.Label()),
           shelf: S.String.pipe(T.Label()),
+          source: S.optional(S.String.pipe(T.Query())),
+          showPreorders: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4124,9 +4128,9 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          totalItems: S.optional(S.Number),
-          items: S.optional(__S(608, __c19, 0)),
           kind: S.optional(S.String),
+          items: S.optional(__S(608, __c19, 0)),
+          totalItems: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Volumes" });
   }
@@ -4150,8 +4154,8 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          categoryId: S.optional(S.String),
           badgeUrl: S.optional(S.String),
+          categoryId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CategoryItemsItem" });
     case 2:
@@ -4159,8 +4163,8 @@ function __c32(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           items: S.optional(__S(1026, __c32, 2)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Category" });
   }
@@ -4171,11 +4175,11 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          categoryId: S.optional(__S(160, __c5, 0).pipe(T.Query())),
-          maxAllowedMaturityRating: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          locale: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          categoryId: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          locale: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          maxAllowedMaturityRating: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4187,9 +4191,9 @@ function __c33(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          items: S.optional(__S(608, __c19, 0)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          items: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "Volume2" });
   }
@@ -4200,11 +4204,11 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           volumeId: S.String.pipe(T.Label()),
-          source: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           contentVersion: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4219,8 +4223,8 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: S.optional(__S(1089, __c34, 1)),
-          kind: S.optional(S.String),
           totalItems: S.optional(S.Number),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Layersummaries" });
   }
@@ -4231,19 +4235,19 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          layerId: S.String.pipe(T.Label()),
-          h: S.optional(S.Number.pipe(T.Query())),
-          w: S.optional(S.Number.pipe(T.Query())),
           annotationDataId: S.optional(__S(160, __c5, 0).pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          updatedMax: S.optional(S.String.pipe(T.Query())),
-          updatedMin: S.optional(S.String.pipe(T.Query())),
+          w: S.optional(S.Number.pipe(T.Query())),
           contentVersion: S.String.pipe(T.Query()),
-          locale: S.optional(S.String.pipe(T.Query())),
+          h: S.optional(S.Number.pipe(T.Query())),
           scale: S.optional(S.Number.pipe(T.Query())),
+          locale: S.optional(S.String.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          layerId: S.String.pipe(T.Label()),
           volumeId: S.String.pipe(T.Label()),
+          updatedMin: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          updatedMax: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4255,71 +4259,78 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          previewImageUrl: S.optional(S.String),
+          title: S.optional(S.String),
+          snippet: S.optional(S.String),
+          snippetUrl: S.optional(S.String),
+          lang: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GeolayerdataCommon" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           longitude: S.optional(S.Number),
           latitude: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GeolayerdataGeoViewportLo" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          lo: S.optional(__S(1121, __c35, 1)),
-          hi: S.optional(__S(1121, __c35, 1)),
-        }),
-      ).annotate({ identifier: "GeolayerdataGeoViewport" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cachePolicy: S.optional(S.String),
-          countryCode: S.optional(S.String),
-          longitude: S.optional(S.Number),
           latitude: S.optional(S.Number),
-          boundary: S.optional(__S(160, __c5, 0)),
-          mapType: S.optional(S.String),
-          viewport: S.optional(__S(1122, __c35, 2)),
-          zoom: S.optional(S.Number),
+          longitude: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GeolayerdataGeo" });
+      ).annotate({ identifier: "GeolayerdataGeoViewportHi" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          lang: S.optional(S.String),
-          title: S.optional(S.String),
-          snippet: S.optional(S.String),
-          previewImageUrl: S.optional(S.String),
-          snippetUrl: S.optional(S.String),
+          lo: S.optional(__S(1122, __c35, 2)),
+          hi: S.optional(__S(1123, __c35, 3)),
         }),
-      ).annotate({ identifier: "GeolayerdataCommon" });
+      ).annotate({ identifier: "GeolayerdataGeoViewport" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          geo: S.optional(__S(1123, __c35, 3)),
-          kind: S.optional(S.String),
-          common: S.optional(__S(1124, __c35, 4)),
+          mapType: S.optional(S.String),
+          viewport: S.optional(__S(1124, __c35, 4)),
+          latitude: S.optional(S.Number),
+          cachePolicy: S.optional(S.String),
+          longitude: S.optional(S.Number),
+          boundary: S.optional(__S(160, __c5, 0)),
+          countryCode: S.optional(S.String),
+          zoom: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "Geolayerdata" });
+      ).annotate({ identifier: "GeolayerdataGeo" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          annotationType: S.optional(S.String),
-          data: S.optional(__S(1125, __c35, 5)),
-          selfLink: S.optional(S.String),
-          volumeId: S.optional(S.String),
+          common: S.optional(__S(1121, __c35, 1)),
+          geo: S.optional(__S(1125, __c35, 5)),
           kind: S.optional(S.String),
-          updated: S.optional(S.String),
-          encodedData: S.optional(S.String),
-          layerId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GeoAnnotationdata" });
+      ).annotate({ identifier: "Geolayerdata" });
     case 7:
-      return S.Array(__S(1126, __c35, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(1127, __c35, 7)),
+          annotationType: S.optional(S.String),
+          data: S.optional(__S(1126, __c35, 6)),
+          volumeId: S.optional(S.String),
+          updated: S.optional(S.String),
+          kind: S.optional(S.String),
+          encodedData: S.optional(S.String),
+          layerId: S.optional(S.String),
+          id: S.optional(S.String),
+          selfLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GeoAnnotationdata" });
+    case 8:
+      return S.Array(__S(1127, __c35, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           totalItems: S.optional(S.Number),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          items: S.optional(__S(1128, __c35, 8)),
         }),
       ).annotate({ identifier: "Annotationsdata" });
   }
@@ -4330,21 +4341,21 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          endOffset: S.optional(S.String.pipe(T.Query())),
-          contentVersion: S.String.pipe(T.Query()),
-          updatedMax: S.optional(S.String.pipe(T.Query())),
-          startOffset: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          endPosition: S.optional(S.String.pipe(T.Query())),
-          volumeAnnotationsVersion: S.optional(S.String.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          volumeId: S.String.pipe(T.Label()),
-          updatedMin: S.optional(S.String.pipe(T.Query())),
-          startPosition: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           layerId: S.String.pipe(T.Label()),
+          startPosition: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          volumeId: S.String.pipe(T.Label()),
+          volumeAnnotationsVersion: S.optional(S.String.pipe(T.Query())),
+          endPosition: S.optional(S.String.pipe(T.Query())),
+          startOffset: S.optional(S.String.pipe(T.Query())),
+          updatedMax: S.optional(S.String.pipe(T.Query())),
+          endOffset: S.optional(S.String.pipe(T.Query())),
+          updatedMin: S.optional(S.String.pipe(T.Query())),
+          contentVersion: S.String.pipe(T.Query()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4358,10 +4369,10 @@ function __c36(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(1153, __c36, 1)),
-          version: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
+          items: S.optional(__S(1153, __c36, 1)),
+          version: S.optional(S.String),
           totalItems: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Volumeannotations" });
@@ -4373,15 +4384,15 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           updatedMax: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          layerId: S.optional(S.String.pipe(T.Query())),
-          volumeId: S.optional(S.String.pipe(T.Query())),
           updatedMin: S.optional(S.String.pipe(T.Query())),
+          layerId: S.optional(S.String.pipe(T.Query())),
           contentVersion: S.optional(S.String.pipe(T.Query())),
+          volumeId: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           layerIds: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4396,10 +4407,10 @@ function __c37(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          items: S.optional(__S(1185, __c37, 1)),
           totalItems: S.optional(S.Number),
+          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
+          items: S.optional(__S(1185, __c37, 1)),
         }),
       ).annotate({ identifier: "Annotations" });
   }
@@ -4427,14 +4438,14 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          shelf: S.String.pipe(T.Label()),
           showPreorders: S.optional(S.Boolean.pipe(T.Query())),
-          country: S.optional(S.String.pipe(T.Query())),
-          projection: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          startIndex: S.optional(S.Number.pipe(T.Query())),
-          q: S.optional(S.String.pipe(T.Query())),
+          projection: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
+          q: S.optional(S.String.pipe(T.Query())),
+          shelf: S.String.pipe(T.Label()),
+          country: S.optional(S.String.pipe(T.Query())),
+          startIndex: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4463,11 +4474,11 @@ function __c40(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          download_url: S.optional(S.String),
-          language: S.optional(S.String),
-          size: S.optional(S.BigInt.pipe(T.BigIntString())),
-          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           encrypted_key: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
+          language: S.optional(S.String),
+          download_url: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MetadataItemsItem" });
     case 2:
@@ -4475,8 +4486,8 @@ function __c40(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           items: S.optional(__S(1282, __c40, 2)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Metadata" });
   }
@@ -4488,19 +4499,19 @@ function __c41(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           libraryRestrict: S.optional(S.String.pipe(T.Query())),
-          download: S.optional(S.String.pipe(T.Query())),
+          langRestrict: S.optional(S.String.pipe(T.Query())),
+          q: S.String.pipe(T.Query()),
           partner: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          q: S.String.pipe(T.Query()),
-          projection: S.optional(S.String.pipe(T.Query())),
-          langRestrict: S.optional(S.String.pipe(T.Query())),
-          startIndex: S.optional(S.Number.pipe(T.Query())),
-          showPreorders: S.optional(S.Boolean.pipe(T.Query())),
-          printType: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           maxAllowedMaturityRating: S.optional(S.String.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          printType: S.optional(S.String.pipe(T.Query())),
+          showPreorders: S.optional(S.Boolean.pipe(T.Query())),
+          download: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          startIndex: S.optional(S.Number.pipe(T.Query())),
+          projection: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4519,9 +4530,9 @@ function __c42(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           volumeId: S.String.pipe(T.Label()),
           maxAllowedMaturityRating: S.optional(S.String.pipe(T.Query())),
-          association: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
+          association: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4539,12 +4550,12 @@ function __c43(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
-          processingState: S.optional(__S(1408, __c44, 0).pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          startIndex: S.optional(S.Number.pipe(T.Query())),
           acquireMethod: S.optional(__S(1408, __c44, 0).pipe(T.Query())),
+          startIndex: S.optional(S.Number.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          processingState: S.optional(__S(1408, __c44, 0).pipe(T.Query())),
           country: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4567,14 +4578,14 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          androidId: S.optional(S.String.pipe(T.Query())),
-          offerId: S.optional(S.String.pipe(T.Query())),
           manufacturer: S.optional(S.String.pipe(T.Query())),
-          volumeId: S.optional(S.String.pipe(T.Query())),
-          device: S.optional(S.String.pipe(T.Query())),
-          model: S.optional(S.String.pipe(T.Query())),
-          serial: S.optional(S.String.pipe(T.Query())),
+          offerId: S.optional(S.String.pipe(T.Query())),
           product: S.optional(S.String.pipe(T.Query())),
+          serial: S.optional(S.String.pipe(T.Query())),
+          device: S.optional(S.String.pipe(T.Query())),
+          volumeId: S.optional(S.String.pipe(T.Query())),
+          androidId: S.optional(S.String.pipe(T.Query())),
+          model: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4597,9 +4608,9 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          maxAllowedMaturityRating: S.optional(S.String.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          maxAllowedMaturityRating: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4616,12 +4627,12 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          startIndex: S.optional(S.Number.pipe(T.Query())),
           volumeId: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          startIndex: S.optional(S.Number.pipe(T.Query())),
           processingState: S.optional(__S(1408, __c44, 0).pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4638,9 +4649,9 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
           volumePosition: S.Number.pipe(T.Query()),
           shelf: S.String.pipe(T.Label()),
+          source: S.optional(S.String.pipe(T.Query())),
           volumeId: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -4660,8 +4671,8 @@ function __c50(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
-          volumeId: S.String.pipe(T.Query()),
           rating: S.String.pipe(T.Query()),
+          volumeId: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4684,10 +4695,10 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          cpksver: S.String.pipe(T.Query()),
           source: S.optional(S.String.pipe(T.Query())),
-          volumeIds: __S(160, __c5, 0).pipe(T.Query()),
           locale: S.optional(S.String.pipe(T.Query())),
+          volumeIds: __S(160, __c5, 0).pipe(T.Query()),
+          cpksver: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4713,10 +4724,10 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          shelf: S.String.pipe(T.Label()),
           reason: S.optional(S.String.pipe(T.Query())),
           volumeId: S.String.pipe(T.Query()),
           source: S.optional(S.String.pipe(T.Query())),
+          shelf: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4733,12 +4744,12 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          licenseTypes: S.optional(S.String.pipe(T.Query())),
-          nonce: S.String.pipe(T.Query()),
           volumeId: S.String.pipe(T.Query()),
+          locale: S.optional(S.String.pipe(T.Query())),
           cpksver: S.String.pipe(T.Query()),
           source: S.String.pipe(T.Query()),
-          locale: S.optional(S.String.pipe(T.Query())),
+          licenseTypes: S.optional(S.String.pipe(T.Query())),
+          nonce: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4750,24 +4761,24 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          maxConcurrentDevices: S.optional(S.Number),
-          message: S.optional(S.String),
+          deviceAllowed: S.optional(S.Boolean),
+          timeWindowSeconds: S.optional(S.Number),
           volumeId: S.optional(S.String),
+          message: S.optional(S.String),
+          kind: S.optional(S.String),
+          signature: S.optional(S.String),
+          source: S.optional(S.String),
+          maxConcurrentDevices: S.optional(S.Number),
+          nonce: S.optional(S.String),
           reasonCode: S.optional(S.String),
           restricted: S.optional(S.Boolean),
-          source: S.optional(S.String),
-          signature: S.optional(S.String),
-          timeWindowSeconds: S.optional(S.Number),
-          deviceAllowed: S.optional(S.Boolean),
-          nonce: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConcurrentAccessRestriction" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          downloadAccess: S.optional(__S(512, __c16, 0)),
           kind: S.optional(S.String),
+          downloadAccess: S.optional(__S(512, __c16, 0)),
           concurrentAccess: S.optional(__S(1697, __c53, 1)),
         }),
       ).annotate({ identifier: "RequestAccessData" });
@@ -4779,13 +4790,13 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          contentVersion: S.optional(S.String.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          deviceCookie: S.optional(S.String.pipe(T.Query())),
           volumeId: S.String.pipe(T.Label()),
-          action: S.optional(S.String.pipe(T.Query())),
-          position: S.String.pipe(T.Query()),
+          contentVersion: S.optional(S.String.pipe(T.Query())),
+          deviceCookie: S.optional(S.String.pipe(T.Query())),
           timestamp: S.String.pipe(T.Query()),
+          action: S.optional(S.String.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          position: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4802,9 +4813,9 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          docId: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           volumeId: S.optional(S.String.pipe(T.Query())),
-          docId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4821,9 +4832,9 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
           layerIds: __S(160, __c5, 0).pipe(T.Query()),
           volumeId: S.String.pipe(T.Query()),
-          source: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4835,11 +4846,11 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          allowedCharacterCount: S.optional(S.Number),
+          limitType: S.optional(S.String),
+          remainingCharacterCount: S.optional(S.Number),
           layerId: S.optional(S.String),
           updated: S.optional(S.String),
-          remainingCharacterCount: S.optional(S.Number),
-          limitType: S.optional(S.String),
-          allowedCharacterCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AnnotationsSummaryLayersItem" });
     case 2:
@@ -4878,10 +4889,10 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          processingState: S.optional(S.String),
+          author: S.optional(S.String),
           volumeId: S.optional(S.String),
           title: S.optional(S.String),
-          author: S.optional(S.String),
+          processingState: S.optional(S.String),
         }),
       ).annotate({ identifier: "BooksCloudloadingResource" });
   }
@@ -4892,14 +4903,14 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          cpksver: S.String.pipe(T.Query()),
-          volumeIds: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           showPreorders: S.optional(S.Boolean.pipe(T.Query())),
-          includeNonComicsSeries: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.String.pipe(T.Query()),
-          locale: S.optional(S.String.pipe(T.Query())),
-          nonce: S.String.pipe(T.Query()),
           features: S.optional(__S(1408, __c44, 0).pipe(T.Query())),
+          cpksver: S.String.pipe(T.Query()),
+          locale: S.optional(S.String.pipe(T.Query())),
+          volumeIds: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          source: S.String.pipe(T.Query()),
+          includeNonComicsSeries: S.optional(S.Boolean.pipe(T.Query())),
+          nonce: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4916,9 +4927,9 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
           docId: S.optional(S.String.pipe(T.Query())),
           volumeId: S.optional(S.String.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4994,10 +5005,10 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          reason: S.optional(S.String.pipe(T.Query())),
           volumeId: S.String.pipe(T.Query()),
-          shelf: S.String.pipe(T.Label()),
           source: S.optional(S.String.pipe(T.Query())),
+          shelf: S.String.pipe(T.Label()),
+          reason: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5014,8 +5025,8 @@ function __c65(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          shelf: S.String.pipe(T.Label()),
           source: S.optional(S.String.pipe(T.Query())),
+          shelf: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",

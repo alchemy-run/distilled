@@ -16,7 +16,9 @@
  *   • 64-bit integers → `smithy.api#String` (proto3 JSON encodes them as strings)
  *   • `bytes` → `smithy.api#Blob` (base64 on the JSON wire)
  *   • `google.protobuf.Empty` I/O → `smithy.api#Unit`
- *   • streaming RPCs are skipped by default (they are not request/response POSTs)
+ *   • an RPC that streams its request → a model of connection messages
+ *     (`convertStreamedRpcToSmithy`)
+ *   • other streaming RPCs are skipped by default (they are not request/response POSTs)
  *
  * The converter does not speak binary protobuf. Generated SDKs send proto3
  * JSON at the gRPC method path — Connect-JSON / grpc-JSON transcoding shape.
@@ -28,6 +30,7 @@ import {
   PROTO3_JSON_METADATA,
   SERVER_STREAMING_TRAIT,
 } from "./members.ts";
+import { MESSAGE_TRAIT } from "./message-trait.ts";
 import {
   ERROR_MATCHERS_TRAIT,
   isSensitiveMemberName,
@@ -1211,7 +1214,12 @@ export const rpcGroupName = (rpcName: string): string => {
   return m?.[1] ?? rpcName;
 };
 
-export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvertResult => {
+/** The proto service `protoService` names, and an empty model to convert it into. */
+const openService = (options: {
+  readonly files: readonly ProtoFile[];
+  readonly namespace: string;
+  readonly protoService: string;
+}): { readonly service: ProtoService; readonly ctx: EmitCtx } => {
   const index = indexFiles(options.files);
   const service = index.services.find((s) => s.fullName === options.protoService);
   if (!service) {
@@ -1237,6 +1245,12 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
     listMemo: new Map(),
     mapMemo: new Map(),
   };
+  return { service, ctx };
+};
+
+export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvertResult => {
+  const { service, ctx } = openService(options);
+  const { bag } = ctx;
 
   const skipStreaming = options.skipStreaming ?? true;
   const skipDeprecated = options.skipDeprecated ?? true;
@@ -1371,6 +1385,86 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
   };
 };
 
+export interface StreamedRpcOptions {
+  readonly files: readonly ProtoFile[];
+  /** The model's own namespace: one RPC is one connection, so one module. */
+  readonly namespace: string;
+  /** Fully-qualified proto service, e.g. `boxd.api.v1.BoxdApi`. */
+  readonly protoService: string;
+  readonly rpcName: string;
+}
+
+/**
+ * An RPC whose request is a stream, as the messages of a connection that
+ * `@distilled.cloud/core/duplex-grpc` opens: `Write` sends one request
+ * message. Then `Output` streams the responses and `End` ends our side, or,
+ * for an RPC with one response, `Finish` ends our side and returns it.
+ * {@link messageEmission} (`./messages.ts`) emits it.
+ */
+export const convertStreamedRpcToSmithy = (
+  options: StreamedRpcOptions,
+): ProtoConvertResult["model"] => {
+  const { service, ctx } = openService(options);
+  const { bag } = ctx;
+  const rpc = service.rpcs.find((r) => r.name === options.rpcName);
+  if (rpc?.requestStream !== true) {
+    throw new Error(
+      `${options.protoService}/${options.rpcName} is not an RPC that streams its request`,
+    );
+  }
+  const names = rpc.responseStream ? ["Write", "Output", "End"] : ["Write", "Finish"];
+  for (const name of [...names, `${rpc.name}Service`]) bag.names.add(name);
+  const add = (name: string, kind: string, input: string, output: string, doc: string) => ({
+    target: addExact(bag, name, {
+      type: "operation",
+      input: { target: input },
+      output: { target: output },
+      traits: {
+        [MESSAGE_TRAIT]: { kind, type: name.toLowerCase() },
+        "smithy.api#documentation": doc,
+      },
+    }),
+  });
+  const rpcDoc = oneLineDoc(rpc.documentation);
+  const write = add(
+    "Write",
+    "notification",
+    copyIo(ctx, rpc.name, "Request", rpc.requestType),
+    PRELUDE.Unit,
+    `Sends one message.${rpcDoc ? ` ${rpcDoc}` : ""}`,
+  );
+  const operations = rpc.responseStream
+    ? [
+        write,
+        add(
+          "Output",
+          "event",
+          emitType(ctx, rpc.responseType, undefined, true),
+          PRELUDE.Unit,
+          "The server's messages, in order, until the call ends. Consume it once.",
+        ),
+        add(
+          "End",
+          "notification",
+          PRELUDE.Unit,
+          PRELUDE.Unit,
+          "Ends our side of the call. The server may go on sending.",
+        ),
+      ]
+    : [
+        write,
+        add(
+          "Finish",
+          "request",
+          PRELUDE.Unit,
+          copyIo(ctx, rpc.name, "Response", rpc.responseType),
+          "Ends our side of the call and waits for the server's response.",
+        ),
+      ];
+  addExact(bag, `${rpc.name}Service`, { type: "service", version: "1.0", operations });
+  return { smithy: "2.0", metadata: {}, shapes: bag.shapes };
+};
+
 const PATH_VARIABLE = /\{([^}]*)\}/g;
 
 /** Smithy binds only top-level members: no `{a.b}`, no `{name=pattern}`, no `body: "a.b"`. */
@@ -1466,7 +1560,12 @@ export interface ProtoDescriptorTable {
  */
 export const protoDescriptors = (
   files: readonly ProtoFile[],
-  options: { readonly collectServerStreams?: boolean; readonly skipDeprecated?: boolean } = {},
+  options: {
+    readonly collectServerStreams?: boolean;
+    /** Names of RPCs to keep though their request is a stream ({@link convertStreamedRpcToSmithy}). */
+    readonly streamedRequests?: readonly string[];
+    readonly skipDeprecated?: boolean;
+  } = {},
 ): ProtoDescriptorTable => {
   const index = indexFiles(files);
   const table: ProtoDescriptorTable = { messages: {}, enums: {}, methods: {} };
@@ -1510,11 +1609,15 @@ export const protoDescriptors = (
     const pkg = service.fullName.split(".").slice(0, -1).join(".");
     for (const rpc of service.rpcs) {
       if (rpc.deprecated && (options.skipDeprecated ?? true)) continue;
-      const serverStream = rpc.responseStream && !rpc.requestStream;
-      if (rpc.requestStream || (rpc.responseStream && !options.collectServerStreams)) continue;
+      const kept = rpc.requestStream
+        ? options.streamedRequests?.includes(rpc.name) === true
+        : !rpc.responseStream || options.collectServerStreams === true;
+      if (!kept) continue;
       const req = resolveName(rpc.requestType, pkg, undefined, index);
       const res = resolveName(rpc.responseType, pkg, undefined, index);
-      table.methods[`/${service.fullName}/${rpc.name}`] = serverStream ? [req, res, 1] : [req, res];
+      table.methods[`/${service.fullName}/${rpc.name}`] = rpc.responseStream
+        ? [req, res, 1]
+        : [req, res];
     }
   }
   return table;

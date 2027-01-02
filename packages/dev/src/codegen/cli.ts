@@ -317,6 +317,16 @@ export const runGeneratorCli = (options: GeneratorCliOptions): void => {
               yield* fs.writeFileString(path.join(outDir, `${resource}.ts`), code);
             }
             written.get(outDir)!.push(resource);
+            for (const connection of compiled.connections(resource)) {
+              if (written.get(outDir)!.includes(connection.name)) {
+                return yield* Effect.die(new Error(`two modules are named ${connection.name}`));
+              }
+              yield* fs.writeFileString(
+                path.join(outDir, `${connection.name}.ts`),
+                connection.code,
+              );
+              written.get(outDir)!.push(connection.name);
+            }
             totalOps += operations;
           }
         }

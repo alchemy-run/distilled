@@ -5,6 +5,7 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
 import {
   YandexCloudProtocol,
   type YandexCloudOpError,
@@ -445,6 +446,14 @@ export interface DeleteResourceResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
+export interface GetAttributesRequest {
+  /** ID of the resource to get attributes for. */
+  resourceId?: string | undefined;
+}
+export interface GetAttributesResponse {
+  /** Resource attributes. */
+  attributes?: unknown | undefined;
+}
 export interface GetProviderCNameRequest {
   /** Folder ID to get provider's CNAME. */
   folderId: string;
@@ -507,6 +516,15 @@ export interface GetResourceResponse {
   providerCname: string;
   /** TLS configuration for the resource. */
   tls?: TLS | undefined;
+}
+export interface ListAttributesRequest {
+  /** Folder ID to list attributes. */
+  folderId?: string | undefined;
+}
+export type DocumentMap = { [key: string]: unknown | undefined };
+export interface ListAttributesResponse {
+  /** Mapping resource ID to its attributes. */
+  attributes: DocumentMap;
 }
 export interface ListResourcesRequest {
   /** ID of the folder to request listing for. */
@@ -638,6 +656,24 @@ export const deleteResource: API.OperationMethod<
   span: "DeleteResource",
 }));
 
+export type GetAttributesError = YandexCloudOpError;
+/** Get resource attributes. */
+export const getAttributes: API.OperationMethod<
+  GetAttributesRequest,
+  GetAttributesResponse,
+  GetAttributesError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c5, 0) as any as S.Schema<GetAttributesRequest>,
+  output: __S(161, __c5, 1) as any as S.Schema<GetAttributesResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAttributes",
+}));
+
 export type GetProviderCNameError = YandexCloudOpError;
 /** Deprecated: Provider-specific CNAME is now available in the `provider_cname` field of each Resource message. */
 export const getProviderCName: API.OperationMethod<
@@ -646,8 +682,8 @@ export const getProviderCName: API.OperationMethod<
   GetProviderCNameError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<GetProviderCNameRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<GetProviderCNameResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetProviderCNameRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<GetProviderCNameResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -664,14 +700,32 @@ export const getResource: API.OperationMethod<
   GetResourceError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<GetResourceRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<GetResourceResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetResourceRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<GetResourceResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetResource",
+}));
+
+export type ListAttributesError = YandexCloudOpError;
+/** List resource attributes. */
+export const listAttributes: API.OperationMethod<
+  ListAttributesRequest,
+  ListAttributesResponse,
+  ListAttributesError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(288, __c9, 0) as any as S.Schema<ListAttributesRequest>,
+  output: __S(290, __c9, 2) as any as S.Schema<ListAttributesResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListAttributes",
 }));
 
 export type ListResourcesError = YandexCloudOpError;
@@ -684,8 +738,8 @@ export const listResources: API.PaginatedOperationMethod<
   Resource
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c8, 0) as any as S.Schema<ListResourcesRequest>,
-    output: __S(258, __c8, 2) as any as S.Schema<ListResourcesResponse>,
+    input: __S(320, __c10, 0) as any as S.Schema<ListResourcesRequest>,
+    output: __S(322, __c10, 2) as any as S.Schema<ListResourcesResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -710,7 +764,7 @@ export const updateResource: API.OperationMethod<
   UpdateResourceError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<UpdateResourceRequest>,
+  input: __S(352, __c11, 0) as any as S.Schema<UpdateResourceRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<UpdateResourceResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1084,6 +1138,29 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          resourceId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.cdn.v1.ResourceService/GetAttributes",
+            code: 200,
+            server: "cdn.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "GetAttributesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          attributes: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "GetAttributesResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           folderId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1103,7 +1180,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetProviderCNameResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1120,7 +1197,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetResourceRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1144,7 +1221,7 @@ function __c7(j: number): any {
           originGroupId: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           originGroupName: S.String.pipe(S.withDecodingDefaultKey("")),
           originProtocol: S.String.pipe(S.withDecodingDefaultKey("ORIGIN_PROTOCOL_UNSPECIFIED")),
-          sslCertificate: S.optional(__S(224, __c7, 0)),
+          sslCertificate: S.optional(__S(256, __c8, 0)),
           labels: __S(76, __c2, 12).pipe(S.withDecodingDefaultKey({})),
           providerType: S.String.pipe(S.withDecodingDefaultKey("")),
           providerCname: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -1153,7 +1230,32 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetResourceResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          folderId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.cdn.v1.ResourceService/ListAttributes",
+            code: 200,
+            server: "cdn.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListAttributesRequest" });
+    case 1:
+      return S.Record(S.String, S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          attributes: __S(289, __c9, 1).pipe(S.withDecodingDefaultKey({})),
+        }),
+      ).annotate({ identifier: "ListAttributesResponse" });
+  }
+}
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1171,17 +1273,17 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "ListResourcesRequest" });
     case 1:
-      return S.Array(__S(225, __c7, 1));
+      return S.Array(__S(257, __c8, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resources: __S(257, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          resources: __S(321, __c10, 1).pipe(S.withDecodingDefaultKey([])),
           nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListResourcesResponse" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

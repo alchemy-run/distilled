@@ -510,6 +510,8 @@ export type ListMyProjectTrailsRequestSort =
   | "type"
   | "priority"
   | "assignee";
+/** Set to public to return repository_ids as repo_ followed by the repository group ULID instead of placement ULIDs. Does not affect changes. */
+export type ListMyProjectTrailsRequestRepositoryIdFormat = "public";
 export interface ListMyProjectTrailsRequest {
   /** Match these accessible project ULIDs (repeatable or comma-separated) */
   project_id?: ListMyProjectTrailsRequestProjectIdList | undefined;
@@ -543,6 +545,8 @@ export interface ListMyProjectTrailsRequest {
   per_page?: number | undefined;
   /** Opaque continuation cursor from next_cursor; repeat the same filters and sort */
   cursor?: string | undefined;
+  /** Set to public to return repository_ids as repo_ followed by the repository group ULID instead of placement ULIDs. Does not affect changes. */
+  repository_id_format?: ListMyProjectTrailsRequestRepositoryIdFormat | (string & {}) | undefined;
 }
 /** Account IDs aligned with assignees */
 export type MeProjectTrailAssigneeAccountIdsList = Array<string | null>;
@@ -672,6 +676,7 @@ export interface MeTrailProject {
   provider: MeTrailProjectProvider;
   reference: MeTrailProjectReference;
 }
+/** Visible Trail scope. Placement ULIDs by default; with repository_id_format=public, canonical repo_ IDs. Unresolved public IDs are omitted and flagged as unroutable_repos in meta.partial. */
 export type MeProjectTrailRepositoryIdsList = Array<string>;
 export type MeProjectTrailType = "bug" | "feature" | "task" | "security";
 export interface MeProjectTrail {
@@ -702,6 +707,7 @@ export interface MeProjectTrail {
   phase: MeProjectTrailPhase;
   priority: MeProjectTrailPriority;
   project: MeTrailProject;
+  /** Visible Trail scope. Placement ULIDs by default; with repository_id_format=public, canonical repo_ IDs. Unresolved public IDs are omitted and flagged as unroutable_repos in meta.partial. */
   repository_ids: MeProjectTrailRepositoryIdsList | null;
   /** Stored plan status; only decides phase while the Trail has no Changes, where closed means the plan was dismissed. */
   status: string;
@@ -1182,6 +1188,7 @@ function __c4(j: number): any {
           sort: S.optional(S.String.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
+          repository_id_format: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/me/project-trails", code: 200 })),
       ).annotate({ identifier: "ListMyProjectTrailsRequest" });
     case 1:

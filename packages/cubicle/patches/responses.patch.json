@@ -1,0 +1,90 @@
+{
+  "description": "Four answers the spec describes in words only, or only in an example. Downloads and finished command output carry an exact Content-Length, which is how a caller sees a broken download. `deleteBox` answers 204 without a body once the Box is gone, so its output is not always a Box. `runCommand` answers 202 with a Command that has no `stdout` and `stderr` yet unless `wait` is true, so the two are optional. `personal` and `boxCreateAllowed` of a new organization are booleans, given as a `const` without a type.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#DownloadFileResponse/members/contentLength",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Content-Length",
+          "smithy.api#documentation": "Byte length of the body, as a decimal header. A shorter body is a broken download. Absent while the output of a running command is followed."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ReadCommandStdoutResponse/members/contentLength",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Content-Length",
+          "smithy.api#documentation": "Byte length of the body, as a decimal header. A shorter body is a broken download. Absent while the output of a running command is followed."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ReadCommandStderrResponse/members/contentLength",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Content-Length",
+          "smithy.api#documentation": "Byte length of the body, as a decimal header. A shorter body is a broken download. Absent while the output of a running command is followed."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#BoxDeleted",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#documentation": "The Box is gone (204, no body)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#DeleteBoxResponse",
+      "value": {
+        "type": "union",
+        "members": {
+          "Box": {
+            "target": "sh.cubicle.api#Box"
+          },
+          "BoxDeleted": {
+            "target": "sh.cubicle.api#BoxDeleted"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The Box while it is deleting (202), or nothing once it is gone (204, with `wait`)."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/sh.cubicle.api#DeleteBox/output/target",
+      "value": "sh.cubicle.api#DeleteBoxResponse"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/sh.cubicle.api#CommandResult/members/stdout/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/sh.cubicle.api#CommandResult/members/stderr/traits/smithy.api#required"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/sh.cubicle.api#CreateOrganizationResponse/members/personal/target",
+      "value": "smithy.api#Boolean"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/sh.cubicle.api#CreateOrganizationResponse/members/boxCreateAllowed/target",
+      "value": "smithy.api#Boolean"
+    }
+  ]
+}

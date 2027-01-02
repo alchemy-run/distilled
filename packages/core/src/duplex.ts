@@ -36,12 +36,15 @@ import type * as AST from "effect/SchemaAST";
 import type * as Scope from "effect/Scope";
 import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
+import { capLines } from "./line-cap.ts";
 import { unwrapRedactedDeep } from "./plain-values.ts";
 import { mapKeys, matchTypedError } from "./protocol-http.ts";
 import { checkResponse, SchemaMismatch, withholdActual } from "./response-validation.ts";
 import * as Lite from "./schema-lite-typed.ts";
 import { holdsSensitive, redactParsed, wrapSensitive } from "./sensitive.ts";
 import { closeOf, type Frame } from "./websocket.ts";
+
+export type { Frame };
 
 //#region Messages
 
@@ -142,13 +145,20 @@ const encoder = /*@__PURE__*/ new TextEncoder();
  * One frame in each line, over a socket the caller opened: TCP, a unix socket,
  * or a stream pair (`Socket.fromTransformStream`). It reads the socket until
  * the ambient scope closes. A frame must not contain a newline; JSON has none.
+ *
+ * A line longer than the `MaxMessageBytes` layer allows (100 MiB by default,
+ * see core/max-message-bytes) ends the connection with `onTooLong`.
  */
-export const lineTransport = <E>(
+export const lineTransport = <E, E2 = never>(
   socket: Socket.Socket,
-  options: { readonly onError: (error: Socket.SocketError) => E },
-): Effect.Effect<Transport<E>, E, Scope.Scope> =>
+  options: {
+    readonly onError: (error: Socket.SocketError) => E;
+    readonly onTooLong: (message: string) => E2;
+  },
+): Effect.Effect<Transport<E | E2>, E, Scope.Scope> =>
   Effect.gen(function* () {
-    const { onError } = options;
+    const { onError, onTooLong } = options;
+    const context = yield* Effect.withFiber((fiber) => Effect.succeed(fiber.context));
     const bytes = yield* Effect.mapError(Socket.readerBytes(socket), onError);
     const writer = yield* socket.writer;
     const pull = yield* Stream.fromPull(
@@ -158,6 +168,7 @@ export const lineTransport = <E>(
         ),
       ),
     ).pipe(
+      capLines(context, onTooLong),
       Stream.decodeText(),
       Stream.splitLines,
       Stream.filter((line) => line.trim() !== ""),
@@ -217,8 +228,12 @@ export interface OpenOptions<E, R> {
   readonly onInvalid: (invalid: InvalidMessage) => E;
   /** The failure for a request on a connection that closed cleanly. */
   readonly onClosed: () => E;
-  /** The failure of an event stream whose reader fell {@link eventBuffer} messages behind. */
-  readonly onOverflow: (type: string) => E;
+  /**
+   * The failure of an event stream whose reader fell {@link eventBuffer}
+   * messages behind. Without it the connection reads nothing more until the
+   * reader catches up, which also holds back replies and other events.
+   */
+  readonly onOverflow?: (type: string) => E;
   /** Messages of one type held until they are read. @default 1024 */
   readonly eventBuffer?: number;
   /** Ends the connection when an event stream overflows. @default false: only that stream fails */
@@ -467,7 +482,9 @@ export const open = <E, R = never>(
       if (event === undefined) return Effect.void;
       return Effect.result(decode(event.input, method, payload, onInvalid)).pipe(
         Effect.flatMap((item): Effect.Effect<unknown, E> => {
-          if (!Queue.isFullUnsafe(event.queue)) return Queue.offer(event.queue, item);
+          if (options.onOverflow === undefined || !Queue.isFullUnsafe(event.queue)) {
+            return Queue.offer(event.queue, item);
+          }
           const error = options.onOverflow(method);
           return options.closeOnOverflow === true
             ? Effect.fail(error)

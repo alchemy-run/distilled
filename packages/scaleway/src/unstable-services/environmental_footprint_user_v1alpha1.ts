@@ -82,7 +82,8 @@ export type ProductCategory =
   | "generative_apis"
   | "serverless_functions"
   | "serverless_containers"
-  | "serverless_jobs";
+  | "serverless_jobs"
+  | "file_storage";
 export type GetImpactDataRequestProductCategoriesList = Array<ProductCategory | (string & {})>;
 export interface GetImpactDataRequest {
   /** The UUID of the Organization for which you want to download a report. */

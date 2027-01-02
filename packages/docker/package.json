@@ -57,6 +57,13 @@
       "worker": "./src/retry.ts",
       "default": "./lib/retry.js"
     },
+    "./Session": {
+      "types": "./lib/services/session.d.ts",
+      "bun": "./src/services/session.ts",
+      "worker": "./src/services/session.ts",
+      "distilled-lazy": "./lib/services.lazy/session.js",
+      "default": "./lib/services/session.js"
+    },
     "./*": {
       "types": "./lib/services/*.d.ts",
       "bun": "./src/services/*.ts",

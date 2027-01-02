@@ -68,6 +68,8 @@ const dockerSpec: SdkSpec = {
           : ["framing: T.ndjson"],
   },
 
+  upgrade: { framing: "stdcopy", output: "ProcessOutput", from: "../stdcopy.ts" },
+
   sourceNote: ".generated-specs (specs/spec-mirror-docker/specs/swagger.json)",
 
   // Sensitive member types reference Redacted; pull the import in when used.

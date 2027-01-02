@@ -52,6 +52,30 @@
       "worker": "./src/traits.ts",
       "default": "./lib/traits.js"
     },
+    "./Exec": {
+      "types": "./lib/exec.d.ts",
+      "bun": "./src/exec.ts",
+      "worker": "./src/exec.ts",
+      "default": "./lib/exec.js"
+    },
+    "./DesktopTunnel": {
+      "types": "./lib/desktop-tunnel.d.ts",
+      "bun": "./src/desktop-tunnel.ts",
+      "worker": "./src/desktop-tunnel.ts",
+      "default": "./lib/desktop-tunnel.js"
+    },
+    "./UploadFileStream": {
+      "types": "./lib/upload-file-stream.d.ts",
+      "bun": "./src/upload-file-stream.ts",
+      "worker": "./src/upload-file-stream.ts",
+      "default": "./lib/upload-file-stream.js"
+    },
+    "./FsWrite": {
+      "types": "./lib/fs-write.d.ts",
+      "bun": "./src/fs-write.ts",
+      "worker": "./src/fs-write.ts",
+      "default": "./lib/fs-write.js"
+    },
     "./*": {
       "types": "./lib/services/*.d.ts",
       "bun": "./src/services/*.ts",
@@ -79,7 +103,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-30",
+    "generatedAt": "2027-01-01",
     "specUpdatedAt": "2026-12-24"
   }
 }

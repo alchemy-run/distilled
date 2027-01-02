@@ -6,6 +6,12 @@ import { PROTO_PRELUDE, TS_PROTO_PRELUDE } from "@distilled.cloud/dev/codegen/pr
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
+/** convert routes a gRPC-only RPC at its method path, `/yandex.cloud.<pkg>.<Service>/<Method>`. */
+const isGrpcRouted = (op: { def: any }): boolean =>
+  String(op.def?.traits?.["smithy.api#http"]?.uri ?? "").startsWith("/yandex.cloud.");
+
+const GRPC_PROTOCOL = "YandexCloudGrpcProtocol";
+
 const camel = (slug: string): string =>
   slug
     .split("_")
@@ -42,15 +48,26 @@ const spec: SdkSpec = {
     protocol: "YandexCloudProtocol",
     retry: "Retry.Retry",
     noAuth: { protocol: "YandexCloudPublicProtocol", contextType: "YandexCloudPublicOpContext" },
+    overrides: (ctx) => (isGrpcRouted(ctx.op) ? { protocol: GRPC_PROTOCOL } : undefined),
   },
 
-  postProcess: (code) =>
-    code.includes("Redacted.Redacted<")
+  postProcess: (code) => {
+    let out = code.includes("Redacted.Redacted<")
       ? code.replace(
           `import * as S from "@distilled.cloud/core/schema-lite";\n`,
           `import * as S from "@distilled.cloud/core/schema-lite";\nimport * as Redacted from "effect/Redacted";\n`,
         )
-      : code,
+      : code;
+    // Only modules with a gRPC operation import the gRPC protocol, so REST-only
+    // modules don't bundle the protobuf codec and the descriptor table.
+    if (out.includes(`protocol: ${GRPC_PROTOCOL},`)) {
+      out = out.replace(
+        `import * as Retry from "../retry.ts";\n`,
+        `import { ${GRPC_PROTOCOL} } from "../protocol-grpc.ts";\nimport * as Retry from "../retry.ts";\n`,
+      );
+    }
+    return out;
+  },
 };
 
 runGeneratorCli({

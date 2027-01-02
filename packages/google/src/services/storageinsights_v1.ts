@@ -127,16 +127,19 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
+export type StringMap = { [key: string]: string | undefined };
 export type LongList = Array<bigint>;
 /** Collection of project numbers */
 export interface SourceProjects {
   /** Optional. The list of project numbers to include in the dataset. */
   projectNumbers?: LongList | undefined;
 }
-/** Specifies a set of folders to include in the dataset */
-export interface SourceFolders {
-  /** Optional. The list of folder numbers to include in the dataset. */
-  folderNumbers?: LongList | undefined;
+/** Defines the details about the linked dataset. */
+export interface Link {
+  /** Output only. Dataset name for linked dataset. */
+  dataset?: string | undefined;
+  /** Output only. State of the linked dataset. */
+  linked?: boolean | undefined;
 }
 export type StringList = Array<string>;
 /** Collection of Cloud Storage locations. */
@@ -146,10 +149,10 @@ export interface CloudStorageLocations {
 }
 /** Defines the bucket by its name or a regex pattern to match buckets. */
 export interface CloudStorageBucket {
-  /** A regex pattern for bucket names matching the regex. Regex should follow the syntax specified in `google/re2` on GitHub. */
-  bucketPrefixRegex?: string | undefined;
   /** Cloud Storage bucket name. */
   bucketName?: string | undefined;
+  /** A regex pattern for bucket names matching the regex. Regex should follow the syntax specified in `google/re2` on GitHub. */
+  bucketPrefixRegex?: string | undefined;
 }
 export type CloudStorageBucketList = Array<CloudStorageBucket>;
 /** Collection of Cloud Storage buckets. */
@@ -157,16 +160,16 @@ export interface CloudStorageBuckets {
   /** Optional. The list of Cloud Storage buckets. */
   cloudStorageBuckets?: CloudStorageBucketList | undefined;
 }
-export type DocumentMap = { [key: string]: unknown | undefined };
-export type DocumentMapList = Array<DocumentMap>;
-/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
-export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
+export type DatasetConfigDatasetConfigStateEnum =
+  | "CONFIG_STATE_UNSPECIFIED"
+  | "CONFIG_STATE_ACTIVE"
+  | "CONFIG_STATE_VERIFICATION_IN_PROGRESS"
+  | "CONFIG_STATE_CREATED"
+  | "CONFIG_STATE_PROCESSING";
+/** Specifies a set of folders to include in the dataset */
+export interface SourceFolders {
+  /** Optional. The list of folder numbers to include in the dataset. */
+  folderNumbers?: LongList | undefined;
 }
 export type IdentityTypeEnum =
   | "IDENTITY_TYPE_UNSPECIFIED"
@@ -174,81 +177,78 @@ export type IdentityTypeEnum =
   | "IDENTITY_TYPE_PER_PROJECT";
 /** Identity lets the user provide the type of identity to use, and outputs the identity string that can be used for IAM policy changes. */
 export interface Identity {
-  /** Optional. Type of identity to use for the datasetConfig. */
-  type?: IdentityTypeEnum | (string & {}) | undefined;
   /** Output only. Name of the identity. */
   name?: string | undefined;
+  /** Optional. Type of identity to use for the datasetConfig. */
+  type?: IdentityTypeEnum | (string & {}) | undefined;
 }
-export type DatasetConfigDatasetConfigStateEnum =
-  | "CONFIG_STATE_UNSPECIFIED"
-  | "CONFIG_STATE_ACTIVE"
-  | "CONFIG_STATE_VERIFICATION_IN_PROGRESS"
-  | "CONFIG_STATE_CREATED"
-  | "CONFIG_STATE_PROCESSING";
-/** Defines the details about the linked dataset. */
-export interface Link {
-  /** Output only. Dataset name for linked dataset. */
-  dataset?: string | undefined;
-  /** Output only. State of the linked dataset. */
-  linked?: boolean | undefined;
+export type DocumentMap = { [key: string]: unknown | undefined };
+export type DocumentMapList = Array<DocumentMap>;
+/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
+export interface Status {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
 /** Message describing the dataset configuration properties. For more information, see [Dataset configuration properties](https://cloud.google.com/storage/docs/insights/datasets#dataset-config). */
 export interface DatasetConfig {
-  /** Defines the options for providing source projects for the dataset. */
-  sourceProjects?: SourceProjects | undefined;
-  /** Defines the options for providing source folders for the dataset. */
-  sourceFolders?: SourceFolders | undefined;
-  /** Cloud Storage locations to include in the dataset. */
-  includeCloudStorageLocations?: CloudStorageLocations | undefined;
-  /** Cloud Storage buckets to include in the dataset. */
-  includeCloudStorageBuckets?: CloudStorageBuckets | undefined;
-  /** Output only. Status of the `datasetConfig`. */
-  status?: Status | undefined;
-  /** Optional. Identity used by this `datasetConfig`. */
-  identity?: Identity | undefined;
-  /** Identifier. name of resource */
-  name?: string | undefined;
-  /** Optional. If set to `true`, the request includes all the newly created buckets in the dataset that meet the inclusion and exclusion rules. */
-  includeNewlyCreatedBuckets?: boolean | undefined;
-  /** Output only. System generated unique identifier for the resource. */
-  uid?: string | undefined;
-  /** Optional. When set, overrides the retention period for activity data. Otherwise, the `retention_period_days` value is used for activity data as well. */
-  activityDataRetentionPeriodDays?: number | undefined;
-  /** Optional. Organization resource ID that the source projects should belong to. Projects that do not belong to the provided organization are not considered when creating the dataset. */
-  organizationNumber?: bigint | undefined;
-  /** Output only. State of the `datasetConfig`. */
-  datasetConfigState?: DatasetConfigDatasetConfigStateEnum | (string & {}) | undefined;
   /** Optional. Number of days of history that must be retained. */
   retentionPeriodDays?: number | undefined;
-  /** Cloud Storage buckets to exclude from the dataset. */
-  excludeCloudStorageBuckets?: CloudStorageBuckets | undefined;
-  /** Output only. The UTC time at which the dataset configuration was last updated. This is auto-populated. */
-  updateTime?: string | undefined;
   /** Defines the options for providing a source organization for the dataset. */
   organizationScope?: boolean | undefined;
-  /** Output only. Details of the linked dataset. */
-  link?: Link | undefined;
-  /** Input only. Cloud Storage object path containing a list of project or folder numbers to include in the dataset; it cannot contain a mix of project and folders. The object must be a text file where each line has one of the following entries: - Project number, formatted as `projects/{project_number}`, for example, `projects/1234567890`. - Folder identifier, formatted as `folders/{folder_number}`, for example, `folders/9876543210`. Path must be in the format `gs://{bucket_name}/{object_name}`. */
-  cloudStorageObjectPath?: string | undefined;
-  /** Cloud Storage locations to exclude from the dataset. */
-  excludeCloudStorageLocations?: CloudStorageLocations | undefined;
-  /** Output only. The UTC time at which the dataset configuration was created. This is auto-populated. */
-  createTime?: string | undefined;
-  /** Optional. Labels as key value pairs */
-  labels?: StringMap | undefined;
+  /** Output only. The UTC time at which the dataset configuration was last updated. This is auto-populated. */
+  updateTime?: string | undefined;
   /** Optional. A user-provided description for the dataset configuration. Maximum length: 256 characters. */
   description?: string | undefined;
+  /** Input only. Cloud Storage object path containing a list of project or folder numbers to include in the dataset; it cannot contain a mix of project and folders. The object must be a text file where each line has one of the following entries: - Project number, formatted as `projects/{project_number}`, for example, `projects/1234567890`. - Folder identifier, formatted as `folders/{folder_number}`, for example, `folders/9876543210`. Path must be in the format `gs://{bucket_name}/{object_name}`. */
+  cloudStorageObjectPath?: string | undefined;
+  /** Optional. Organization resource ID that the source projects should belong to. Projects that do not belong to the provided organization are not considered when creating the dataset. */
+  organizationNumber?: bigint | undefined;
   /** Optional. If set to `false`, then all the permission checks must be successful before the system can start ingesting data. This field can only be updated before the system ingests data for the first time. Any attempt to modify the field after data ingestion starts results in an error. */
   skipVerificationAndIngest?: boolean | undefined;
+  /** Optional. Labels as key value pairs */
+  labels?: StringMap | undefined;
+  /** Optional. When set, overrides the retention period for activity data. Otherwise, the `retention_period_days` value is used for activity data as well. */
+  activityDataRetentionPeriodDays?: number | undefined;
+  /** Defines the options for providing source projects for the dataset. */
+  sourceProjects?: SourceProjects | undefined;
+  /** Output only. System generated unique identifier for the resource. */
+  uid?: string | undefined;
+  /** Output only. The UTC time at which the dataset configuration was created. This is auto-populated. */
+  createTime?: string | undefined;
+  /** Output only. Details of the linked dataset. */
+  link?: Link | undefined;
+  /** Cloud Storage locations to exclude from the dataset. */
+  excludeCloudStorageLocations?: CloudStorageLocations | undefined;
+  /** Cloud Storage buckets to include in the dataset. */
+  includeCloudStorageBuckets?: CloudStorageBuckets | undefined;
+  /** Output only. State of the `datasetConfig`. */
+  datasetConfigState?: DatasetConfigDatasetConfigStateEnum | (string & {}) | undefined;
+  /** Optional. If set to `true`, the request includes all the newly created buckets in the dataset that meet the inclusion and exclusion rules. */
+  includeNewlyCreatedBuckets?: boolean | undefined;
+  /** Cloud Storage locations to include in the dataset. */
+  includeCloudStorageLocations?: CloudStorageLocations | undefined;
+  /** Cloud Storage buckets to exclude from the dataset. */
+  excludeCloudStorageBuckets?: CloudStorageBuckets | undefined;
+  /** Defines the options for providing source folders for the dataset. */
+  sourceFolders?: SourceFolders | undefined;
+  /** Identifier. name of resource */
+  name?: string | undefined;
+  /** Optional. Identity used by this `datasetConfig`. */
+  identity?: Identity | undefined;
+  /** Output only. Status of the `datasetConfig`. */
+  status?: Status | undefined;
 }
 export interface CreateProjectsLocationsDatasetConfigsRequest extends DatasetConfig {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A unique identifier for your request. Specify the request ID if you need to retry the request. If you retry the request with the same ID within 60 minutes, the server ignores the request if it has already completed the original request. For example, if your initial request times out and you retry the request using the same request ID, the server recognizes the original request and does not process the new request. The request ID must be a valid UUID and cannot be a zero UUID (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. Value for parent. */
   parent: string;
+  /** Optional. A unique identifier for your request. Specify the request ID if you need to retry the request. If you retry the request with the same ID within 60 minutes, the server ignores the request if it has already completed the original request. For example, if your initial request times out and you retry the request using the same request ID, the server recognizes the original request and does not process the new request. The request ID must be a valid UUID and cannot be a zero UUID (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. ID of the requesting object. If auto-generating ID is enabled on the server-side, remove this field and `dataset_config_id` from the method_signature of Create RPC Note: The value should not contain any hyphens. */
   datasetConfigId?: string | undefined;
 }
@@ -267,13 +267,34 @@ export interface Operation {
 }
 /** Options to configure inventory reports in CSV format. */
 export interface CSVOptions {
-  /** Optional. If set, includes a header row in the CSV report. */
-  headerRequired?: boolean | undefined;
-  /** Optional. Delimiter characters in CSV. */
-  delimiter?: string | undefined;
   /** Optional. Record separator characters in CSV. */
   recordSeparator?: string | undefined;
+  /** Optional. Delimiter characters in CSV. */
+  delimiter?: string | undefined;
+  /** Optional. If set, includes a header row in the CSV report. */
+  headerRequired?: boolean | undefined;
 }
+export type FrequencyOptionsFrequencyEnum = "FREQUENCY_UNSPECIFIED" | "DAILY" | "WEEKLY";
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface Storageinsights_Date {
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+}
+/** `FrequencyOptions` resource Frequency configuration for inventory report generation. */
+export interface FrequencyOptions {
+  /** Optional. Frequency of inventory report generation. */
+  frequency?: FrequencyOptionsFrequencyEnum | (string & {}) | undefined;
+  /** Optional. The UTC date to start generating inventory reports. For example,`{"day": 15, "month": 8, "year": 2022}`. */
+  startDate?: Storageinsights_Date | undefined;
+  /** Optional. The UTC date to stop generating inventory reports. For example,`{"day": 15, "month": 8, "year": 2022}`. */
+  endDate?: Storageinsights_Date | undefined;
+}
+/** Options to configure inventory reports in Parquet format. */
+export type ParquetOptions = CancelOperationRequest;
 /** Filters buckets to generate inventory reports for Cloud Storage. */
 export interface CloudStorageFilters {
   /** Optional. Bucket for which the inventory report is generated. */
@@ -281,77 +302,56 @@ export interface CloudStorageFilters {
 }
 /** Options to store inventory reports in Cloud Storage. */
 export interface CloudStorageDestinationOptions {
-  /** Optional. The destination path within the bucket where the inventory reports are stored. */
-  destinationPath?: string | undefined;
   /** Optional. The destination bucket for the inventory reports. */
   bucket?: string | undefined;
+  /** Optional. The destination path within the bucket where the inventory reports are stored. */
+  destinationPath?: string | undefined;
 }
 /** Options for including metadata in an inventory report. */
 export interface ObjectMetadataReportOptions {
-  /** Optional. The metadata fields included in an inventory report. */
-  metadataFields?: StringList | undefined;
   /** Filters buckets to generate inventory reports for Cloud Storage. */
   storageFilters?: CloudStorageFilters | undefined;
   /** Options to store reports in Cloud Storage. */
   storageDestinationOptions?: CloudStorageDestinationOptions | undefined;
-}
-/** Options to configure inventory reports in Parquet format. */
-export type ParquetOptions = CancelOperationRequest;
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface Storageinsights_Date {
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-}
-export type FrequencyOptionsFrequencyEnum = "FREQUENCY_UNSPECIFIED" | "DAILY" | "WEEKLY";
-/** `FrequencyOptions` resource Frequency configuration for inventory report generation. */
-export interface FrequencyOptions {
-  /** Optional. The UTC date to start generating inventory reports. For example,`{"day": 15, "month": 8, "year": 2022}`. */
-  startDate?: Storageinsights_Date | undefined;
-  /** Optional. Frequency of inventory report generation. */
-  frequency?: FrequencyOptionsFrequencyEnum | (string & {}) | undefined;
-  /** Optional. The UTC date to stop generating inventory reports. For example,`{"day": 15, "month": 8, "year": 2022}`. */
-  endDate?: Storageinsights_Date | undefined;
+  /** Optional. The metadata fields included in an inventory report. */
+  metadataFields?: StringList | undefined;
 }
 /** Message describing the `ReportConfig` object. `ReportConfig` is the configuration used to generate inventory reports. For information about how to set various fields, see [Create an inventory report configuration](https://cloud.google.com/storage/docs/insights/using-inventory-reports#create-report-config). */
 export interface ReportConfig {
-  /** Options for CSV formatted reports. */
-  csvOptions?: CSVOptions | undefined;
-  /** Identifier. Name of resource. Format: `projects/{project_id}/locations/{location}/reportConfigs/{report-config-id}`. */
-  name?: string | undefined;
-  /** Optional. Labels as key value pairs */
-  labels?: StringMap | undefined;
-  /** Optional. User provided display name that can be empty and limited to 256 characters that is editable.. */
-  displayName?: string | undefined;
-  /** Output only. The UTC time at which the inventory report configuration was created. This is auto-populated. */
-  createTime?: string | undefined;
-  /** Options for including object metadata in an inventory report. */
-  objectMetadataReportOptions?: ObjectMetadataReportOptions | undefined;
-  /** Options for Parquet formatted reports. */
-  parquetOptions?: CancelOperationRequest | undefined;
-  /** Optional. The frequency of the inventory report generation. */
-  frequencyOptions?: FrequencyOptions | undefined;
   /** Output only. The UTC time at which the inventory report configuration was updated. This is auto-populated. */
   updateTime?: string | undefined;
+  /** Output only. The UTC time at which the inventory report configuration was created. This is auto-populated. */
+  createTime?: string | undefined;
+  /** Options for CSV formatted reports. */
+  csvOptions?: CSVOptions | undefined;
+  /** Optional. The frequency of the inventory report generation. */
+  frequencyOptions?: FrequencyOptions | undefined;
+  /** Optional. Labels as key value pairs */
+  labels?: StringMap | undefined;
+  /** Options for Parquet formatted reports. */
+  parquetOptions?: CancelOperationRequest | undefined;
+  /** Options for including object metadata in an inventory report. */
+  objectMetadataReportOptions?: ObjectMetadataReportOptions | undefined;
+  /** Identifier. Name of resource. Format: `projects/{project_id}/locations/{location}/reportConfigs/{report-config-id}`. */
+  name?: string | undefined;
+  /** Optional. User provided display name that can be empty and limited to 256 characters that is editable.. */
+  displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsReportConfigsRequest extends ReportConfig {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A unique identifier for your request. Specify the request ID if you need to retry the request. If you retry the request with the same ID within 60 minutes, the server ignores the request if it has already completed the original request. For example, if your initial request times out and you retry the request using the same request ID, the server recognizes the original request and does not process the new request. The request ID must be a valid UUID and cannot be a zero UUID (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. Value for parent. */
   parent: string;
+  /** Optional. A unique identifier for your request. Specify the request ID if you need to retry the request. If you retry the request with the same ID within 60 minutes, the server ignores the request if it has already completed the original request. For example, if your initial request times out and you retry the request using the same request ID, the server recognizes the original request and does not process the new request. The request ID must be a valid UUID and cannot be a zero UUID (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsDatasetConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A unique identifier for your request. Specify the request ID if you need to retry the request. If you retry the request with the same ID within 60 minutes, the server ignores the request if it has already completed the original request. For example, if your initial request times out and you retry the request using the same request ID, the server recognizes the original request and does not process the new request. The request ID must be a valid UUID and cannot be a zero UUID (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. Name of the resource */
   name: string;
+  /** Optional. A unique identifier for your request. Specify the request ID if you need to retry the request. If you retry the request with the same ID within 60 minutes, the server ignores the request if it has already completed the original request. For example, if your initial request times out and you retry the request using the same request ID, the server recognizes the original request and does not process the new request. The request ID must be a valid UUID and cannot be a zero UUID (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -379,14 +379,14 @@ export interface GetProjectsLocationsRequest {
 export interface Location {
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsDatasetConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -412,57 +412,57 @@ export interface GetProjectsLocationsReportConfigsReportDetailsRequest {
   /** Required. Name of the resource */
   name: string;
 }
+/** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
+export interface TimeZone {
+  /** IANA Time Zone Database time zone. For example "America/New_York". */
+  id?: string | undefined;
+  /** Optional. IANA Time Zone Database version number. For example "2019a". */
+  version?: string | undefined;
+}
+/** Represents civil time (or occasionally physical time). This type can represent a civil time in one of a few possible ways: * When utc_offset is set and time_zone is unset: a civil time on a calendar day with a particular offset from UTC. * When time_zone is set and utc_offset is unset: a civil time on a calendar day in a particular time zone. * When neither time_zone nor utc_offset is set: a civil time on a calendar day in local time. The date is relative to the Proleptic Gregorian Calendar. If year, month, or day are 0, the DateTime is considered not to have a specific year, month, or day respectively. This type may also be used to represent a physical time if all the date and time fields are set and either case of the `time_offset` oneof is set. Consider using `Timestamp` message for physical time instead. If your use case also would like to store the user's timezone, that can be done in another field. This type is more flexible than some applications may want. Make sure to document and validate your application's limitations. */
+export interface DateTime {
+  /** Optional. Fractions of seconds in nanoseconds. Must be from 0 to 999,999,999, defaults to 0. */
+  nanos?: number | undefined;
+  /** Optional. Day of month. Must be from 1 to 31 and valid for the year and month, or 0 if specifying a datetime without a day. */
+  day?: number | undefined;
+  /** Optional. Seconds of minutes of the time. Must normally be from 0 to 59, defaults to 0. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+  /** Time zone. */
+  timeZone?: TimeZone | undefined;
+  /** Optional. Hours of day in 24 hour format. Should be from 0 to 23, defaults to 0 (midnight). An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Optional. Month of year. Must be from 1 to 12, or 0 if specifying a datetime without a month. */
+  month?: number | undefined;
+  /** Optional. Year of date. Must be from 1 to 9999, or 0 if specifying a datetime without a year. */
+  year?: number | undefined;
+  /** Optional. Minutes of hour of day. Must be from 0 to 59, defaults to 0. */
+  minutes?: number | undefined;
+  /** UTC offset. Must be whole seconds, between -18 hours and +18 hours. For example, a UTC offset of -4:00 would be represented as { seconds: -14400 }. */
+  utcOffset?: string | undefined;
+}
 /** Metrics associated with the generated report. */
 export interface Metrics {
   /** Output only. Count of Cloud Storage objects that are part of the inventory report. */
   processedRecordsCount?: bigint | undefined;
 }
-/** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
-export interface TimeZone {
-  /** Optional. IANA Time Zone Database version number. For example "2019a". */
-  version?: string | undefined;
-  /** IANA Time Zone Database time zone. For example "America/New_York". */
-  id?: string | undefined;
-}
-/** Represents civil time (or occasionally physical time). This type can represent a civil time in one of a few possible ways: * When utc_offset is set and time_zone is unset: a civil time on a calendar day with a particular offset from UTC. * When time_zone is set and utc_offset is unset: a civil time on a calendar day in a particular time zone. * When neither time_zone nor utc_offset is set: a civil time on a calendar day in local time. The date is relative to the Proleptic Gregorian Calendar. If year, month, or day are 0, the DateTime is considered not to have a specific year, month, or day respectively. This type may also be used to represent a physical time if all the date and time fields are set and either case of the `time_offset` oneof is set. Consider using `Timestamp` message for physical time instead. If your use case also would like to store the user's timezone, that can be done in another field. This type is more flexible than some applications may want. Make sure to document and validate your application's limitations. */
-export interface DateTime {
-  /** UTC offset. Must be whole seconds, between -18 hours and +18 hours. For example, a UTC offset of -4:00 would be represented as { seconds: -14400 }. */
-  utcOffset?: string | undefined;
-  /** Optional. Seconds of minutes of the time. Must normally be from 0 to 59, defaults to 0. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-  /** Optional. Minutes of hour of day. Must be from 0 to 59, defaults to 0. */
-  minutes?: number | undefined;
-  /** Time zone. */
-  timeZone?: TimeZone | undefined;
-  /** Optional. Month of year. Must be from 1 to 12, or 0 if specifying a datetime without a month. */
-  month?: number | undefined;
-  /** Optional. Day of month. Must be from 1 to 31 and valid for the year and month, or 0 if specifying a datetime without a day. */
-  day?: number | undefined;
-  /** Optional. Fractions of seconds in nanoseconds. Must be from 0 to 999,999,999, defaults to 0. */
-  nanos?: number | undefined;
-  /** Optional. Hours of day in 24 hour format. Should be from 0 to 23, defaults to 0 (midnight). An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-  /** Optional. Year of date. Must be from 1 to 9999, or 0 if specifying a datetime without a year. */
-  year?: number | undefined;
-}
 /** Message describing the `ReportDetail` object. `ReportDetail` represents the metadata of the generated inventory report for a report configuration. */
 export interface ReportDetail {
-  /** Output only. Metrics of the inventory report. */
-  reportMetrics?: Metrics | undefined;
-  /** Output only. Labels as key value pairs */
-  labels?: StringMap | undefined;
-  /** Output only. Prefix of the object name of each report's shard. This has the full prefix except the `extension` and `shard_id`. For example, if the `destination_path` is `{report-config-id}/dt={datetime}`, then the shard object name is `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_5.csv` and the value of `reportPathPrefix` field is `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_`. */
-  reportPathPrefix?: string | undefined;
-  /** Output only. Total shards generated for the inventory report. */
-  shardsCount?: bigint | undefined;
-  /** Output only. Status of the inventory report. */
-  status?: Status | undefined;
   /** Identifier. Name of resource. Format: `projects/{project_number}/locations/{location}/reportConfigs/{report-config-id}/reportDetails/{report-detail-id}`. */
   name?: string | undefined;
   /** Output only. The date and time of the inventory report generation. This field is auto-populated. The time part of `target_datetime` is always `0`. */
   targetDatetime?: DateTime | undefined;
+  /** Output only. Labels as key value pairs */
+  labels?: StringMap | undefined;
+  /** Output only. Total shards generated for the inventory report. */
+  shardsCount?: bigint | undefined;
+  /** Output only. Status of the inventory report. */
+  status?: Status | undefined;
+  /** Output only. Prefix of the object name of each report's shard. This has the full prefix except the `extension` and `shard_id`. For example, if the `destination_path` is `{report-config-id}/dt={datetime}`, then the shard object name is `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_5.csv` and the value of `reportPathPrefix` field is `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_`. */
+  reportPathPrefix?: string | undefined;
   /** Output only. The snapshot time. All the inventory report data is referenced at this point of time. */
   snapshotTime?: string | undefined;
+  /** Output only. Metrics of the inventory report. */
+  reportMetrics?: Metrics | undefined;
 }
 /** Request message for `LinkDataset` */
 export type LinkDatasetRequest = CancelOperationRequest;
@@ -477,16 +477,16 @@ export interface LinkDatasetProjectsLocationsDatasetConfigsRequest {
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -499,116 +499,116 @@ export interface ListLocationsResponse {
 export interface ListProjectsLocationsDatasetConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Optional. Requested page size. Server might return fewer items than requested. If unspecified, server picks an appropriate default. */
-  pageSize?: number | undefined;
-  /** Required. Parent value for ListDatasetConfigsRequest */
-  parent: string;
   /** Optional. Hint for how to order the results */
   orderBy?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Required. Parent value for ListDatasetConfigsRequest */
+  parent: string;
+  /** Optional. Requested page size. Server might return fewer items than requested. If unspecified, server picks an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. Filtering results */
   filter?: string | undefined;
 }
 export type DatasetConfigList = Array<DatasetConfig>;
 /** Response message for `ListDatasetConfigs` */
 export interface ListDatasetConfigsResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
   /** The list of `DatasetConfigs` */
   datasetConfigs?: DatasetConfigList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsReportConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Parent value for `ListReportConfigsRequest` */
+  parent: string;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** Optional. Hint for how to order the results */
   orderBy?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, the server picks the default value. */
   pageSize?: number | undefined;
-  /** Required. Parent value for `ListReportConfigsRequest` */
-  parent: string;
   /** Optional. Filtering results */
   filter?: string | undefined;
 }
 export type ReportConfigList = Array<ReportConfig>;
 /** Response message for `ListReportConfigs` */
 export interface ListReportConfigsResponse {
+  /** The list of `ReportConfig` */
+  reportConfigs?: ReportConfigList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** The list of `ReportConfig` */
-  reportConfigs?: ReportConfigList | undefined;
 }
 export interface ListProjectsLocationsReportConfigsReportDetailsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Hint for how to order the results */
-  orderBy?: string | undefined;
-  /** Required. Parent value for `ListReportDetailsRequest` */
-  parent: string;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Optional. Requested page size. The server might return fewer items than requested. If unspecified, the server picks the default value. */
-  pageSize?: number | undefined;
   /** Optional. Filtering results */
   filter?: string | undefined;
+  /** Required. Parent value for `ListReportDetailsRequest` */
+  parent: string;
+  /** Optional. Requested page size. The server might return fewer items than requested. If unspecified, the server picks the default value. */
+  pageSize?: number | undefined;
+  /** Optional. Hint for how to order the results */
+  orderBy?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
 }
 export type ReportDetailList = Array<ReportDetail>;
 /** Response message for `ListReportDetails`. */
 export interface ListReportDetailsResponse {
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
   /** The list of `ReportDetail` */
   reportDetails?: ReportDetailList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
 }
 export interface PatchProjectsLocationsDatasetConfigsRequest extends Omit<DatasetConfig, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Field mask is used to specify the fields to be overwritten in the `DatasetConfig` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not provide a mask then it returns an "Invalid Argument" error. */
+  updateMask?: string | undefined;
   /** Identifier. name of resource */
   name: string;
   /** Optional. A unique identifier for your request. Specify the request ID if you need to retry the request. If you retry the request with the same ID within 60 minutes, the server ignores the request if it has already completed the original request. For example, if your initial request times out and you retry the request using the same request ID, the server recognizes the original request and does not process the new request. The request ID must be a valid UUID and cannot be a zero UUID (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. Field mask is used to specify the fields to be overwritten in the `DatasetConfig` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not provide a mask then it returns an "Invalid Argument" error. */
-  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsReportConfigsRequest extends Omit<ReportConfig, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Name of resource. Format: `projects/{project_id}/locations/{location}/reportConfigs/{report-config-id}`. */
-  name: string;
   /** Optional. A unique identifier for your request. Specify the request ID if you need to retry the request. If you retry the request with the same ID within 60 minutes, the server ignores the request if it has already completed the original request. For example, if your initial request times out and you retry the request using the same request ID, the server recognizes the original request and does not process the new request. The request ID must be a valid UUID and cannot be a zero UUID (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Identifier. Name of resource. Format: `projects/{project_id}/locations/{location}/reportConfigs/{report-config-id}`. */
+  name: string;
   /** Required. A mask specifying a list of fields to be updated in the `ReportConfig` resource. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. The `update_mask` is required. */
   updateMask?: string | undefined;
 }
@@ -1096,10 +1096,10 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          metadata: S.optional(__S(352, __c22, 0)),
           labels: S.optional(__S(320, __c20, 0)),
+          metadata: S.optional(__S(352, __c22, 0)),
           locationId: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1177,41 +1177,41 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          processedRecordsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.String),
+          version: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Metrics" });
+      ).annotate({ identifier: "TimeZone" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          id: S.optional(S.String),
+          nanos: S.optional(S.Number),
+          day: S.optional(S.Number),
+          seconds: S.optional(S.Number),
+          timeZone: S.optional(__S(96, __c6, 0)),
+          hours: S.optional(S.Number),
+          month: S.optional(S.Number),
+          year: S.optional(S.Number),
+          minutes: S.optional(S.Number),
+          utcOffset: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TimeZone" });
+      ).annotate({ identifier: "DateTime" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          utcOffset: S.optional(S.String),
-          seconds: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          timeZone: S.optional(__S(97, __c6, 1)),
-          month: S.optional(S.Number),
-          day: S.optional(S.Number),
-          nanos: S.optional(S.Number),
-          hours: S.optional(S.Number),
-          year: S.optional(S.Number),
+          processedRecordsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
-      ).annotate({ identifier: "DateTime" });
+      ).annotate({ identifier: "Metrics" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          reportMetrics: S.optional(__S(96, __c6, 0)),
+          name: S.optional(S.String),
+          targetDatetime: S.optional(__S(97, __c6, 1)),
           labels: S.optional(__S(320, __c20, 0)),
-          reportPathPrefix: S.optional(S.String),
           shardsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(__S(369, __c23, 1)),
-          name: S.optional(S.String),
-          targetDatetime: S.optional(__S(98, __c6, 2)),
+          reportPathPrefix: S.optional(S.String),
           snapshotTime: S.optional(S.String),
+          reportMetrics: S.optional(__S(98, __c6, 2)),
         }),
       ).annotate({ identifier: "ReportDetail" });
   }
@@ -1240,11 +1240,11 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(336, __c21, 0).pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(336, __c21, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1270,10 +1270,10 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1288,8 +1288,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(336, __c21, 0)),
+          nextPageToken: S.optional(S.String),
           datasetConfigs: S.optional(__S(145, __c9, 1)),
         }),
       ).annotate({ identifier: "ListDatasetConfigsResponse" });
@@ -1301,11 +1301,11 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1319,9 +1319,9 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           operations: S.optional(__S(161, __c10, 1)),
           unreachable: S.optional(__S(336, __c21, 0)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1332,10 +1332,10 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1350,9 +1350,9 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          reportConfigs: S.optional(__S(177, __c11, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(336, __c21, 0)),
-          reportConfigs: S.optional(__S(177, __c11, 1)),
         }),
       ).annotate({ identifier: "ListReportConfigsResponse" });
   }
@@ -1363,11 +1363,11 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1381,9 +1381,9 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           reportDetails: S.optional(__S(193, __c12, 1)),
           unreachable: S.optional(__S(336, __c21, 0)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListReportDetailsResponse" });
   }
@@ -1396,9 +1396,9 @@ function __c13(j: number): any {
           __S(313, __c19, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1418,8 +1418,8 @@ function __c14(j: number): any {
           __S(422, __c26, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -1482,8 +1482,8 @@ function __c18(j: number): any {
           __S(313, __c19, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
             datasetConfigId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -1509,9 +1509,10 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          folderNumbers: S.optional(__S(304, __c19, 0)),
+          dataset: S.optional(S.String),
+          linked: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "SourceFolders" });
+      ).annotate({ identifier: "Link" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1521,8 +1522,8 @@ function __c19(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          bucketPrefixRegex: S.optional(S.String),
           bucketName: S.optional(S.String),
+          bucketPrefixRegex: S.optional(S.String),
         }),
       ).annotate({ identifier: "CloudStorageBucket" });
     case 5:
@@ -1536,43 +1537,42 @@ function __c19(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          name: S.optional(S.String),
+          folderNumbers: S.optional(__S(304, __c19, 0)),
         }),
-      ).annotate({ identifier: "Identity" });
+      ).annotate({ identifier: "SourceFolders" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          dataset: S.optional(S.String),
-          linked: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Link" });
+      ).annotate({ identifier: "Identity" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          sourceProjects: S.optional(__S(305, __c19, 1)),
-          sourceFolders: S.optional(__S(306, __c19, 2)),
-          includeCloudStorageLocations: S.optional(__S(307, __c19, 3)),
-          includeCloudStorageBuckets: S.optional(__S(310, __c19, 6)),
-          status: S.optional(__S(369, __c23, 1)),
-          identity: S.optional(__S(311, __c19, 7)),
-          name: S.optional(S.String),
-          includeNewlyCreatedBuckets: S.optional(S.Boolean),
-          uid: S.optional(S.String),
-          activityDataRetentionPeriodDays: S.optional(S.Number),
-          organizationNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
-          datasetConfigState: S.optional(S.String),
           retentionPeriodDays: S.optional(S.Number),
-          excludeCloudStorageBuckets: S.optional(__S(310, __c19, 6)),
-          updateTime: S.optional(S.String),
           organizationScope: S.optional(S.Boolean),
-          link: S.optional(__S(312, __c19, 8)),
-          cloudStorageObjectPath: S.optional(S.String),
-          excludeCloudStorageLocations: S.optional(__S(307, __c19, 3)),
-          createTime: S.optional(S.String),
-          labels: S.optional(__S(320, __c20, 0)),
+          updateTime: S.optional(S.String),
           description: S.optional(S.String),
+          cloudStorageObjectPath: S.optional(S.String),
+          organizationNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           skipVerificationAndIngest: S.optional(S.Boolean),
+          labels: S.optional(__S(320, __c20, 0)),
+          activityDataRetentionPeriodDays: S.optional(S.Number),
+          sourceProjects: S.optional(__S(305, __c19, 1)),
+          uid: S.optional(S.String),
+          createTime: S.optional(S.String),
+          link: S.optional(__S(306, __c19, 2)),
+          excludeCloudStorageLocations: S.optional(__S(307, __c19, 3)),
+          includeCloudStorageBuckets: S.optional(__S(310, __c19, 6)),
+          datasetConfigState: S.optional(S.String),
+          includeNewlyCreatedBuckets: S.optional(S.Boolean),
+          includeCloudStorageLocations: S.optional(__S(307, __c19, 3)),
+          excludeCloudStorageBuckets: S.optional(__S(310, __c19, 6)),
+          sourceFolders: S.optional(__S(311, __c19, 7)),
+          name: S.optional(S.String),
+          identity: S.optional(__S(312, __c19, 8)),
+          status: S.optional(__S(369, __c23, 1)),
         }),
       ).annotate({ identifier: "DatasetConfig" });
   }
@@ -1603,8 +1603,8 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.Number),
-          message: S.optional(S.String),
           details: S.optional(__S(368, __c23, 0)),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
   }
@@ -1631,8 +1631,8 @@ function __c25(j: number): any {
           __S(422, __c26, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1649,60 +1649,60 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          headerRequired: S.optional(S.Boolean),
-          delimiter: S.optional(S.String),
           recordSeparator: S.optional(S.String),
+          delimiter: S.optional(S.String),
+          headerRequired: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CSVOptions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bucket: S.optional(S.String),
+          day: S.optional(S.Number),
+          year: S.optional(S.Number),
+          month: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "CloudStorageFilters" });
+      ).annotate({ identifier: "Storageinsights_Date" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          destinationPath: S.optional(S.String),
-          bucket: S.optional(S.String),
+          frequency: S.optional(S.String),
+          startDate: S.optional(__S(417, __c26, 1)),
+          endDate: S.optional(__S(417, __c26, 1)),
         }),
-      ).annotate({ identifier: "CloudStorageDestinationOptions" });
+      ).annotate({ identifier: "FrequencyOptions" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          metadataFields: S.optional(__S(336, __c21, 0)),
-          storageFilters: S.optional(__S(417, __c26, 1)),
-          storageDestinationOptions: S.optional(__S(418, __c26, 2)),
+          bucket: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ObjectMetadataReportOptions" });
+      ).annotate({ identifier: "CloudStorageFilters" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.Number),
-          month: S.optional(S.Number),
-          year: S.optional(S.Number),
+          bucket: S.optional(S.String),
+          destinationPath: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Storageinsights_Date" });
+      ).annotate({ identifier: "CloudStorageDestinationOptions" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          startDate: S.optional(__S(420, __c26, 4)),
-          frequency: S.optional(S.String),
-          endDate: S.optional(__S(420, __c26, 4)),
+          storageFilters: S.optional(__S(419, __c26, 3)),
+          storageDestinationOptions: S.optional(__S(420, __c26, 4)),
+          metadataFields: S.optional(__S(336, __c21, 0)),
         }),
-      ).annotate({ identifier: "FrequencyOptions" });
+      ).annotate({ identifier: "ObjectMetadataReportOptions" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          csvOptions: S.optional(__S(416, __c26, 0)),
-          name: S.optional(S.String),
-          labels: S.optional(__S(320, __c20, 0)),
-          displayName: S.optional(S.String),
-          createTime: S.optional(S.String),
-          objectMetadataReportOptions: S.optional(__S(419, __c26, 3)),
-          parquetOptions: S.optional(__S(272, __c17, 0)),
-          frequencyOptions: S.optional(__S(421, __c26, 5)),
           updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          csvOptions: S.optional(__S(416, __c26, 0)),
+          frequencyOptions: S.optional(__S(418, __c26, 2)),
+          labels: S.optional(__S(320, __c20, 0)),
+          parquetOptions: S.optional(__S(272, __c17, 0)),
+          objectMetadataReportOptions: S.optional(__S(421, __c26, 5)),
+          name: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportConfig" });
   }
@@ -1713,8 +1713,8 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",

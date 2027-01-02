@@ -42,6 +42,7 @@ export const connect = <R = never>({
         transport: yield* Duplex.lineTransport(socket, {
           onError: (cause) =>
             new CodexConnectionError({ message: "the connection to Codex failed", cause }),
+          onTooLong: (message) => new CodexParseError({ body: message, cause: "line too long" }),
         }),
         onInvalid: onUnreadable,
         onClosed: () => new CodexConnectionError({ message: "Codex closed the connection" }),

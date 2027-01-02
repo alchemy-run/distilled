@@ -903,3 +903,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-instabox.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/cubicle/specs/spec-mirror-cubicle"]
+	path = packages/cubicle/specs/spec-mirror-cubicle
+	url = https://github.com/distilled-mirror/spec-mirror-cubicle.git
+	ignore = dirty
+	shallow = true

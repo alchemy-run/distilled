@@ -1,0 +1,659 @@
+{
+  "description": "The spec gives every failure the ErrorResponse envelope `{ error: { code, message, reason?, errno? } }` and lists the codes and reasons of each operation in the response descriptions, where a generator cannot read them. Type the ones a caller acts on, on the operations whose descriptions name them, and expose a conflict's `reason`. Starting a Box fails the same way when `forkBox` or `runCommand` with `wake` does it, which the descriptions leave out. Source: the response descriptions in https://cubicle.sh/docs/openapi.json and https://cubicle.sh/docs/api/errors/.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#BoxBusy",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "A snapshot, a restore, maintenance or a concurrent change holds the Box. Nothing was done: try again later.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/error/reason": "box_busy"
+              }
+            },
+            {
+              "status": 409,
+              "body": {
+                "/error/reason": "retry"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#CreateBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#DeleteBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#StartBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#RestartBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ResizeBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#PauseBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ForkBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#RunCommand/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#UploadFile/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#DownloadFile/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#DeleteFile/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ListDirectory/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#GetFileInfo/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#CreateSnapshot/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#DeleteSnapshot/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#RestoreSnapshot/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#UpdateBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxBusy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#BoxNotRunning",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The Box is not running. Start it (`startBox`) and try again, or run the command with `wake: true`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/error/reason": "box_not_running"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#PauseBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxNotRunning"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#RunCommand/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxNotRunning"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#UploadFile/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxNotRunning"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#DownloadFile/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxNotRunning"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#DeleteFile/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxNotRunning"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ListDirectory/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxNotRunning"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#GetFileInfo/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BoxNotRunning"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#FileNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errno": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The error name in the Box, e.g. `ENOENT`."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The Box exists, but the path in it does not. Any other 404 on a file call is `NotFound`: the Box itself is missing.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/error/errno": "ENOENT"
+              }
+            },
+            {
+              "status": 404,
+              "body": {
+                "/error/errno": "ENOTDIR"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#UploadFile/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#FileNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#DownloadFile/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#FileNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#DeleteFile/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#FileNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ListDirectory/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#FileNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#GetFileInfo/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#FileNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#FileAccessDenied",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errno": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The error name in the Box, e.g. `ENOENT`."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "smithy.api#documentation": "The Box's user may not read or change the path. Any other 403 is `Forbidden`: the API key may not make the call.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "body": {
+                "/error/errno": "EACCES"
+              }
+            },
+            {
+              "status": 403,
+              "body": {
+                "/error/errno": "EPERM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#UploadFile/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#FileAccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#DownloadFile/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#FileAccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#DeleteFile/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#FileAccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ListDirectory/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#FileAccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#GetFileInfo/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#FileAccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#BillingRequired",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 402,
+          "smithy.api#documentation": "The organization has no payment method or compute credit left.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 402,
+              "body": {
+                "/error/code": "billing_required"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#CreateBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BillingRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#StartBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BillingRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#RestartBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BillingRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ResizeBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BillingRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ForkBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BillingRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#RunCommand/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#BillingRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#QuotaExceeded",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "smithy.api#documentation": "The organization is at its limit of running Boxes or saved snapshots. Pause or delete one first.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "body": {
+                "/error/code": "quota_exceeded"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#CreateBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#QuotaExceeded"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#StartBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#QuotaExceeded"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#RestartBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#QuotaExceeded"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ForkBox/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#QuotaExceeded"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#CreateSnapshot/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#QuotaExceeded"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#RunCommand/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#QuotaExceeded"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#AuthorizationPending",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The person has not confirmed the sign-in yet. Poll again after `interval` seconds.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error/code": "authorization_pending"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#GetDeviceToken/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#AuthorizationPending"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#AccessDenied",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The person refused the sign-in.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error/code": "access_denied"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#GetDeviceToken/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#AccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ExpiredToken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The device code ran out. Start again.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error/code": "expired_token"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#GetDeviceToken/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#ExpiredToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#InvalidGrant",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The device code is unknown or was already used.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error/code": "invalid_grant"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#GetDeviceToken/errors/-",
+      "value": {
+        "target": "sh.cubicle.api#InvalidGrant"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#Conflict/members/code",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#Conflict/members/message",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#Conflict/members/reason",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Which conflict it is, e.g. `name_taken` or `idempotency_conflict`."
+        }
+      }
+    }
+  ]
+}

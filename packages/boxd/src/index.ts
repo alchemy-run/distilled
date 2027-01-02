@@ -32,4 +32,8 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export { BoxdProtocol, type BoxdOpError, type BoxdOpContext } from "./protocol.ts";
 export * as Retry from "./retry.ts";
+export * as Exec from "./exec.ts";
+export * as DesktopTunnel from "./desktop-tunnel.ts";
+export * as UploadFileStream from "./upload-file-stream.ts";
+export * as FsWrite from "./fs-write.ts";
 export * from "./services/boxd.ts";

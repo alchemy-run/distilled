@@ -6,6 +6,7 @@ import * as Exit from "effect/Exit";
 import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import type * as HttpClientRequest from "effect/http/HttpClientRequest";
+import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Option from "effect/Option";
 import { pipeArguments } from "effect/Pipeable";
 import * as Ref from "effect/Ref";
@@ -606,6 +607,25 @@ const failed = (
 export const describeOperation = (op: unknown): Telemetry.OperationInfo =>
   prepare(stateOf(op)).info;
 
+/** Runs `run` with the operation and its protocol loaded, and its defects made failures. */
+const withProtocol = (
+  op: unknown,
+  run: (prepared: Prepared, protocol: Protocol<any, any>) => Effect.Effect<any, any, any>,
+): Effect.Effect<any, any, any> =>
+  Effect.suspend(() => {
+    const state = stateOf(op) as OperationState | undefined;
+    if (state === undefined) return Effect.fail(new SdkError({ message: "not an operation" }));
+    const prepared = prepareOr(state);
+    if (prepared instanceof SdkError) return Effect.fail(prepared);
+    const go = (service: Protocol<any, any>) =>
+      Effect.catchCause(
+        Effect.suspend(() => run(prepared, service)),
+        (cause) => failed(state, cause),
+      );
+    if (prepared.service !== undefined) return go(prepared.service);
+    return Effect.flatMap(protocolOf(prepared), go);
+  });
+
 /**
  * The HTTP request a call to `op` with `input` would send, built by the
  * operation's protocol (`Protocol.encode`) and not sent: no retry, no span,
@@ -618,25 +638,24 @@ export const encodeRequest = <I, O, E, R>(
   op: OperationMethod<I, O, E, R>,
   input: I,
 ): Effect.Effect<HttpClientRequest.HttpClientRequest, unknown, R> =>
-  Effect.suspend(() => {
-    const state = stateOf(op) as OperationState | undefined;
-    if (state === undefined) return Effect.fail(new SdkError({ message: "not an operation" }));
-    const prepared = prepareOr(state);
-    if (prepared instanceof SdkError) return Effect.fail(prepared);
-    const encode = (service: Protocol<any, any>) =>
-      Effect.catchCause(
-        Effect.suspend(() =>
-          service.encode({
-            input: withIdempotencyTokens(prepared, input),
-            inputAst: prepared.inputAst,
-            config: prepared.cfg,
-          }),
-        ),
-        (cause) => failed(state, cause),
-      );
-    if (prepared.service !== undefined) return encode(prepared.service);
-    return Effect.flatMap(protocolOf(prepared), encode);
-  });
+  withProtocol(op, (prepared, protocol) =>
+    protocol.encode({
+      input: withIdempotencyTokens(prepared, input),
+      inputAst: prepared.inputAst,
+      config: prepared.cfg,
+    }),
+  );
+
+/** What a call to `op` returns, or fails with, when the server answers `response`. */
+export const decodeResponse = <I, O, E, R>(
+  op: OperationMethod<I, O, E, R>,
+  response: HttpClientResponse.HttpClientResponse,
+): Effect.Effect<O, E, R> =>
+  withProtocol(op, ({ outputAst, errors, cfg }, protocol) =>
+    Effect.mapError(protocol.decode({ response, outputAst, errors, config: cfg }), (error) =>
+      withResponseStatus(error, response.status),
+    ),
+  );
 
 const defineState = (op: unknown, state: OperationState): OperationState => {
   Object.defineProperty(op, stateKey, { value: state });

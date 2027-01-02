@@ -1,0 +1,47 @@
+{
+  "description": "Secrets whose names the converter does not catch: a preview's `browserUrl` opens it without a token (\"Treat as secret\"), a desktop `ticket` opens the screen, a `deviceCode` is the secret of a sign-in, `env` and `stdin` of a command are wiped when it ends because they can hold secrets, and the value of an environment variable is encrypted unless `secret` is false. Source: the field descriptions in the spec.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#CreatedPreview/members/browserUrl/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#DesktopSession/members/ticket/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#StartDeviceSignInResponse/members/deviceCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#GetDeviceTokenRequest/members/deviceCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#RunCommandRequest/members/stdin/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#RunCommandRequestEnvMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#CreateEnvironmentRequestVariablesValue/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#UpdateEnvironmentRequestVariablesValue/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

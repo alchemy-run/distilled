@@ -22,7 +22,10 @@ const connect = Effect.gen(function* () {
   const connection = yield* Duplex.open<string>({
     events: [{ type: "said", input: S.Struct({ text: S.String }) }],
     wire: Duplex.jsonRpc({ onUnreadable: () => "unreadable" }),
-    transport: yield* Duplex.lineTransport(socket, { onError: (error) => error.reason._tag }),
+    transport: yield* Duplex.lineTransport(socket, {
+      onError: (error) => error.reason._tag,
+      onTooLong: () => "too long",
+    }),
     onInvalid: () => "invalid",
     onClosed: () => "closed",
     onOverflow: () => "overflow",

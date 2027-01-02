@@ -4,6 +4,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
 import {
   YandexCloudProtocol,
   type YandexCloudOpError,
@@ -54,6 +55,36 @@ export interface Status {
   details: DocumentList;
 }
 export interface CreateExportResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface DeleteArchiveRequest {
+  /** must be specified archive_id and folder/instance_id or pair of policy id and instance_id Archive ID that should be deleted. */
+  archiveId?: string | undefined;
+  /** Folder ID of the archive to delete. */
+  folderId?: string | undefined;
+  /** Instance ID of the Archive. */
+  instanceId?: string | undefined;
+  /** Policy ID of the Archive. */
+  policyId?: string | undefined;
+}
+export interface DeleteArchiveResponse {
   /** ID of the operation. */
   id: string;
   /** Description of the operation. 0-256 characters long. */
@@ -366,6 +397,56 @@ export type BackupFileList = Array<BackupFile>;
 export interface ListFilesResponse {
   files: BackupFileList;
 }
+export interface TargetPathOriginal {}
+export interface TargetPathCustom {
+  /** Custom folder for file recovery. */
+  path?: string | undefined;
+}
+export type FilesRecoveryOptionsOverwrite =
+  | "OVERWRITE_UNSPECIFIED"
+  | "OVERWRITE_ALL"
+  | "OVERWRITE_OLDER"
+  | "OVERWRITE_NONE"
+  | (string & {});
+export interface FilesRecoveryOptions {
+  /** Keep original paths of files. */
+  original?: TargetPathOriginal | undefined;
+  /** Set custom folder for file recovery. */
+  custom?: TargetPathCustom | undefined;
+  /** Overwrite options declares the behavior for files that already exists on the file system. */
+  overwrite?: FilesRecoveryOptionsOverwrite | undefined;
+  /** specifies whether the recovery plan is able to reboot host if needed. */
+  rebootIfNeeded?: boolean | undefined;
+}
+export type StringList = Array<string>;
+export interface StartFilesRecoveryRequest {
+  /** Destination instance ID. */
+  computeInstanceId?: string | undefined;
+  /** Backup ID. */
+  backupId?: string | undefined;
+  opts?: FilesRecoveryOptions | undefined;
+  sourceIds?: StringList | undefined;
+}
+export interface StartFilesRecoveryResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
 export interface StartRecoveryRequest {
   /** Destination Compute Cloud instance ID to which backup should be applied. */
   computeInstanceId?: string | undefined;
@@ -410,6 +491,24 @@ export const createExport: API.OperationMethod<
   span: "CreateExport",
 }));
 
+export type DeleteArchiveError = YandexCloudOpError;
+/** Delete specific archive. */
+export const deleteArchive: API.OperationMethod<
+  DeleteArchiveRequest,
+  DeleteArchiveResponse,
+  DeleteArchiveError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c2, 0) as any as S.Schema<DeleteArchiveRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<DeleteArchiveResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteArchive",
+}));
+
 export type DeleteBackupError = YandexCloudOpError;
 /** Delete specific backup. */
 export const deleteBackup: API.OperationMethod<
@@ -418,7 +517,7 @@ export const deleteBackup: API.OperationMethod<
   DeleteBackupError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<DeleteBackupRequest>,
+  input: __S(24, __c3, 0) as any as S.Schema<DeleteBackupRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<DeleteBackupResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -436,8 +535,8 @@ export const getBackup: API.OperationMethod<
   GetBackupError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetBackupRequest>,
-  output: __S(37, __c4, 5) as any as S.Schema<GetBackupResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetBackupRequest>,
+  output: __S(45, __c5, 5) as any as S.Schema<GetBackupResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -454,8 +553,8 @@ export const listArchives: API.OperationMethod<
   ListArchivesError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<ListArchivesRequest>,
-  output: __S(45, __c5, 5) as any as S.Schema<ListArchivesResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<ListArchivesRequest>,
+  output: __S(53, __c6, 5) as any as S.Schema<ListArchivesResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -474,8 +573,8 @@ export const listBackups: API.PaginatedOperationMethod<
   Backup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(51, __c6, 3) as any as S.Schema<ListBackupsRequest>,
-    output: __S(53, __c6, 5) as any as S.Schema<ListBackupsResponse>,
+    input: __S(59, __c7, 3) as any as S.Schema<ListBackupsRequest>,
+    output: __S(61, __c7, 5) as any as S.Schema<ListBackupsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -500,14 +599,32 @@ export const listFiles: API.OperationMethod<
   ListFilesError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<ListFilesRequest>,
-  output: __S(60, __c7, 4) as any as S.Schema<ListFilesResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<ListFilesRequest>,
+  output: __S(68, __c8, 4) as any as S.Schema<ListFilesResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFiles",
+}));
+
+export type StartFilesRecoveryError = YandexCloudOpError;
+/** StartFilesRecovery runs recovery process of selected files to specific Compute Cloud instance. */
+export const startFilesRecovery: API.OperationMethod<
+  StartFilesRecoveryRequest,
+  StartFilesRecoveryResponse,
+  StartFilesRecoveryError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(76, __c9, 4) as any as S.Schema<StartFilesRecoveryRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<StartFilesRecoveryResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StartFilesRecovery",
 }));
 
 export type StartRecoveryError = YandexCloudOpError;
@@ -518,7 +635,7 @@ export const startRecovery: API.OperationMethod<
   StartRecoveryError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<StartRecoveryRequest>,
+  input: __S(80, __c10, 0) as any as S.Schema<StartRecoveryRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<StartRecoveryResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -588,6 +705,26 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          archiveId: S.optional(S.String),
+          folderId: S.optional(S.String),
+          instanceId: S.optional(S.String),
+          policyId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.backup.v1.BackupService/DeleteArchive",
+            code: 200,
+            server: "backup.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteArchiveRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           computeInstanceId: S.String.pipe(T.Label()),
           backupId: S.String.pipe(T.Label()),
         }).pipe(
@@ -601,7 +738,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DeleteBackupRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -619,7 +756,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetBackupRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -640,18 +777,18 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "Volume" });
     case 2:
-      return S.Array(__S(33, __c4, 1));
+      return S.Array(__S(41, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           deviceModel: S.String.pipe(S.withDecodingDefaultKey("")),
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
-          volumes: __S(34, __c4, 2).pipe(S.withDecodingDefaultKey([])),
+          volumes: __S(42, __c5, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Disk" });
     case 4:
-      return S.Array(__S(35, __c4, 3));
+      return S.Array(__S(43, __c5, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -664,9 +801,9 @@ function __c4(j: number): any {
           deduplicatedSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           backedUpDataSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           originalDataSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
-          attributes: S.optional(__S(32, __c4, 0)),
+          attributes: S.optional(__S(40, __c5, 0)),
           computeInstanceId: S.String.pipe(S.withDecodingDefaultKey("")),
-          disks: __S(36, __c4, 4).pipe(S.withDecodingDefaultKey([])),
+          disks: __S(44, __c5, 4).pipe(S.withDecodingDefaultKey([])),
           type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
           deleted: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           policyId: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -675,7 +812,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetBackupResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -706,7 +843,7 @@ function __c5(j: number): any {
           id: S.String.pipe(S.withDecodingDefaultKey("")),
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           vaultId: S.String.pipe(S.withDecodingDefaultKey("")),
-          attributes: S.optional(__S(41, __c5, 1)),
+          attributes: S.optional(__S(49, __c6, 1)),
           size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           compressedDataSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           dataSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
@@ -723,7 +860,7 @@ function __c5(j: number): any {
           encryptionAlgorithm: S.String.pipe(
             S.withDecodingDefaultKey("ENCRYPTION_ALGORITHM_UNSPECIFIED"),
           ),
-          actions: __S(42, __c5, 2).pipe(S.withDecodingDefaultKey([])),
+          actions: __S(50, __c6, 2).pipe(S.withDecodingDefaultKey([])),
           backupPlanId: S.String.pipe(S.withDecodingDefaultKey("")),
           backupPlanName: S.String.pipe(S.withDecodingDefaultKey("")),
           description: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -735,16 +872,16 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "Archive" });
     case 4:
-      return S.Array(__S(43, __c5, 3));
+      return S.Array(__S(51, __c6, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          archives: __S(44, __c5, 4).pipe(S.withDecodingDefaultKey([])),
+          archives: __S(52, __c6, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListArchivesResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -771,12 +908,12 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           computeInstanceId: S.optional(S.String.pipe(T.Query())),
-          archive: S.optional(__S(48, __c6, 0).pipe(T.Query())),
+          archive: S.optional(__S(56, __c7, 0).pipe(T.Query())),
           folderId: S.optional(S.String.pipe(T.Query())),
-          instancePolicy: S.optional(__S(49, __c6, 1).pipe(T.Query())),
+          instancePolicy: S.optional(__S(57, __c7, 1).pipe(T.Query())),
           resourceId: S.optional(S.String.pipe(T.Query())),
           policyId: S.optional(S.String.pipe(T.Query())),
-          backup: S.optional(__S(50, __c6, 2).pipe(T.Query())),
+          backup: S.optional(__S(58, __c7, 2).pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
@@ -792,17 +929,17 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "ListBackupsRequest" });
     case 4:
-      return S.Array(__S(37, __c4, 5));
+      return S.Array(__S(45, __c5, 5));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(52, __c6, 4).pipe(S.withDecodingDefaultKey([])),
+          backups: __S(60, __c7, 4).pipe(S.withDecodingDefaultKey([])),
           nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -835,21 +972,60 @@ function __c7(j: number): any {
           fullPath: S.String.pipe(S.withDecodingDefaultKey("")),
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
-          actions: S.optional(__S(57, __c7, 1)),
+          actions: S.optional(__S(65, __c8, 1)),
           modifiedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupFile" });
     case 3:
-      return S.Array(__S(58, __c7, 2));
+      return S.Array(__S(66, __c8, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          files: __S(59, __c7, 3).pipe(S.withDecodingDefaultKey([])),
+          files: __S(67, __c8, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListFilesResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "TargetPathOriginal" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TargetPathCustom" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          original: S.optional(__S(72, __c9, 0)),
+          custom: S.optional(__S(73, __c9, 1)),
+          overwrite: S.optional(S.String),
+          rebootIfNeeded: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "FilesRecoveryOptions" });
+    case 3:
+      return S.Array(S.String);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          computeInstanceId: S.optional(S.String),
+          backupId: S.optional(S.String),
+          opts: S.optional(__S(74, __c9, 2)),
+          sourceIds: S.optional(__S(75, __c9, 3)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.backup.v1.BackupService/StartFilesRecovery",
+            code: 200,
+            server: "backup.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "StartFilesRecoveryRequest" });
+  }
+}
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

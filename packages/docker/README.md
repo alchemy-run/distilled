@@ -77,3 +77,24 @@ const pull = Docker.createImage({ fromImage: "alpine", tag: "3.22" }).pipe(
   Effect.catchTag("DockerProgressError", (error) => Effect.logError(error.message)),
 );
 ```
+
+## Exec and attach
+
+`Docker.execContainer` creates an exec. `Session.exec` starts it and connects to it, like `docker exec -i`:
+
+```ts
+import * as Session from "@distilled.cloud/docker/Session";
+
+const run = Effect.gen(function* () {
+  yield* Session.write({ data: "hello\n" });
+  yield* Session.closeStdin();
+  yield* Session.output().pipe(Stream.runForEach((o) => Console.log(o.stream, o.data)));
+}).pipe(Effect.provide(Session.exec({ id: execId })));
+
+const exitCode = run.pipe(
+  Effect.andThen(Docker.execInspect({ id: execId })),
+  Effect.map((exec) => exec.ExitCode),
+);
+```
+
+`Session.attach({ id, stdin: true, stdout: true, stderr: true })` connects to a container's main process. Both need an HTTP client that can upgrade a connection, like the Node one above; `fetch` can't.

@@ -186,7 +186,7 @@ export class AccountConnectionTargetChanged
         body: /*@__PURE__*/ S.optional(
           /*@__PURE__*/ S.Union([
             /*@__PURE__*/ S.suspend(() => S.Unknown),
-            /*@__PURE__*/ S.suspend(() => __S(6400, __c200, 0)),
+            /*@__PURE__*/ S.suspend(() => __S(6432, __c201, 0)),
             /*@__PURE__*/ S.suspend(() => S.Unknown),
             S.String,
           ]),
@@ -257,7 +257,7 @@ export class AccountNotFound
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(6560, __c205, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(6592, __c206, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
@@ -480,7 +480,7 @@ export class AppEvaluationFailed
   declare readonly retryAfter?: Duration.Duration;
 }
 
-/** Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. */
+/** Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. */
 export class AppHostUnavailable
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<AppHostUnavailable>()("AppHostUnavailable", {
@@ -537,7 +537,7 @@ export class AppNotDeployed
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(4256, __c133, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(4288, __c134, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
@@ -573,7 +573,7 @@ export class AppNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(4256, __c133, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(4288, __c134, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
@@ -832,7 +832,7 @@ export class AuthenticationUnavailable
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(6176, __c193, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(6208, __c194, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
@@ -902,7 +902,7 @@ export class AutomaticUpdatesUnavailable
     /*@__PURE__*/ S.TaggedError<AutomaticUpdatesUnavailable>()("AutomaticUpdatesUnavailable", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6208, __c194, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6240, __c195, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
@@ -962,7 +962,7 @@ export class CatalogUnavailable
     /*@__PURE__*/ S.TaggedError<CatalogUnavailable>()("CatalogUnavailable", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6208, __c194, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6240, __c195, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
@@ -982,7 +982,7 @@ export class ConnectedAgentNotFound
     /*@__PURE__*/ S.TaggedError<ConnectedAgentNotFound>()("ConnectedAgentNotFound", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6240, __c195, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6272, __c196, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withNotFoundError),
@@ -1034,7 +1034,7 @@ export class ConnectionNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(6272, __c196, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(6304, __c197, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           S.String,
         ]),
@@ -1078,7 +1078,7 @@ export class DatabaseFull
     /*@__PURE__*/ S.TaggedError<DatabaseFull>()("DatabaseFull", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6208, __c194, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6240, __c195, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
@@ -1098,7 +1098,7 @@ export class DeployLimitReached
     /*@__PURE__*/ S.TaggedError<DeployLimitReached>()("DeployLimitReached", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6304, __c197, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6336, __c198, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
@@ -1134,7 +1134,7 @@ export class FeedbackDisabled
     /*@__PURE__*/ S.TaggedError<FeedbackDisabled>()("FeedbackDisabled", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6336, __c198, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6368, __c199, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
@@ -1181,7 +1181,7 @@ export class Forbidden
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(6176, __c193, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(6208, __c194, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
@@ -1216,7 +1216,7 @@ export class FrameworkVersionMismatch
     /*@__PURE__*/ S.TaggedError<FrameworkVersionMismatch>()("FrameworkVersionMismatch", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6369, __c199, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6401, __c200, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
@@ -1251,7 +1251,7 @@ export class GroupNotFound
     /*@__PURE__*/ S.TaggedError<GroupNotFound>()("GroupNotFound", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6208, __c194, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6240, __c195, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withNotFoundError),
@@ -1332,7 +1332,7 @@ export class NewFormatAppAccounts
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(4256, __c133, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(4288, __c134, 0)),
           S.String,
         ]),
       ),
@@ -1428,7 +1428,7 @@ export class OAuthClientsUnsupported
     /*@__PURE__*/ S.TaggedError<OAuthClientsUnsupported>()("OAuthClientsUnsupported", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6432, __c201, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6464, __c202, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
@@ -1510,7 +1510,7 @@ export class OAuthRenewalFailed
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(6465, __c202, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(6497, __c203, 1)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
@@ -1570,7 +1570,7 @@ export class OrganizationForbidden
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(6176, __c193, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(6208, __c194, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
@@ -1626,7 +1626,7 @@ export class OrganizationIconNotFound
     /*@__PURE__*/ S.TaggedError<OrganizationIconNotFound>()("OrganizationIconNotFound", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6208, __c194, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(6240, __c195, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withNotFoundError),
@@ -1786,7 +1786,7 @@ export class RequestInvalid
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(6498, __c203, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(6530, __c204, 2)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
@@ -1835,7 +1835,7 @@ export class RequirementMismatch
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(6528, __c204, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(6560, __c205, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           S.String,
         ]),
@@ -2129,7 +2129,7 @@ export class StorageError
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(6592, __c206, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(6624, __c207, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
@@ -2293,8 +2293,8 @@ export class ToolListingTimedOut
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(6624, __c207, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(6625, __c207, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(6656, __c208, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(6657, __c208, 1)),
           S.String,
         ]),
       ),
@@ -3417,6 +3417,14 @@ export type AccountsOauthSetupResponseBodyCase0TokenEndpointAuthMethod =
   | "client_secret_basic"
   | "client_secret_basic_raw";
 export type AccountsOauthSetupResponseBodyCase0UserScopesList = Array<string>;
+export type AccountsOauthSetupResponseBodyCase0OwnClientScopesList = Array<string>;
+export type AccountsOauthSetupResponseBodyCase0OwnClientUserScopesList = Array<string>;
+export interface AccountsOauthSetupResponseBodyCase0OwnClient {
+  scopes: AccountsOauthSetupResponseBodyCase0OwnClientScopesList;
+  userScopes: AccountsOauthSetupResponseBodyCase0OwnClientUserScopesList;
+  current?: boolean | undefined;
+  uncertain?: boolean | undefined;
+}
 export type AccountsOauthSetupResponseBodyCase0ClientsItemSource =
   | "registered"
   | "metadata"
@@ -3446,6 +3454,7 @@ export interface AccountsOauthSetupResponseBodyCase0 {
     | null
     | undefined;
   userScopes?: AccountsOauthSetupResponseBodyCase0UserScopesList | null | undefined;
+  ownClient?: AccountsOauthSetupResponseBodyCase0OwnClient | undefined;
   chooseAgain?: boolean | undefined;
   callbackUnknown?: boolean | undefined;
   clients: AccountsOauthSetupResponseBodyCase0ClientsList;
@@ -4638,6 +4647,7 @@ export interface ActivateAppResponse {
   requirements: ActivateAppResponseRequirements;
   accounts?: DeclaredAccounts | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
   warnings?: ActivateAppResponseWarningsList | undefined;
 }
@@ -5298,7 +5308,7 @@ export interface AppRecordsCallsResponseHealthTrimmed {
 export interface AppRecordsCallsResponseHealth {
   /** The app's database reached this host's limit and Executor stopped the app before its storage filled, or null. While set the app does not run: delete data it no longer needs (through a new version that cleans up) or ask the host's operator to raise the limit. */
   databaseFull: AppRecordsCallsResponseHealthDatabaseFull | null;
-  /** Migrations the app's database has run that the active version's source lacks, or null: a deploy stopped after its migrations ran and before it was made active. The active version keeps running over the newer schema. A deploy whose source has these migrations clears it. */
+  /** Migrations that a deploy ran on the app's database before it stopped, or null. The version it deployed may be live. If an older version is active, its source may lack them. The next deploy that goes live clears it. */
   unknownMigrations: AppRecordsCallsResponseHealthUnknownMigrations | null;
   /** Why the app's code could not start on its last attempt, or null. While set nothing runs: missing-setting and invalid-setting name the settings to fix; start-failed carries the app's own error. */
   startFailure: AppRecordsCallsResponseHealthStartFailure | null;
@@ -6202,6 +6212,7 @@ export interface AppsSetAutomaticUpdatesResponse {
   requirements: AppsSetAutomaticUpdatesResponseRequirements;
   accounts?: DeclaredAccounts | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
 }
 export interface AppUiIconRequest {
@@ -8007,6 +8018,7 @@ export interface CopyAppResponse {
   requirements: CopyAppResponseRequirements;
   accounts?: DeclaredAccounts | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
 }
 export interface CopySchedulesRunRequest {
@@ -8641,6 +8653,7 @@ export interface CreateAppResponse {
   requirements: CreateAppResponseRequirements;
   accounts?: DeclaredAccounts | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
 }
 export type CreateGroupRequestMemberIdsList = Array<string>;
@@ -8825,6 +8838,7 @@ export interface DeleteAppRequest {
 export interface DeleteAppResponse {
   /** App ID, such as app_..., from the app's `id`. An app's slug or name is not accepted. */
   app: string;
+  deleting?: boolean | undefined;
 }
 export type DeployAppRequestBodyCase0FilesItemCase0Encoding = "base64";
 export interface DeployAppRequestBodyCase0FilesItemCase0 {
@@ -8856,6 +8870,11 @@ export interface DeployAppRequest {
 }
 export type DeployAppResponseWarningsItem = ActivateAppResponseWarningsItem;
 export type DeployAppResponseWarningsList = Array<ActivateAppResponseWarningsItem>;
+/** The app format this deploy built, as Executor recorded it. */
+export interface DeployAppResponseAppFormat {
+  name: string;
+  summary: string;
+}
 export type DeployAppResponseAppCopiedFrom = ActivateAppResponseCopiedFrom;
 export type DeployAppResponseAppRequirementsCapabilities =
   ActivateAppResponseRequirementsCapabilities;
@@ -9899,6 +9918,8 @@ export interface DeclaredAccounts1 {
   url: string | null;
 }
 export interface DeployAppResponseApp {
+  /** The app format this deploy built, as Executor recorded it. */
+  format?: DeployAppResponseAppFormat | undefined;
   /** App ID, such as app_..., from the app's `id`. An app's slug or name is not accepted. */
   id: string;
   slug: string;
@@ -9912,6 +9933,7 @@ export interface DeployAppResponseApp {
   requirements: DeployAppResponseAppRequirements;
   accounts?: DeclaredAccounts1 | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
 }
 export interface DeployAppResponseVersion {
@@ -9981,6 +10003,8 @@ export interface DeployNewAppRequest {
   name: string;
   files: DeployNewAppRequestFilesList;
 }
+/** The app format this deploy built, as Executor recorded it. */
+export type DeployNewAppResponseFormat = DeployAppResponseAppFormat;
 export type DeployNewAppResponseCopiedFrom = ActivateAppResponseCopiedFrom;
 export type DeployNewAppResponseRequirementsCapabilities =
   ActivateAppResponseRequirementsCapabilities;
@@ -10596,6 +10620,8 @@ export interface DeployNewAppResponseAccountHooks {
   onUnlink: DeployNewAppResponseAccountHooksOnUnlink;
 }
 export interface DeployNewAppResponse {
+  /** The app format this deploy built, as Executor recorded it. */
+  format?: DeployAppResponseAppFormat | undefined;
   /** App ID, such as app_..., from the app's `id`. An app's slug or name is not accepted. */
   id: string;
   slug: string;
@@ -10609,6 +10635,7 @@ export interface DeployNewAppResponse {
   requirements: DeployNewAppResponseRequirements;
   accounts?: DeclaredAccounts | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
   address?: DeployNewAppResponseAddress | undefined;
   /** The paths of the app's address that anyone can reach without signing in, as the app declares them (Access.declare({ public })). Empty when nothing is public. */
@@ -11773,6 +11800,7 @@ export interface GetAccountResponseAppsItem {
   requirements: GetAccountResponseAppsItemRequirements;
   accounts?: DeclaredAccounts | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
 }
 export type GetAccountResponseAppsList = Array<GetAccountResponseAppsItem>;
@@ -12369,6 +12397,7 @@ export interface GetAppResponse {
   requirements: GetAppResponseRequirements;
   accounts?: DeclaredAccounts | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
 }
 export interface GetAppAccountRequirementRequest {
@@ -13431,6 +13460,7 @@ export interface GetOrganizationInventoryResponseAppsItem {
   requirements: GetOrganizationInventoryResponseAppsItemRequirements;
   accounts?: DeclaredAccounts | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
 }
 export type GetOrganizationInventoryResponseAppsList =
@@ -13482,6 +13512,8 @@ export interface GetOrganizationInventoryResponse {
   links: GetOrganizationInventoryResponseLinksList;
   appLinks: GetOrganizationInventoryResponseAppLinksList;
   apps: GetOrganizationInventoryResponseAppsList;
+  /** Some apps' deployment state could not be read. */
+  deploymentsUnread?: boolean | undefined;
   accounts: GetOrganizationInventoryResponseAccountsList;
   accountSetup: GetOrganizationInventoryResponseAccountSetup;
 }
@@ -13684,6 +13716,8 @@ export interface ImportAppRequest {
   organization: string;
   source: ImportAppRequestSource;
 }
+/** The app format this deploy built, as Executor recorded it. */
+export type ImportAppResponseFormat = DeployAppResponseAppFormat;
 export type ImportAppResponseCopiedFrom = ActivateAppResponseCopiedFrom;
 export type ImportAppResponseRequirementsCapabilities = ActivateAppResponseRequirementsCapabilities;
 export type ImportAppResponseRequirementsDatabaseValueFieldsValueKind =
@@ -14243,6 +14277,8 @@ export interface ImportAppResponseRequirements {
   icons?: ImportAppResponseRequirementsIconsList | undefined;
 }
 export interface ImportAppResponse {
+  /** The app format this deploy built, as Executor recorded it. */
+  format?: DeployAppResponseAppFormat | undefined;
   /** App ID, such as app_..., from the app's `id`. An app's slug or name is not accepted. */
   id: string;
   slug: string;
@@ -14256,6 +14292,7 @@ export interface ImportAppResponse {
   requirements: ImportAppResponseRequirements;
   accounts?: DeclaredAccounts | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
 }
 export interface InstallAppRequest {
@@ -14263,6 +14300,8 @@ export interface InstallAppRequest {
   entry: string;
   name: string;
 }
+/** The app format this deploy built, as Executor recorded it. */
+export type InstallAppResponseFormat = DeployAppResponseAppFormat;
 export type InstallAppResponseCopiedFrom = ActivateAppResponseCopiedFrom;
 export type InstallAppResponseRequirementsCapabilities =
   ActivateAppResponseRequirementsCapabilities;
@@ -14828,6 +14867,8 @@ export interface InstallAppResponseRequirements {
   icons?: InstallAppResponseRequirementsIconsList | undefined;
 }
 export interface InstallAppResponse {
+  /** The app format this deploy built, as Executor recorded it. */
+  format?: DeployAppResponseAppFormat | undefined;
   /** App ID, such as app_..., from the app's `id`. An app's slug or name is not accepted. */
   id: string;
   slug: string;
@@ -14841,6 +14882,7 @@ export interface InstallAppResponse {
   requirements: InstallAppResponseRequirements;
   accounts?: DeclaredAccounts | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
 }
 export interface LinkAppAccountRequest {
@@ -14856,10 +14898,7 @@ export interface LinkAppAccountResponseSignInCase0 {
   reconnectAt: string | null;
 }
 export type LinkAppAccountResponseSignInCase1State = "reconnect";
-export type LinkAppAccountResponseSignInCase1Reason =
-  | "client_rejected"
-  | "address_gone"
-  | "one_password";
+export type LinkAppAccountResponseSignInCase1Reason = "client_rejected" | "address_gone";
 export interface LinkAppAccountResponseSignInCase1 {
   state: LinkAppAccountResponseSignInCase1State;
   reason?: LinkAppAccountResponseSignInCase1Reason | undefined;
@@ -14923,10 +14962,7 @@ export interface LinkUserAccountResponseSignInCase0 {
   reconnectAt: string | null;
 }
 export type LinkUserAccountResponseSignInCase1State = "reconnect";
-export type LinkUserAccountResponseSignInCase1Reason =
-  | "client_rejected"
-  | "address_gone"
-  | "one_password";
+export type LinkUserAccountResponseSignInCase1Reason = "client_rejected" | "address_gone";
 export interface LinkUserAccountResponseSignInCase1 {
   state: LinkUserAccountResponseSignInCase1State;
   reason?: LinkUserAccountResponseSignInCase1Reason | undefined;
@@ -14985,10 +15021,7 @@ export interface ListAppAccountsResponseBodyItemSignInCase0 {
   reconnectAt: string | null;
 }
 export type ListAppAccountsResponseBodyItemSignInCase1State = "reconnect";
-export type ListAppAccountsResponseBodyItemSignInCase1Reason =
-  | "client_rejected"
-  | "address_gone"
-  | "one_password";
+export type ListAppAccountsResponseBodyItemSignInCase1Reason = "client_rejected" | "address_gone";
 export interface ListAppAccountsResponseBodyItemSignInCase1 {
   state: ListAppAccountsResponseBodyItemSignInCase1State;
   reason?: ListAppAccountsResponseBodyItemSignInCase1Reason | undefined;
@@ -15236,7 +15269,7 @@ export interface ListAppRunsResponseHealthTrimmed {
 export interface ListAppRunsResponseHealth {
   /** The app's database reached this host's limit and Executor stopped the app before its storage filled, or null. While set the app does not run: delete data it no longer needs (through a new version that cleans up) or ask the host's operator to raise the limit. */
   databaseFull: ListAppRunsResponseHealthDatabaseFull | null;
-  /** Migrations the app's database has run that the active version's source lacks, or null: a deploy stopped after its migrations ran and before it was made active. The active version keeps running over the newer schema. A deploy whose source has these migrations clears it. */
+  /** Migrations that a deploy ran on the app's database before it stopped, or null. The version it deployed may be live. If an older version is active, its source may lack them. The next deploy that goes live clears it. */
   unknownMigrations: ListAppRunsResponseHealthUnknownMigrations | null;
   /** Why the app's code could not start on its last attempt, or null. While set nothing runs: missing-setting and invalid-setting name the settings to fix; start-failed carries the app's own error. */
   startFailure: ListAppRunsResponseHealthStartFailure | null;
@@ -15866,6 +15899,7 @@ export interface ListAppsResponseBodyItem {
   requirements: ListAppsResponseBodyItemRequirements;
   accounts?: DeclaredAccounts | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
 }
 export type ListAppsResponseBodyList = Array<ListAppsResponseBodyItem>;
@@ -16906,6 +16940,7 @@ export interface ListToolCallsResponseAppsItem {
   requirements: ListToolCallsResponseAppsItemRequirements;
   accounts?: DeclaredAccounts | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
 }
 export type ListToolCallsResponseAppsList = Array<ListToolCallsResponseAppsItem>;
@@ -17122,10 +17157,7 @@ export interface ListUserAccountsResponseBodyItemSignInCase0 {
   reconnectAt: string | null;
 }
 export type ListUserAccountsResponseBodyItemSignInCase1State = "reconnect";
-export type ListUserAccountsResponseBodyItemSignInCase1Reason =
-  | "client_rejected"
-  | "address_gone"
-  | "one_password";
+export type ListUserAccountsResponseBodyItemSignInCase1Reason = "client_rejected" | "address_gone";
 export interface ListUserAccountsResponseBodyItemSignInCase1 {
   state: ListUserAccountsResponseBodyItemSignInCase1State;
   reason?: ListUserAccountsResponseBodyItemSignInCase1Reason | undefined;
@@ -18272,6 +18304,7 @@ export interface RenameAppResponse {
   requirements: RenameAppResponseRequirements;
   accounts?: DeclaredAccounts | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
 }
 export interface ResourceAccessAppRequest {
@@ -18934,6 +18967,7 @@ export interface ResourceAccessDirectoryResponseAppsItemApp {
   requirements: ResourceAccessDirectoryResponseAppsItemAppRequirements;
   accounts?: DeclaredAccounts | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
 }
 export type ResourceAccessDirectoryResponseAppsItemAccessAudienceCase0Kind = "private";
@@ -19517,8 +19551,7 @@ export interface ResourceAccessDirectoryResponseAccountsItemSignInCase0 {
 export type ResourceAccessDirectoryResponseAccountsItemSignInCase1State = "reconnect";
 export type ResourceAccessDirectoryResponseAccountsItemSignInCase1Reason =
   | "client_rejected"
-  | "address_gone"
-  | "one_password";
+  | "address_gone";
 export interface ResourceAccessDirectoryResponseAccountsItemSignInCase1 {
   state: ResourceAccessDirectoryResponseAccountsItemSignInCase1State;
   reason?: ResourceAccessDirectoryResponseAccountsItemSignInCase1Reason | undefined;
@@ -19569,6 +19602,8 @@ export type ResourceAccessDirectoryResponseAccountsList =
   Array<ResourceAccessDirectoryResponseAccountsItem>;
 export interface ResourceAccessDirectoryResponse {
   pendingApp: boolean;
+  /** Some apps' deployment state could not be read. */
+  deploymentsUnread?: boolean | undefined;
   apps: ResourceAccessDirectoryResponseAppsList;
   accounts: ResourceAccessDirectoryResponseAccountsList;
 }
@@ -21068,6 +21103,7 @@ export interface ToolCallsFiltersResponseAppRecordsItem {
   requirements: ToolCallsFiltersResponseAppRecordsItemRequirements;
   accounts?: DeclaredAccounts | undefined;
   hostDeployment?: string | undefined;
+  deleting?: boolean | undefined;
   createdAt: string;
 }
 export type ToolCallsFiltersResponseAppRecordsList = Array<ToolCallsFiltersResponseAppRecordsItem>;
@@ -21336,10 +21372,7 @@ export interface AppProviderFailedEncodedAccount {
 }
 export type OAuthReconnectRequiredEncodedTag = "OAuthReconnectRequired";
 export type OAuthReconnectRequiredEncodedReason = "renewal_interrupted" | "scope_exceeded";
-export type OAuthReconnectRequiredEncodedRefused =
-  | "client_rejected"
-  | "address_gone"
-  | "one_password";
+export type OAuthReconnectRequiredEncodedRefused = "client_rejected" | "address_gone";
 export type OAuthReconnectRequiredEncodedCauseStage =
   | "discover"
   | "register"
@@ -23232,10 +23265,7 @@ export interface AccountRequiredWithReference {
 }
 export type OAuthReconnectRequiredWithReferenceTag = "OAuthReconnectRequired";
 export type OAuthReconnectRequiredWithReferenceReason = "renewal_interrupted" | "scope_exceeded";
-export type OAuthReconnectRequiredWithReferenceRefused =
-  | "client_rejected"
-  | "address_gone"
-  | "one_password";
+export type OAuthReconnectRequiredWithReferenceRefused = "client_rejected" | "address_gone";
 export type OAuthReconnectRequiredWithReferenceCauseStage =
   | "discover"
   | "register"
@@ -24220,7 +24250,7 @@ export interface MarkdownUnavailableEncoded {
 }
 export type AppHostUnavailableEncodedTag = "AppHostUnavailable";
 export type AppHostUnavailableEncodedRecovery = OAuthSetupFailedEncodedRecovery;
-/** Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. */
+/** Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. */
 export interface AppHostUnavailableEncoded {
   _tag: AppHostUnavailableEncodedTag;
   reason: string;
@@ -27007,8 +27037,8 @@ export const deleteApp: API.OperationMethod<
   DeleteAppError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2145, __c67, 1) as any as S.Schema<DeleteAppRequest>,
-  output: __S(2144, __c67, 0) as any as S.Schema<DeleteAppResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<DeleteAppRequest>,
+  output: __S(2145, __c67, 1) as any as S.Schema<DeleteAppResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -27126,8 +27156,8 @@ export const deployNewApp: API.OperationMethod<
   DeployNewAppError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<DeployNewAppRequest>,
-  output: __S(2251, __c70, 11) as any as S.Schema<DeployNewAppResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<DeployNewAppRequest>,
+  output: __S(2283, __c71, 11) as any as S.Schema<DeployNewAppResponse>,
   errors: [
     SkillDefinitionInvalid,
     SourceError,
@@ -27173,8 +27203,8 @@ export const describeFramework: API.OperationMethod<
   DescribeFrameworkError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<DescribeFrameworkRequest>,
-  output: __S(2281, __c71, 9) as any as S.Schema<DescribeFrameworkResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<DescribeFrameworkRequest>,
+  output: __S(2313, __c72, 9) as any as S.Schema<DescribeFrameworkResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -27208,8 +27238,8 @@ export const disconnectAccount: API.OperationMethod<
   DisconnectAccountError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<DisconnectAccountRequest>,
-  output: __S(2337, __c73, 1) as any as S.Schema<DisconnectAccountResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<DisconnectAccountRequest>,
+  output: __S(2369, __c74, 1) as any as S.Schema<DisconnectAccountResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -27243,8 +27273,8 @@ export const frameworkRelease: API.OperationMethod<
   FrameworkReleaseError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<FrameworkReleaseRequest>,
-  output: __S(2369, __c74, 1) as any as S.Schema<FrameworkReleaseResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<FrameworkReleaseRequest>,
+  output: __S(2401, __c75, 1) as any as S.Schema<FrameworkReleaseResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -27275,8 +27305,8 @@ export const getAccount: API.OperationMethod<
   GetAccountError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<GetAccountRequest>,
-  output: __S(2415, __c75, 15) as any as S.Schema<GetAccountResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<GetAccountRequest>,
+  output: __S(2447, __c76, 15) as any as S.Schema<GetAccountResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -27309,8 +27339,8 @@ export const getApp: API.OperationMethod<
   GetAppError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<GetAppRequest>,
-  output: __S(2442, __c76, 10) as any as S.Schema<GetAppResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<GetAppRequest>,
+  output: __S(2474, __c77, 10) as any as S.Schema<GetAppResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -27345,8 +27375,8 @@ export const getAppAccountRequirement: API.OperationMethod<
   GetAppAccountRequirementError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<GetAppAccountRequirementRequest>,
-  output: __S(2498, __c78, 2) as any as S.Schema<GetAppAccountRequirementResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<GetAppAccountRequirementRequest>,
+  output: __S(2530, __c79, 2) as any as S.Schema<GetAppAccountRequirementResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -27398,8 +27428,8 @@ export const getAppAuthoring: API.OperationMethod<
   GetAppAuthoringError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<GetAppAuthoringRequest>,
-  output: __S(2529, __c79, 1) as any as S.Schema<GetAppAuthoringResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<GetAppAuthoringRequest>,
+  output: __S(2561, __c80, 1) as any as S.Schema<GetAppAuthoringResponse>,
   errors: [
     SourceError,
     SourcePathNotUnicode,
@@ -27466,8 +27496,8 @@ export const getAppCommitFileDisplay: API.OperationMethod<
   GetAppCommitFileDisplayError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<GetAppCommitFileDisplayRequest>,
-  output: __S(2592, __c81, 0) as any as S.Schema<GetAppCommitFileDisplayResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<GetAppCommitFileDisplayRequest>,
+  output: __S(2624, __c82, 0) as any as S.Schema<GetAppCommitFileDisplayResponse>,
   errors: [
     SourceError,
     SourcePathNotUnicode,
@@ -27534,8 +27564,8 @@ export const getAppGit: API.OperationMethod<
   GetAppGitError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<GetAppGitRequest>,
-  output: __S(2625, __c82, 1) as any as S.Schema<GetAppGitResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<GetAppGitRequest>,
+  output: __S(2657, __c83, 1) as any as S.Schema<GetAppGitResponse>,
   errors: [
     SourceError,
     SourcePathNotUnicode,
@@ -27595,8 +27625,8 @@ export const getAppRun: API.OperationMethod<
   GetAppRunError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<GetAppRunRequest>,
-  output: __S(2660, __c83, 4) as any as S.Schema<GetAppRunResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<GetAppRunRequest>,
+  output: __S(2692, __c84, 4) as any as S.Schema<GetAppRunResponse>,
   errors: [
     QueryRejected,
     RequestInvalid,
@@ -27641,8 +27671,8 @@ export const getAppSource: API.OperationMethod<
   GetAppSourceError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<GetAppSourceRequest>,
-  output: __S(2722, __c85, 2) as any as S.Schema<GetAppSourceResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<GetAppSourceRequest>,
+  output: __S(2754, __c86, 2) as any as S.Schema<GetAppSourceResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -27679,8 +27709,8 @@ export const getAppSourceDisplay: API.OperationMethod<
   GetAppSourceDisplayError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<GetAppSourceDisplayRequest>,
-  output: __S(2753, __c86, 1) as any as S.Schema<GetAppSourceDisplayResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<GetAppSourceDisplayRequest>,
+  output: __S(2785, __c87, 1) as any as S.Schema<GetAppSourceDisplayResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -27720,8 +27750,8 @@ export const getAppVersionFileDisplay: API.OperationMethod<
   GetAppVersionFileDisplayError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<GetAppVersionFileDisplayRequest>,
-  output: __S(2592, __c81, 0) as any as S.Schema<GetAppVersionFileDisplayResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<GetAppVersionFileDisplayRequest>,
+  output: __S(2624, __c82, 0) as any as S.Schema<GetAppVersionFileDisplayResponse>,
   errors: [
     SourceError,
     SourcePathNotUnicode,
@@ -27776,8 +27806,8 @@ export const getAppWorkspace: API.OperationMethod<
   GetAppWorkspaceError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<GetAppWorkspaceRequest>,
-  output: __S(2850, __c89, 2) as any as S.Schema<GetAppWorkspaceResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<GetAppWorkspaceRequest>,
+  output: __S(2882, __c90, 2) as any as S.Schema<GetAppWorkspaceResponse>,
   errors: [
     SourceError,
     SourcePathNotUnicode,
@@ -27844,8 +27874,8 @@ export const getAppWorkspaceDisplay: API.OperationMethod<
   GetAppWorkspaceDisplayError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<GetAppWorkspaceDisplayRequest>,
-  output: __S(2881, __c90, 1) as any as S.Schema<GetAppWorkspaceDisplayResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<GetAppWorkspaceDisplayRequest>,
+  output: __S(2913, __c91, 1) as any as S.Schema<GetAppWorkspaceDisplayResponse>,
   errors: [
     SourceError,
     SourcePathNotUnicode,
@@ -27891,8 +27921,8 @@ export const getContext: API.OperationMethod<
   GetContextError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<GetContextRequest>,
-  output: __S(2913, __c91, 1) as any as S.Schema<GetContextResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<GetContextRequest>,
+  output: __S(2945, __c92, 1) as any as S.Schema<GetContextResponse>,
   errors: [RequestInvalid, Unauthorized, OrganizationForbidden, AuthenticationUnavailable],
   serviceErrors: ExecutorServiceErrors,
   protocol: ExecutorProtocol,
@@ -27917,7 +27947,7 @@ export const getGroup: API.OperationMethod<
   GetGroupError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<GetGroupRequest>,
+  input: __S(2976, __c93, 0) as any as S.Schema<GetGroupRequest>,
   output: __S(2048, __c64, 0) as any as S.Schema<GetGroupResponse>,
   errors: [
     RequestInvalid,
@@ -27943,8 +27973,8 @@ export const getHealth: API.OperationMethod<
   GetHealthError,
   ExecutorPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<GetHealthRequest>,
-  output: __S(3008, __c94, 0) as any as S.Schema<GetHealthResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<GetHealthRequest>,
+  output: __S(3040, __c95, 0) as any as S.Schema<GetHealthResponse>,
   errors: [RequestInvalid],
   serviceErrors: ExecutorServiceErrors,
   protocol: ExecutorPublicProtocol,
@@ -27966,8 +27996,8 @@ export const getOrganizationAccess: API.OperationMethod<
   GetOrganizationAccessError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<GetOrganizationAccessRequest>,
-  output: __S(3041, __c95, 1) as any as S.Schema<GetOrganizationAccessResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<GetOrganizationAccessRequest>,
+  output: __S(3073, __c96, 1) as any as S.Schema<GetOrganizationAccessResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -27997,7 +28027,7 @@ export const getOrganizationIcon: API.OperationMethod<
   GetOrganizationIconError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<GetOrganizationIconRequest>,
+  input: __S(3104, __c97, 0) as any as S.Schema<GetOrganizationIconRequest>,
   output: __S(864, __c27, 0) as any as S.Schema<GetOrganizationIconResponse>,
   errors: [
     RequestInvalid,
@@ -28029,8 +28059,8 @@ export const getOrganizationInventory: API.OperationMethod<
   GetOrganizationInventoryError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<GetOrganizationInventoryRequest>,
-  output: __S(3123, __c97, 19) as any as S.Schema<GetOrganizationInventoryResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<GetOrganizationInventoryRequest>,
+  output: __S(3155, __c98, 19) as any as S.Schema<GetOrganizationInventoryResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -28075,8 +28105,8 @@ export const getTool: API.OperationMethod<
   GetToolError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<GetToolRequest>,
-  output: __S(3139, __c98, 3) as any as S.Schema<GetToolResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<GetToolRequest>,
+  output: __S(3171, __c99, 3) as any as S.Schema<GetToolResponse>,
   errors: [
     AccountChoiceUnsupported,
     RequestInvalid,
@@ -28125,8 +28155,8 @@ export const getUserAccountRequirement: API.OperationMethod<
   GetUserAccountRequirementError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<GetUserAccountRequirementRequest>,
-  output: __S(2498, __c78, 2) as any as S.Schema<GetUserAccountRequirementResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<GetUserAccountRequirementRequest>,
+  output: __S(2530, __c79, 2) as any as S.Schema<GetUserAccountRequirementResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -28157,8 +28187,8 @@ export const getViewer: API.OperationMethod<
   GetViewerError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<GetViewerRequest>,
-  output: __S(3233, __c101, 1) as any as S.Schema<GetViewerResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<GetViewerRequest>,
+  output: __S(3265, __c102, 1) as any as S.Schema<GetViewerResponse>,
   errors: [RequestInvalid, Unauthorized, Forbidden, AuthenticationUnavailable],
   serviceErrors: ExecutorServiceErrors,
   protocol: ExecutorProtocol,
@@ -28195,7 +28225,7 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<GetWebhookRequest>,
+  input: __S(3296, __c103, 0) as any as S.Schema<GetWebhookRequest>,
   output: __S(1760, __c55, 0) as any as S.Schema<GetWebhookResponse>,
   errors: [
     RequestInvalid,
@@ -28251,8 +28281,8 @@ export const getWorkflow: API.OperationMethod<
   GetWorkflowError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<GetWorkflowRequest>,
-  output: __S(3297, __c103, 1) as any as S.Schema<GetWorkflowResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<GetWorkflowRequest>,
+  output: __S(3329, __c104, 1) as any as S.Schema<GetWorkflowResponse>,
   errors: [
     RequestInvalid,
     AccountChoiceUnsupported,
@@ -28310,8 +28340,8 @@ export const importApp: API.OperationMethod<
   ImportAppError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3329, __c104, 1) as any as S.Schema<ImportAppRequest>,
-  output: __S(3339, __c104, 11) as any as S.Schema<ImportAppResponse>,
+  input: __S(3361, __c105, 1) as any as S.Schema<ImportAppRequest>,
+  output: __S(3371, __c105, 11) as any as S.Schema<ImportAppResponse>,
   errors: [
     SkillDefinitionInvalid,
     SourceError,
@@ -28375,8 +28405,8 @@ export const installApp: API.OperationMethod<
   InstallAppError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<InstallAppRequest>,
-  output: __S(3370, __c105, 10) as any as S.Schema<InstallAppResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<InstallAppRequest>,
+  output: __S(3402, __c106, 10) as any as S.Schema<InstallAppResponse>,
   errors: [
     SkillDefinitionInvalid,
     SourceError,
@@ -28428,8 +28458,8 @@ export const linkAppAccount: API.OperationMethod<
   LinkAppAccountError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<LinkAppAccountRequest>,
-  output: __S(3393, __c106, 1) as any as S.Schema<LinkAppAccountResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<LinkAppAccountRequest>,
+  output: __S(3425, __c107, 1) as any as S.Schema<LinkAppAccountResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -28468,8 +28498,8 @@ export const linkUserAccount: API.OperationMethod<
   LinkUserAccountError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<LinkUserAccountRequest>,
-  output: __S(3457, __c108, 1) as any as S.Schema<LinkUserAccountResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<LinkUserAccountRequest>,
+  output: __S(3489, __c109, 1) as any as S.Schema<LinkUserAccountResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -28507,8 +28537,8 @@ export const listAppAccounts: API.OperationMethod<
   ListAppAccountsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<ListAppAccountsRequest>,
-  output: __S(3491, __c109, 3) as any as S.Schema<ListAppAccountsResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<ListAppAccountsRequest>,
+  output: __S(3523, __c110, 3) as any as S.Schema<ListAppAccountsResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -28560,8 +28590,8 @@ export const listAppCommits: API.OperationMethod<
   ListAppCommitsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<ListAppCommitsRequest>,
-  output: __S(3523, __c110, 3) as any as S.Schema<ListAppCommitsResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<ListAppCommitsRequest>,
+  output: __S(3555, __c111, 3) as any as S.Schema<ListAppCommitsResponse>,
   errors: [
     SourceError,
     SourcePathNotUnicode,
@@ -28628,8 +28658,8 @@ export const listAppPublications: API.OperationMethod<
   ListAppPublicationsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<ListAppPublicationsRequest>,
-  output: __S(3585, __c112, 1) as any as S.Schema<ListAppPublicationsResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<ListAppPublicationsRequest>,
+  output: __S(3617, __c113, 1) as any as S.Schema<ListAppPublicationsResponse>,
   errors: [
     SourceError,
     SourcePathNotUnicode,
@@ -28689,8 +28719,8 @@ export const listAppRuns: API.OperationMethod<
   ListAppRunsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<ListAppRunsRequest>,
-  output: __S(3655, __c114, 7) as any as S.Schema<ListAppRunsResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<ListAppRunsRequest>,
+  output: __S(3687, __c115, 7) as any as S.Schema<ListAppRunsResponse>,
   errors: [
     QueryRejected,
     RequestInvalid,
@@ -28750,8 +28780,8 @@ export const listApps: API.OperationMethod<
   ListAppsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<ListAppsRequest>,
-  output: __S(3692, __c115, 12) as any as S.Schema<ListAppsResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<ListAppsRequest>,
+  output: __S(3724, __c116, 12) as any as S.Schema<ListAppsResponse>,
   errors: [
     SourceError,
     SourcePathNotUnicode,
@@ -28800,8 +28830,8 @@ export const listAppVersions: API.OperationMethod<
   ListAppVersionsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<ListAppVersionsRequest>,
-  output: __S(3715, __c116, 3) as any as S.Schema<ListAppVersionsResponse>,
+  input: __S(3744, __c117, 0) as any as S.Schema<ListAppVersionsRequest>,
+  output: __S(3747, __c117, 3) as any as S.Schema<ListAppVersionsResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -28830,8 +28860,8 @@ export const listCatalog: API.OperationMethod<
   ListCatalogError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<ListCatalogRequest>,
-  output: __S(3745, __c117, 1) as any as S.Schema<ListCatalogResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<ListCatalogRequest>,
+  output: __S(3777, __c118, 1) as any as S.Schema<ListCatalogResponse>,
   errors: [RequestInvalid, Unauthorized, Forbidden, AuthenticationUnavailable],
   serviceErrors: ExecutorServiceErrors,
   protocol: ExecutorProtocol,
@@ -28856,8 +28886,8 @@ export const listGroups: API.OperationMethod<
   ListGroupsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<ListGroupsRequest>,
-  output: __S(3812, __c119, 4) as any as S.Schema<ListGroupsResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<ListGroupsRequest>,
+  output: __S(3844, __c120, 4) as any as S.Schema<ListGroupsResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -28888,8 +28918,8 @@ export const listMcpConnections: API.OperationMethod<
   ListMcpConnectionsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<ListMcpConnectionsRequest>,
-  output: __S(3847, __c120, 7) as any as S.Schema<ListMcpConnectionsResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<ListMcpConnectionsRequest>,
+  output: __S(3879, __c121, 7) as any as S.Schema<ListMcpConnectionsResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -28925,8 +28955,8 @@ export const listOauthClients: API.OperationMethod<
   ListOauthClientsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<ListOauthClientsRequest>,
-  output: __S(3880, __c121, 8) as any as S.Schema<ListOauthClientsResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<ListOauthClientsRequest>,
+  output: __S(3912, __c122, 8) as any as S.Schema<ListOauthClientsResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -28982,8 +29012,8 @@ export const listPublishedApps: API.OperationMethod<
   ListPublishedAppsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<ListPublishedAppsRequest>,
-  output: __S(3585, __c112, 1) as any as S.Schema<ListPublishedAppsResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<ListPublishedAppsRequest>,
+  output: __S(3617, __c113, 1) as any as S.Schema<ListPublishedAppsResponse>,
   errors: [
     SourceError,
     SourcePathNotUnicode,
@@ -29046,8 +29076,8 @@ export const listSchedules: API.OperationMethod<
   ListSchedulesError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<ListSchedulesRequest>,
-  output: __S(3971, __c124, 3) as any as S.Schema<ListSchedulesResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<ListSchedulesRequest>,
+  output: __S(4003, __c125, 3) as any as S.Schema<ListSchedulesResponse>,
   errors: [
     RequestInvalid,
     ScheduleInvalid,
@@ -29106,8 +29136,8 @@ export const listSkills: API.OperationMethod<
   ListSkillsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<ListSkillsRequest>,
-  output: __S(4003, __c125, 3) as any as S.Schema<ListSkillsResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<ListSkillsRequest>,
+  output: __S(4035, __c126, 3) as any as S.Schema<ListSkillsResponse>,
   errors: [
     RequestInvalid,
     SkillDefinitionInvalid,
@@ -29153,8 +29183,8 @@ export const listToolCalls: API.OperationMethod<
   ListToolCallsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<ListToolCallsRequest>,
-  output: __S(4084, __c127, 20) as any as S.Schema<ListToolCallsResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<ListToolCallsRequest>,
+  output: __S(4116, __c128, 20) as any as S.Schema<ListToolCallsResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -29199,8 +29229,8 @@ export const listTools: API.OperationMethod<
   ListToolsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<ListToolsRequest>,
-  output: __S(4135, __c129, 7) as any as S.Schema<ListToolsResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<ListToolsRequest>,
+  output: __S(4167, __c130, 7) as any as S.Schema<ListToolsResponse>,
   errors: [
     AccountChoiceUnsupported,
     RequestInvalid,
@@ -29248,8 +29278,8 @@ export const listUserAccounts: API.OperationMethod<
   ListUserAccountsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<ListUserAccountsRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<ListUserAccountsResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<ListUserAccountsRequest>,
+  output: __S(4227, __c132, 3) as any as S.Schema<ListUserAccountsResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -29296,8 +29326,8 @@ export const listWebhooks: API.OperationMethod<
   ListWebhooksError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<ListWebhooksRequest>,
-  output: __S(4226, __c132, 2) as any as S.Schema<ListWebhooksResponse>,
+  input: __S(4256, __c133, 0) as any as S.Schema<ListWebhooksRequest>,
+  output: __S(4258, __c133, 2) as any as S.Schema<ListWebhooksResponse>,
   errors: [
     RequestInvalid,
     AccountChoiceUnsupported,
@@ -29352,8 +29382,8 @@ export const listWorkflows: API.OperationMethod<
   ListWorkflowsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<ListWorkflowsRequest>,
-  output: __S(4290, __c134, 2) as any as S.Schema<ListWorkflowsResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<ListWorkflowsRequest>,
+  output: __S(4322, __c135, 2) as any as S.Schema<ListWorkflowsResponse>,
   errors: [
     RequestInvalid,
     AccountChoiceUnsupported,
@@ -29393,8 +29423,8 @@ export const mcpConnectionsAgents: API.OperationMethod<
   McpConnectionsAgentsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<McpConnectionsAgentsRequest>,
-  output: __S(4323, __c135, 3) as any as S.Schema<McpConnectionsAgentsResponse>,
+  input: __S(4352, __c136, 0) as any as S.Schema<McpConnectionsAgentsRequest>,
+  output: __S(4355, __c136, 3) as any as S.Schema<McpConnectionsAgentsResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -29423,7 +29453,7 @@ export const mcpConnectionsRevokeAgent: API.OperationMethod<
   McpConnectionsRevokeAgentError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<McpConnectionsRevokeAgentRequest>,
+  input: __S(4384, __c137, 0) as any as S.Schema<McpConnectionsRevokeAgentRequest>,
   output: __S(864, __c27, 0) as any as S.Schema<McpConnectionsRevokeAgentResponse>,
   errors: [
     RequestInvalid,
@@ -29466,7 +29496,7 @@ export const mutateAppData: API.OperationMethod<
   MutateAppDataError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<MutateAppDataRequest>,
+  input: __S(4416, __c138, 0) as any as S.Schema<MutateAppDataRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<MutateAppDataResponse>,
   errors: [
     AccountChoiceUnsupported,
@@ -29516,8 +29546,8 @@ export const oauthCallbackResolve: API.OperationMethod<
   OauthCallbackResolveError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<OauthCallbackResolveRequest>,
-  output: __S(4417, __c138, 1) as any as S.Schema<OauthCallbackResolveResponse>,
+  input: __S(4448, __c139, 0) as any as S.Schema<OauthCallbackResolveRequest>,
+  output: __S(4449, __c139, 1) as any as S.Schema<OauthCallbackResolveResponse>,
   errors: [
     OAuthCompletionFailed,
     RequestInvalid,
@@ -29573,8 +29603,8 @@ export const publishApp: API.OperationMethod<
   PublishAppError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<PublishAppRequest>,
-  output: __S(3616, __c113, 0) as any as S.Schema<PublishAppResponse>,
+  input: __S(4480, __c140, 0) as any as S.Schema<PublishAppRequest>,
+  output: __S(3648, __c114, 0) as any as S.Schema<PublishAppResponse>,
   errors: [
     SourceError,
     SourcePathNotUnicode,
@@ -29637,8 +29667,8 @@ export const readSkill: API.OperationMethod<
   ReadSkillError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<ReadSkillRequest>,
-  output: __S(4481, __c140, 1) as any as S.Schema<ReadSkillResponse>,
+  input: __S(4512, __c141, 0) as any as S.Schema<ReadSkillRequest>,
+  output: __S(4513, __c141, 1) as any as S.Schema<ReadSkillResponse>,
   errors: [
     RequestInvalid,
     SkillDefinitionInvalid,
@@ -29697,8 +29727,8 @@ export const readWebhookSetup: API.OperationMethod<
   ReadWebhookSetupError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<ReadWebhookSetupRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<ReadWebhookSetupResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<ReadWebhookSetupRequest>,
+  output: __S(4545, __c142, 1) as any as S.Schema<ReadWebhookSetupResponse>,
   errors: [
     RequestInvalid,
     AccountChoiceUnsupported,
@@ -29750,8 +29780,8 @@ export const registerOauthClient: API.OperationMethod<
   RegisterOauthClientError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<RegisterOauthClientRequest>,
-  output: __S(4546, __c142, 2) as any as S.Schema<RegisterOauthClientResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<RegisterOauthClientRequest>,
+  output: __S(4578, __c143, 2) as any as S.Schema<RegisterOauthClientResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -29790,8 +29820,8 @@ export const removeGroup: API.OperationMethod<
   RemoveGroupError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4577, __c143, 1) as any as S.Schema<RemoveGroupRequest>,
-  output: __S(4576, __c143, 0) as any as S.Schema<RemoveGroupResponse>,
+  input: __S(4609, __c144, 1) as any as S.Schema<RemoveGroupRequest>,
+  output: __S(4608, __c144, 0) as any as S.Schema<RemoveGroupResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -29831,8 +29861,8 @@ export const removeOauthClient: API.OperationMethod<
   RemoveOauthClientError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<RemoveOauthClientRequest>,
-  output: __S(4609, __c144, 1) as any as S.Schema<RemoveOauthClientResponse>,
+  input: __S(4640, __c145, 0) as any as S.Schema<RemoveOauthClientRequest>,
+  output: __S(4641, __c145, 1) as any as S.Schema<RemoveOauthClientResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -29884,8 +29914,8 @@ export const removeSchedule: API.OperationMethod<
   RemoveScheduleError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<RemoveScheduleRequest>,
-  output: __S(4641, __c145, 1) as any as S.Schema<RemoveScheduleResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<RemoveScheduleRequest>,
+  output: __S(4673, __c146, 1) as any as S.Schema<RemoveScheduleResponse>,
   errors: [
     RequestInvalid,
     ScheduleInvalid,
@@ -29944,7 +29974,7 @@ export const removeWebhook: API.OperationMethod<
   RemoveWebhookError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<RemoveWebhookRequest>,
+  input: __S(4704, __c147, 0) as any as S.Schema<RemoveWebhookRequest>,
   output: __S(1760, __c55, 0) as any as S.Schema<RemoveWebhookResponse>,
   errors: [
     RequestInvalid,
@@ -30003,7 +30033,7 @@ export const removeWebhookSetup: API.OperationMethod<
   RemoveWebhookSetupError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<RemoveWebhookSetupRequest>,
+  input: __S(4736, __c148, 0) as any as S.Schema<RemoveWebhookSetupRequest>,
   output: __S(1760, __c55, 0) as any as S.Schema<RemoveWebhookSetupResponse>,
   errors: [
     RequestInvalid,
@@ -30052,8 +30082,8 @@ export const renameApp: API.OperationMethod<
   RenameAppError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<RenameAppRequest>,
-  output: __S(4746, __c148, 10) as any as S.Schema<RenameAppResponse>,
+  input: __S(4768, __c149, 0) as any as S.Schema<RenameAppRequest>,
+  output: __S(4778, __c149, 10) as any as S.Schema<RenameAppResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -30091,8 +30121,8 @@ export const resourceAccessApp: API.OperationMethod<
   ResourceAccessAppError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<ResourceAccessAppRequest>,
-  output: __S(4769, __c149, 1) as any as S.Schema<ResourceAccessAppResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<ResourceAccessAppRequest>,
+  output: __S(4801, __c150, 1) as any as S.Schema<ResourceAccessAppResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -30132,8 +30162,8 @@ export const resourceAccessDirectory: API.OperationMethod<
   ResourceAccessDirectoryError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<ResourceAccessDirectoryRequest>,
-  output: __S(4821, __c150, 21) as any as S.Schema<ResourceAccessDirectoryResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<ResourceAccessDirectoryRequest>,
+  output: __S(4853, __c151, 21) as any as S.Schema<ResourceAccessDirectoryResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -30173,8 +30203,8 @@ export const resourceAccessShareApp: API.OperationMethod<
   ResourceAccessShareAppError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<ResourceAccessShareAppRequest>,
-  output: __S(4833, __c151, 1) as any as S.Schema<ResourceAccessShareAppResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<ResourceAccessShareAppRequest>,
+  output: __S(4865, __c152, 1) as any as S.Schema<ResourceAccessShareAppResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -30208,7 +30238,7 @@ export const revokeContext: API.OperationMethod<
   RevokeContextError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<RevokeContextRequest>,
+  input: __S(4896, __c153, 0) as any as S.Schema<RevokeContextRequest>,
   output: __S(864, __c27, 0) as any as S.Schema<RevokeContextResponse>,
   errors: [RequestInvalid, Unauthorized, OrganizationForbidden, AuthenticationUnavailable],
   serviceErrors: ExecutorServiceErrors,
@@ -30232,7 +30262,7 @@ export const revokeMcpConnection: API.OperationMethod<
   RevokeMcpConnectionError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<RevokeMcpConnectionRequest>,
+  input: __S(4928, __c154, 0) as any as S.Schema<RevokeMcpConnectionRequest>,
   output: __S(864, __c27, 0) as any as S.Schema<RevokeMcpConnectionResponse>,
   errors: [
     RequestInvalid,
@@ -30286,8 +30316,8 @@ export const runTool: API.OperationMethod<
   RunToolError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<RunToolRequest>,
-  output: __S(4929, __c154, 1) as any as S.Schema<RunToolResponse>,
+  input: __S(4960, __c155, 0) as any as S.Schema<RunToolRequest>,
+  output: __S(4961, __c155, 1) as any as S.Schema<RunToolResponse>,
   errors: [
     AccountChoiceUnsupported,
     RequestInvalid,
@@ -30354,8 +30384,8 @@ export const schedulesAnswer: API.OperationMethod<
   SchedulesAnswerError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<SchedulesAnswerRequest>,
-  output: __S(3008, __c94, 0) as any as S.Schema<SchedulesAnswerResponse>,
+  input: __S(4992, __c156, 0) as any as S.Schema<SchedulesAnswerRequest>,
+  output: __S(3040, __c95, 0) as any as S.Schema<SchedulesAnswerResponse>,
   errors: [
     RequestInvalid,
     ScheduleInvalid,
@@ -30415,8 +30445,8 @@ export const schedulesApproval: API.OperationMethod<
   SchedulesApprovalError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<SchedulesApprovalRequest>,
-  output: __S(4993, __c156, 1) as any as S.Schema<SchedulesApprovalResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<SchedulesApprovalRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<SchedulesApprovalResponse>,
   errors: [
     RequestInvalid,
     ScheduleInvalid,
@@ -30476,8 +30506,8 @@ export const schedulesConfigure: API.OperationMethod<
   SchedulesConfigureError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<SchedulesConfigureRequest>,
-  output: __S(5025, __c157, 1) as any as S.Schema<SchedulesConfigureResponse>,
+  input: __S(5056, __c158, 0) as any as S.Schema<SchedulesConfigureRequest>,
+  output: __S(5057, __c158, 1) as any as S.Schema<SchedulesConfigureResponse>,
   errors: [
     RequestInvalid,
     ScheduleInvalid,
@@ -30537,8 +30567,8 @@ export const schedulesDefinitions: API.OperationMethod<
   SchedulesDefinitionsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<SchedulesDefinitionsRequest>,
-  output: __S(5060, __c158, 4) as any as S.Schema<SchedulesDefinitionsResponse>,
+  input: __S(5088, __c159, 0) as any as S.Schema<SchedulesDefinitionsRequest>,
+  output: __S(5092, __c159, 4) as any as S.Schema<SchedulesDefinitionsResponse>,
   errors: [
     RequestInvalid,
     ScheduleInvalid,
@@ -30598,8 +30628,8 @@ export const schedulesRunNow: API.OperationMethod<
   SchedulesRunNowError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<SchedulesRunNowRequest>,
-  output: __S(5089, __c159, 1) as any as S.Schema<SchedulesRunNowResponse>,
+  input: __S(5120, __c160, 0) as any as S.Schema<SchedulesRunNowRequest>,
+  output: __S(5121, __c160, 1) as any as S.Schema<SchedulesRunNowResponse>,
   errors: [
     RequestInvalid,
     ScheduleInvalid,
@@ -30660,8 +30690,8 @@ export const schedulesRuns: API.OperationMethod<
   SchedulesRunsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<SchedulesRunsRequest>,
-  output: __S(5123, __c160, 3) as any as S.Schema<SchedulesRunsResponse>,
+  input: __S(5152, __c161, 0) as any as S.Schema<SchedulesRunsRequest>,
+  output: __S(5155, __c161, 3) as any as S.Schema<SchedulesRunsResponse>,
   errors: [
     RequestInvalid,
     ScheduleInvalid,
@@ -30707,8 +30737,8 @@ export const searchCatalog: API.OperationMethod<
   SearchCatalogError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<SearchCatalogRequest>,
-  output: __S(5153, __c161, 1) as any as S.Schema<SearchCatalogResponse>,
+  input: __S(5184, __c162, 0) as any as S.Schema<SearchCatalogRequest>,
+  output: __S(5185, __c162, 1) as any as S.Schema<SearchCatalogResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -30739,8 +30769,8 @@ export const searchFramework: API.OperationMethod<
   SearchFrameworkError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<SearchFrameworkRequest>,
-  output: __S(5187, __c162, 3) as any as S.Schema<SearchFrameworkResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<SearchFrameworkRequest>,
+  output: __S(5219, __c163, 3) as any as S.Schema<SearchFrameworkResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -30784,8 +30814,8 @@ export const skillsBundle: API.OperationMethod<
   SkillsBundleError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<SkillsBundleRequest>,
-  output: __S(5219, __c163, 3) as any as S.Schema<SkillsBundleResponse>,
+  input: __S(5248, __c164, 0) as any as S.Schema<SkillsBundleRequest>,
+  output: __S(5251, __c164, 3) as any as S.Schema<SkillsBundleResponse>,
   errors: [
     RequestInvalid,
     SkillDefinitionInvalid,
@@ -30840,8 +30870,8 @@ export const startWorkflow: API.OperationMethod<
   StartWorkflowError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<StartWorkflowRequest>,
-  output: __S(5249, __c164, 1) as any as S.Schema<StartWorkflowResponse>,
+  input: __S(5280, __c165, 0) as any as S.Schema<StartWorkflowRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<StartWorkflowResponse>,
   errors: [
     RequestInvalid,
     AccountChoiceUnsupported,
@@ -30894,7 +30924,7 @@ export const submitAccount: API.OperationMethod<
   SubmitAccountError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<SubmitAccountRequest>,
+  input: __S(5312, __c166, 0) as any as S.Schema<SubmitAccountRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<SubmitAccountResponse>,
   errors: [
     RequestInvalid,
@@ -30939,8 +30969,8 @@ export const submitFeedback: API.OperationMethod<
   SubmitFeedbackError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<SubmitFeedbackRequest>,
-  output: __S(3008, __c94, 0) as any as S.Schema<SubmitFeedbackResponse>,
+  input: __S(5344, __c167, 0) as any as S.Schema<SubmitFeedbackRequest>,
+  output: __S(3040, __c95, 0) as any as S.Schema<SubmitFeedbackResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -30983,7 +31013,7 @@ export const subscribeAppData: API.OperationMethod<
   SubscribeAppDataError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<SubscribeAppDataRequest>,
+  input: __S(5376, __c168, 0) as any as S.Schema<SubscribeAppDataRequest>,
   output: __S(864, __c27, 0) as any as S.Schema<SubscribeAppDataResponse>,
   errors: [
     AccountChoiceUnsupported,
@@ -31037,8 +31067,8 @@ export const terminateWorkflow: API.OperationMethod<
   TerminateWorkflowError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<TerminateWorkflowRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TerminateWorkflowResponse>,
+  input: __S(5408, __c169, 0) as any as S.Schema<TerminateWorkflowRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TerminateWorkflowResponse>,
   errors: [
     RequestInvalid,
     AccountChoiceUnsupported,
@@ -31081,8 +31111,8 @@ export const toolCallsFilters: API.OperationMethod<
   ToolCallsFiltersError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<ToolCallsFiltersRequest>,
-  output: __S(5425, __c169, 17) as any as S.Schema<ToolCallsFiltersResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<ToolCallsFiltersRequest>,
+  output: __S(5457, __c170, 17) as any as S.Schema<ToolCallsFiltersResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -31130,8 +31160,8 @@ export const toolsAnswer: API.OperationMethod<
   ToolsAnswerError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<ToolsAnswerRequest>,
-  output: __S(5441, __c170, 1) as any as S.Schema<ToolsAnswerResponse>,
+  input: __S(5472, __c171, 0) as any as S.Schema<ToolsAnswerRequest>,
+  output: __S(5473, __c171, 1) as any as S.Schema<ToolsAnswerResponse>,
   errors: [
     AccountChoiceUnsupported,
     RequestInvalid,
@@ -31194,8 +31224,8 @@ export const toolsApproval: API.OperationMethod<
   ToolsApprovalError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<ToolsApprovalRequest>,
-  output: __S(5473, __c171, 1) as any as S.Schema<ToolsApprovalResponse>,
+  input: __S(5504, __c172, 0) as any as S.Schema<ToolsApprovalRequest>,
+  output: __S(5505, __c172, 1) as any as S.Schema<ToolsApprovalResponse>,
   errors: [
     AccountChoiceUnsupported,
     RequestInvalid,
@@ -31264,7 +31294,7 @@ export const toolsCall: API.OperationMethod<
   ToolsCallError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<ToolsCallRequest>,
+  input: __S(5536, __c173, 0) as any as S.Schema<ToolsCallRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<ToolsCallResponse>,
   errors: [
     AccountChoiceUnsupported,
@@ -31331,8 +31361,8 @@ export const toolsIndex: API.OperationMethod<
   ToolsIndexError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<ToolsIndexRequest>,
-  output: __S(5543, __c173, 7) as any as S.Schema<ToolsIndexResponse>,
+  input: __S(5568, __c174, 0) as any as S.Schema<ToolsIndexRequest>,
+  output: __S(5575, __c174, 7) as any as S.Schema<ToolsIndexResponse>,
   errors: [
     AccountChoiceUnsupported,
     RequestInvalid,
@@ -31380,8 +31410,8 @@ export const unlinkAppAccount: API.OperationMethod<
   UnlinkAppAccountError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<UnlinkAppAccountRequest>,
-  output: __S(5600, __c175, 0) as any as S.Schema<UnlinkAppAccountResponse>,
+  input: __S(5600, __c175, 0) as any as S.Schema<UnlinkAppAccountRequest>,
+  output: __S(5632, __c176, 0) as any as S.Schema<UnlinkAppAccountResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -31418,8 +31448,8 @@ export const unlinkUserAccount: API.OperationMethod<
   UnlinkUserAccountError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<UnlinkUserAccountRequest>,
-  output: __S(5600, __c175, 0) as any as S.Schema<UnlinkUserAccountResponse>,
+  input: __S(5664, __c177, 0) as any as S.Schema<UnlinkUserAccountRequest>,
+  output: __S(5632, __c176, 0) as any as S.Schema<UnlinkUserAccountResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -31471,8 +31501,8 @@ export const unpublishApp: API.OperationMethod<
   UnpublishAppError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<UnpublishAppRequest>,
-  output: __S(5665, __c177, 1) as any as S.Schema<UnpublishAppResponse>,
+  input: __S(5696, __c178, 0) as any as S.Schema<UnpublishAppRequest>,
+  output: __S(5697, __c178, 1) as any as S.Schema<UnpublishAppResponse>,
   errors: [
     SourceError,
     SourcePathNotUnicode,
@@ -31521,7 +31551,7 @@ export const updateAccount: API.OperationMethod<
   UpdateAccountError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<UpdateAccountRequest>,
+  input: __S(5728, __c179, 0) as any as S.Schema<UpdateAccountRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<UpdateAccountResponse>,
   errors: [
     RequestInvalid,
@@ -31555,7 +31585,7 @@ export const updateGroup: API.OperationMethod<
   UpdateGroupError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<UpdateGroupRequest>,
+  input: __S(5760, __c180, 0) as any as S.Schema<UpdateGroupRequest>,
   output: __S(2048, __c64, 0) as any as S.Schema<UpdateGroupResponse>,
   errors: [
     RequestInvalid,
@@ -31594,8 +31624,8 @@ export const updateMcpConnection: API.OperationMethod<
   UpdateMcpConnectionError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5763, __c180, 3) as any as S.Schema<UpdateMcpConnectionRequest>,
-  output: __S(5768, __c180, 8) as any as S.Schema<UpdateMcpConnectionResponse>,
+  input: __S(5795, __c181, 3) as any as S.Schema<UpdateMcpConnectionRequest>,
+  output: __S(5800, __c181, 8) as any as S.Schema<UpdateMcpConnectionResponse>,
   errors: [
     ConnectionAccessInvalid,
     RequestInvalid,
@@ -31639,8 +31669,8 @@ export const updateOauthClient: API.OperationMethod<
   UpdateOauthClientError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<UpdateOauthClientRequest>,
-  output: __S(5794, __c181, 2) as any as S.Schema<UpdateOauthClientResponse>,
+  input: __S(5824, __c182, 0) as any as S.Schema<UpdateOauthClientRequest>,
+  output: __S(5826, __c182, 2) as any as S.Schema<UpdateOauthClientResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -31692,8 +31722,8 @@ export const updateSchedule: API.OperationMethod<
   UpdateScheduleError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<UpdateScheduleRequest>,
-  output: __S(5825, __c182, 1) as any as S.Schema<UpdateScheduleResponse>,
+  input: __S(5856, __c183, 0) as any as S.Schema<UpdateScheduleRequest>,
+  output: __S(5857, __c183, 1) as any as S.Schema<UpdateScheduleResponse>,
   errors: [
     RequestInvalid,
     ScheduleInvalid,
@@ -31739,8 +31769,8 @@ export const uploadOrganizationIcon: API.OperationMethod<
   UploadOrganizationIconError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<UploadOrganizationIconRequest>,
-  output: __S(5857, __c183, 1) as any as S.Schema<UploadOrganizationIconResponse>,
+  input: __S(5888, __c184, 0) as any as S.Schema<UploadOrganizationIconRequest>,
+  output: __S(5889, __c184, 1) as any as S.Schema<UploadOrganizationIconResponse>,
   errors: [
     OrganizationIconInvalid,
     RequestInvalid,
@@ -31785,8 +31815,8 @@ export const webhooksConfigureSource: API.OperationMethod<
   WebhooksConfigureSourceError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<WebhooksConfigureSourceRequest>,
-  output: __S(5889, __c184, 1) as any as S.Schema<WebhooksConfigureSourceResponse>,
+  input: __S(5920, __c185, 0) as any as S.Schema<WebhooksConfigureSourceRequest>,
+  output: __S(5921, __c185, 1) as any as S.Schema<WebhooksConfigureSourceResponse>,
   errors: [
     RequestInvalid,
     AccountChoiceUnsupported,
@@ -31844,7 +31874,7 @@ export const webhooksConfirmRemoval: API.OperationMethod<
   WebhooksConfirmRemovalError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<WebhooksConfirmRemovalRequest>,
+  input: __S(5952, __c186, 0) as any as S.Schema<WebhooksConfirmRemovalRequest>,
   output: __S(1760, __c55, 0) as any as S.Schema<WebhooksConfirmRemovalResponse>,
   errors: [
     RequestInvalid,
@@ -31903,8 +31933,8 @@ export const webhooksDefinitions: API.OperationMethod<
   WebhooksDefinitionsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<WebhooksDefinitionsRequest>,
-  output: __S(5956, __c186, 4) as any as S.Schema<WebhooksDefinitionsResponse>,
+  input: __S(5984, __c187, 0) as any as S.Schema<WebhooksDefinitionsRequest>,
+  output: __S(5988, __c187, 4) as any as S.Schema<WebhooksDefinitionsResponse>,
   errors: [
     RequestInvalid,
     AccountChoiceUnsupported,
@@ -31962,7 +31992,7 @@ export const webhookSetupConfirmRemoval: API.OperationMethod<
   WebhookSetupConfirmRemovalError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<WebhookSetupConfirmRemovalRequest>,
+  input: __S(6016, __c188, 0) as any as S.Schema<WebhookSetupConfirmRemovalRequest>,
   output: __S(1760, __c55, 0) as any as S.Schema<WebhookSetupConfirmRemovalResponse>,
   errors: [
     RequestInvalid,
@@ -32021,7 +32051,7 @@ export const webhooksReconcile: API.OperationMethod<
   WebhooksReconcileError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<WebhooksReconcileRequest>,
+  input: __S(6048, __c189, 0) as any as S.Schema<WebhooksReconcileRequest>,
   output: __S(1760, __c55, 0) as any as S.Schema<WebhooksReconcileResponse>,
   errors: [
     RequestInvalid,
@@ -32080,8 +32110,8 @@ export const webhooksSavedDeliveries: API.OperationMethod<
   WebhooksSavedDeliveriesError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<WebhooksSavedDeliveriesRequest>,
-  output: __S(6051, __c189, 3) as any as S.Schema<WebhooksSavedDeliveriesResponse>,
+  input: __S(6080, __c190, 0) as any as S.Schema<WebhooksSavedDeliveriesRequest>,
+  output: __S(6083, __c190, 3) as any as S.Schema<WebhooksSavedDeliveriesResponse>,
   errors: [
     RequestInvalid,
     AccountChoiceUnsupported,
@@ -32139,8 +32169,8 @@ export const webhooksSetupLink: API.OperationMethod<
   WebhooksSetupLinkError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<WebhooksSetupLinkRequest>,
-  output: __S(6081, __c190, 1) as any as S.Schema<WebhooksSetupLinkResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<WebhooksSetupLinkRequest>,
+  output: __S(6113, __c191, 1) as any as S.Schema<WebhooksSetupLinkResponse>,
   errors: [
     RequestInvalid,
     AccountChoiceUnsupported,
@@ -32198,8 +32228,8 @@ export const webhooksSources: API.OperationMethod<
   WebhooksSourcesError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<WebhooksSourcesRequest>,
-  output: __S(6115, __c191, 3) as any as S.Schema<WebhooksSourcesResponse>,
+  input: __S(6144, __c192, 0) as any as S.Schema<WebhooksSourcesRequest>,
+  output: __S(6147, __c192, 3) as any as S.Schema<WebhooksSourcesResponse>,
   errors: [
     RequestInvalid,
     AccountChoiceUnsupported,
@@ -32256,8 +32286,8 @@ export const workflowsDefinitions: API.OperationMethod<
   WorkflowsDefinitionsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<WorkflowsDefinitionsRequest>,
-  output: __S(6147, __c192, 3) as any as S.Schema<WorkflowsDefinitionsResponse>,
+  input: __S(6176, __c193, 0) as any as S.Schema<WorkflowsDefinitionsRequest>,
+  output: __S(6179, __c193, 3) as any as S.Schema<WorkflowsDefinitionsResponse>,
   errors: [
     RequestInvalid,
     AccountChoiceUnsupported,
@@ -32639,6 +32669,7 @@ function __c14(j: number): any {
           requirements: __S(457, __c14, 9),
           accounts: S.optional(__S(548, __c17, 4)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
           warnings: S.optional(__S(577, __c18, 1)),
         }),
@@ -33619,6 +33650,7 @@ function __c45(j: number): any {
           requirements: __S(1449, __c45, 9),
           accounts: S.optional(__S(548, __c17, 4)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "AppsSetAutomaticUpdatesResponse" });
@@ -34045,6 +34077,7 @@ function __c59(j: number): any {
           requirements: __S(1897, __c59, 9),
           accounts: S.optional(__S(548, __c17, 4)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "CopyAppResponse" });
@@ -34167,6 +34200,7 @@ function __c61(j: number): any {
           requirements: __S(1961, __c61, 9),
           accounts: S.optional(__S(548, __c17, 4)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "CreateAppResponse" });
@@ -34297,12 +34331,6 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          app: S.String,
-        }),
-      ).annotate({ identifier: "CopyAppRequestFromCase0" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           organization: S.String.pipe(T.Label()),
           app: S.String.pipe(T.Label()),
         }).pipe(
@@ -34313,6 +34341,13 @@ function __c67(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteAppRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          app: S.String,
+          deleting: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DeleteAppResponse" });
   }
 }
 function __c68(j: number): any {
@@ -34416,6 +34451,7 @@ function __c68(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
+          format: S.optional(__S(2240, __c70, 0)),
           id: S.String,
           slug: S.String,
           code: S.String,
@@ -34428,6 +34464,7 @@ function __c68(j: number): any {
           requirements: __S(2185, __c68, 9),
           accounts: S.optional(__S(2190, __c68, 14)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "DeployAppResponseApp" });
@@ -34501,6 +34538,17 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String,
+          summary: S.String,
+        }),
+      ).annotate({ identifier: "DeployAppResponseAppFormat" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           organization: S.String.pipe(T.Label()),
           name: S.String,
           files: __S(1984, __c62, 0),
@@ -34522,23 +34570,23 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "DeployNewAppResponseRequirementsDatabaseValueFieldsValue" });
     case 2:
-      return S.Record(S.String, __S(2241, __c70, 1));
+      return S.Record(S.String, __S(2273, __c71, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          fields: __S(2242, __c70, 2),
+          fields: __S(2274, __c71, 2),
           indexes: __S(515, __c16, 3),
         }),
       ).annotate({ identifier: "DeployNewAppResponseRequirementsDatabaseValue" });
     case 4:
-      return S.Record(S.String, __S(2243, __c70, 3));
+      return S.Record(S.String, __S(2275, __c71, 3));
     case 5:
       return S.Record(S.String, S.Unknown);
     case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          auth: __S(2245, __c70, 5),
+          auth: __S(2277, __c71, 5),
           hosts: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({ identifier: "DeployNewAppResponseRequirementsAccountsValueDefinition" });
@@ -34547,20 +34595,20 @@ function __c70(j: number): any {
         S.Struct({
           scope: S.optional(S.String),
           provider: S.String,
-          definition: __S(2246, __c70, 6),
+          definition: __S(2278, __c71, 6),
           cardinality: S.String,
           health: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DeployNewAppResponseRequirementsAccountsValue" });
     case 8:
-      return S.Record(S.String, __S(2247, __c70, 7));
+      return S.Record(S.String, __S(2279, __c71, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           capabilities: S.optional(__S(513, __c16, 1)),
-          database: S.optional(__S(2244, __c70, 4)),
+          database: S.optional(__S(2276, __c71, 4)),
           sql: S.optional(S.Boolean),
-          accounts: __S(2248, __c70, 8),
+          accounts: __S(2280, __c71, 8),
           events: S.optional(__S(517, __c16, 5)),
           icons: S.optional(__S(481, __c15, 1)),
         }),
@@ -34575,6 +34623,7 @@ function __c70(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
+          format: S.optional(__S(2240, __c70, 0)),
           id: S.String,
           slug: S.String,
           code: S.String,
@@ -34584,21 +34633,22 @@ function __c70(j: number): any {
           activeVersion: S.optional(S.String),
           activeDeployment: S.optional(S.String),
           copiedFrom: S.NullOr(__S(512, __c16, 0)),
-          requirements: __S(2249, __c70, 9),
+          requirements: __S(2281, __c71, 9),
           accounts: S.optional(__S(548, __c17, 4)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
           address: S.optional(__S(2208, __c69, 0)),
           publicPaths: S.optional(__S(320, __c10, 0)),
           settings: S.optional(__S(2210, __c69, 2)),
           warnings: S.optional(__S(577, __c18, 1)),
           accountChanges: S.optional(__S(2211, __c69, 3)),
-          accountHooks: S.optional(__S(2250, __c70, 10)),
+          accountHooks: S.optional(__S(2282, __c71, 10)),
         }),
       ).annotate({ identifier: "DeployNewAppResponse" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34623,7 +34673,7 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "DescribeFrameworkResponseEntryTagsItem" });
     case 2:
-      return S.Array(__S(2273, __c71, 1));
+      return S.Array(__S(2305, __c72, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -34632,7 +34682,7 @@ function __c71(j: number): any {
           summary: S.String,
           signatures: __S(320, __c10, 0),
           definition: S.optional(S.String),
-          tags: __S(2274, __c71, 2),
+          tags: __S(2306, __c72, 2),
           docs: S.String,
           source: S.String,
           related: __S(320, __c10, 0),
@@ -34640,17 +34690,17 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "DescribeFrameworkResponseEntry" });
     case 4:
-      return S.Array(__S(2275, __c71, 3));
+      return S.Array(__S(2307, __c72, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           title: S.String,
-          files: __S(2305, __c72, 1),
+          files: __S(2337, __c73, 1),
         }),
       ).annotate({ identifier: "DescribeFrameworkResponseExamplesItem" });
     case 6:
-      return S.Array(__S(2277, __c71, 5));
+      return S.Array(__S(2309, __c72, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -34660,20 +34710,20 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "DescribeFrameworkResponseMatchesItem" });
     case 8:
-      return S.Array(__S(2279, __c71, 7));
+      return S.Array(__S(2311, __c72, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          reference: __S(6368, __c199, 0),
-          entry: S.optional(__S(2275, __c71, 3)),
-          types: __S(2276, __c71, 4),
-          examples: __S(2278, __c71, 6),
-          matches: __S(2280, __c71, 8),
+          reference: __S(6400, __c200, 0),
+          entry: S.optional(__S(2307, __c72, 3)),
+          types: __S(2308, __c72, 4),
+          examples: __S(2310, __c72, 6),
+          matches: __S(2312, __c72, 8),
         }),
       ).annotate({ identifier: "DescribeFrameworkResponse" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34683,10 +34733,10 @@ function __c72(j: number): any {
         }),
       ).annotate({ identifier: "CommitAppRequestFilesItemCase2" });
     case 1:
-      return S.Array(__S(2304, __c72, 0));
+      return S.Array(__S(2336, __c73, 0));
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34709,7 +34759,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "DisconnectAccountResponse" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34731,7 +34781,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "FrameworkReleaseResponse" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34752,7 +34802,7 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          auth: __S(2401, __c75, 1),
+          auth: __S(2433, __c76, 1),
           hosts: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({ identifier: "GetAccountResponseProviderDefinition" });
@@ -34760,7 +34810,7 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          definition: __S(2402, __c75, 2),
+          definition: __S(2434, __c76, 2),
         }),
       ).annotate({ identifier: "GetAccountResponseProvider" });
     case 4:
@@ -34773,23 +34823,23 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "GetAccountResponseAppsItemRequirementsDatabaseValueFieldsValue" });
     case 5:
-      return S.Record(S.String, __S(2404, __c75, 4));
+      return S.Record(S.String, __S(2436, __c76, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          fields: __S(2405, __c75, 5),
+          fields: __S(2437, __c76, 5),
           indexes: __S(515, __c16, 3),
         }),
       ).annotate({ identifier: "GetAccountResponseAppsItemRequirementsDatabaseValue" });
     case 7:
-      return S.Record(S.String, __S(2406, __c75, 6));
+      return S.Record(S.String, __S(2438, __c76, 6));
     case 8:
       return S.Record(S.String, S.Unknown);
     case 9:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          auth: __S(2408, __c75, 8),
+          auth: __S(2440, __c76, 8),
           hosts: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({ identifier: "GetAccountResponseAppsItemRequirementsAccountsValueDefinition" });
@@ -34798,20 +34848,20 @@ function __c75(j: number): any {
         S.Struct({
           scope: S.optional(S.String),
           provider: S.String,
-          definition: __S(2409, __c75, 9),
+          definition: __S(2441, __c76, 9),
           cardinality: S.String,
           health: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetAccountResponseAppsItemRequirementsAccountsValue" });
     case 11:
-      return S.Record(S.String, __S(2410, __c75, 10));
+      return S.Record(S.String, __S(2442, __c76, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           capabilities: S.optional(__S(513, __c16, 1)),
-          database: S.optional(__S(2407, __c75, 7)),
+          database: S.optional(__S(2439, __c76, 7)),
           sql: S.optional(S.Boolean),
-          accounts: __S(2411, __c75, 11),
+          accounts: __S(2443, __c76, 11),
           events: S.optional(__S(517, __c16, 5)),
           icons: S.optional(__S(481, __c15, 1)),
         }),
@@ -34828,20 +34878,21 @@ function __c75(j: number): any {
           activeVersion: S.optional(S.NullOr(S.String)),
           activeDeployment: S.optional(S.NullOr(S.String)),
           copiedFrom: S.NullOr(__S(512, __c16, 0)),
-          requirements: __S(2412, __c75, 12),
+          requirements: __S(2444, __c76, 12),
           accounts: S.optional(__S(548, __c17, 4)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "GetAccountResponseAppsItem" });
     case 14:
-      return S.Array(__S(2413, __c75, 13));
+      return S.Array(__S(2445, __c76, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           account: __S(256, __c8, 0),
-          provider: __S(2403, __c75, 3),
-          apps: __S(2414, __c75, 14),
+          provider: __S(2435, __c76, 3),
+          apps: __S(2446, __c76, 14),
           health: __S(1635, __c51, 3),
           revocation: S.String,
           canManage: S.Boolean,
@@ -34849,7 +34900,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "GetAccountResponse" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34870,23 +34921,23 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "GetAppResponseRequirementsDatabaseValueFieldsValue" });
     case 2:
-      return S.Record(S.String, __S(2433, __c76, 1));
+      return S.Record(S.String, __S(2465, __c77, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          fields: __S(2434, __c76, 2),
+          fields: __S(2466, __c77, 2),
           indexes: __S(515, __c16, 3),
         }),
       ).annotate({ identifier: "GetAppResponseRequirementsDatabaseValue" });
     case 4:
-      return S.Record(S.String, __S(2435, __c76, 3));
+      return S.Record(S.String, __S(2467, __c77, 3));
     case 5:
       return S.Record(S.String, S.Unknown);
     case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          auth: __S(2437, __c76, 5),
+          auth: __S(2469, __c77, 5),
           hosts: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({ identifier: "GetAppResponseRequirementsAccountsValueDefinition" });
@@ -34895,20 +34946,20 @@ function __c76(j: number): any {
         S.Struct({
           scope: S.optional(S.String),
           provider: S.String,
-          definition: __S(2438, __c76, 6),
+          definition: __S(2470, __c77, 6),
           cardinality: S.String,
           health: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetAppResponseRequirementsAccountsValue" });
     case 8:
-      return S.Record(S.String, __S(2439, __c76, 7));
+      return S.Record(S.String, __S(2471, __c77, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           capabilities: S.optional(__S(513, __c16, 1)),
-          database: S.optional(__S(2436, __c76, 4)),
+          database: S.optional(__S(2468, __c77, 4)),
           sql: S.optional(S.Boolean),
-          accounts: __S(2440, __c76, 8),
+          accounts: __S(2472, __c77, 8),
           events: S.optional(__S(517, __c16, 5)),
           icons: S.optional(__S(481, __c15, 1)),
         }),
@@ -34925,15 +34976,16 @@ function __c76(j: number): any {
           activeVersion: S.optional(S.NullOr(S.String)),
           activeDeployment: S.optional(S.NullOr(S.String)),
           copiedFrom: S.NullOr(__S(512, __c16, 0)),
-          requirements: __S(2441, __c76, 9),
+          requirements: __S(2473, __c77, 9),
           accounts: S.optional(__S(548, __c17, 4)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "GetAppResponse" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34951,7 +35003,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "GetAppAccountRequirementRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34961,7 +35013,7 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "GetAppAccountRequirementResponseAccountsItem" });
     case 1:
-      return S.Array(__S(2496, __c78, 0));
+      return S.Array(__S(2528, __c79, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -34969,13 +35021,13 @@ function __c78(j: number): any {
           scope: S.String,
           provider: S.String,
           cardinality: S.String,
-          accounts: __S(2497, __c78, 1),
+          accounts: __S(2529, __c79, 1),
           changedApp: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetAppAccountRequirementResponse" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35002,7 +35054,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "GetAppAuthoringResponse" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35021,7 +35073,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "GetAppCommitFileDisplayRequest" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35034,7 +35086,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "GetAppCommitFileDisplayResponse" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35058,7 +35110,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "GetAppGitResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35087,11 +35139,11 @@ function __c83(j: number): any {
           durationMs: S.Unknown,
           version: S.NullOr(S.String),
           trace: S.NullOr(S.String),
-          error: S.NullOr(__S(2688, __c84, 0)),
+          error: S.NullOr(__S(2720, __c85, 0)),
         }),
       ).annotate({ identifier: "GetAppRunResponseStepsItem" });
     case 2:
-      return S.Array(__S(2657, __c83, 1));
+      return S.Array(__S(2689, __c84, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -35119,17 +35171,17 @@ function __c83(j: number): any {
           forUser: S.NullOr(S.String),
           versionStarted: S.NullOr(S.String),
           versionLast: S.NullOr(S.String),
-          error: S.NullOr(__S(2688, __c84, 0)),
+          error: S.NullOr(__S(2720, __c85, 0)),
           trace: S.NullOr(S.String),
-          cleanedUp: S.NullOr(__S(2689, __c84, 1)),
-          steps: __S(2658, __c83, 2),
-          usage: __S(2659, __c83, 3),
+          cleanedUp: S.NullOr(__S(2721, __c85, 1)),
+          steps: __S(2690, __c84, 2),
+          usage: __S(2691, __c84, 3),
           actions: __S(928, __c29, 0),
         }),
       ).annotate({ identifier: "GetAppRunResponse" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35148,7 +35200,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "GetAppRunResponseCleanedUp" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35176,12 +35228,12 @@ function __c85(j: number): any {
           sourceCommit: S.NullOr(S.String),
           build: S.String,
           createdAt: S.String,
-          files: __S(2721, __c85, 1),
+          files: __S(2753, __c86, 1),
         }),
       ).annotate({ identifier: "GetAppSourceResponse" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35207,18 +35259,18 @@ function __c86(j: number): any {
           sourceCommit: S.NullOr(S.String),
           build: S.String,
           createdAt: S.String,
-          files: __S(2784, __c87, 0),
+          files: __S(2816, __c88, 0),
         }),
       ).annotate({ identifier: "GetAppSourceDisplayResponse" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2592, __c81, 0));
+      return S.Array(__S(2624, __c82, 0));
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35237,7 +35289,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "GetAppVersionFileDisplayRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35258,7 +35310,7 @@ function __c89(j: number): any {
       return S.suspend(() =>
         S.Struct({
           revision: __S(1696, __c53, 0),
-          files: __S(2849, __c89, 1),
+          files: __S(2881, __c90, 1),
           namespace: S.NullOr(S.String),
           gitPath: S.String,
           gitUrl: S.String,
@@ -35268,7 +35320,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "GetAppWorkspaceResponse" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35287,7 +35339,7 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           revision: __S(1696, __c53, 0),
-          files: __S(2784, __c87, 0),
+          files: __S(2816, __c88, 0),
           namespace: S.NullOr(S.String),
           gitPath: S.String,
           gitUrl: S.String,
@@ -35297,7 +35349,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "GetAppWorkspaceDisplayResponse" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35314,7 +35366,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "GetContextResponse" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35331,7 +35383,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "GetGroupRequest" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35339,7 +35391,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "GetHealthRequest" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35349,7 +35401,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "AccountsConnectionResponseStateCase1" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35369,7 +35421,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "GetOrganizationAccessResponse" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35386,7 +35438,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "GetOrganizationIconRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35404,7 +35456,7 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "GetOrganizationInventoryResponseLinksItem" });
     case 2:
-      return S.Array(__S(3105, __c97, 1));
+      return S.Array(__S(3137, __c98, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -35416,7 +35468,7 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "GetOrganizationInventoryResponseAppLinksItem" });
     case 4:
-      return S.Array(__S(3107, __c97, 3));
+      return S.Array(__S(3139, __c98, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -35429,25 +35481,25 @@ function __c97(j: number): any {
         identifier: "GetOrganizationInventoryResponseAppsItemRequirementsDatabaseValueFieldsValue",
       });
     case 6:
-      return S.Record(S.String, __S(3109, __c97, 5));
+      return S.Record(S.String, __S(3141, __c98, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          fields: __S(3110, __c97, 6),
+          fields: __S(3142, __c98, 6),
           indexes: __S(515, __c16, 3),
         }),
       ).annotate({
         identifier: "GetOrganizationInventoryResponseAppsItemRequirementsDatabaseValue",
       });
     case 8:
-      return S.Record(S.String, __S(3111, __c97, 7));
+      return S.Record(S.String, __S(3143, __c98, 7));
     case 9:
       return S.Record(S.String, S.Unknown);
     case 10:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          auth: __S(3113, __c97, 9),
+          auth: __S(3145, __c98, 9),
           hosts: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({
@@ -35458,7 +35510,7 @@ function __c97(j: number): any {
         S.Struct({
           scope: S.optional(S.String),
           provider: S.String,
-          definition: __S(3114, __c97, 10),
+          definition: __S(3146, __c98, 10),
           cardinality: S.String,
           health: S.optional(S.Boolean),
         }),
@@ -35466,14 +35518,14 @@ function __c97(j: number): any {
         identifier: "GetOrganizationInventoryResponseAppsItemRequirementsAccountsValue",
       });
     case 12:
-      return S.Record(S.String, __S(3115, __c97, 11));
+      return S.Record(S.String, __S(3147, __c98, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
           capabilities: S.optional(__S(513, __c16, 1)),
-          database: S.optional(__S(3112, __c97, 8)),
+          database: S.optional(__S(3144, __c98, 8)),
           sql: S.optional(S.Boolean),
-          accounts: __S(3116, __c97, 12),
+          accounts: __S(3148, __c98, 12),
           events: S.optional(__S(517, __c16, 5)),
           icons: S.optional(__S(481, __c15, 1)),
         }),
@@ -35490,14 +35542,15 @@ function __c97(j: number): any {
           activeVersion: S.optional(S.NullOr(S.String)),
           activeDeployment: S.optional(S.NullOr(S.String)),
           copiedFrom: S.NullOr(__S(512, __c16, 0)),
-          requirements: __S(3117, __c97, 13),
+          requirements: __S(3149, __c98, 13),
           accounts: S.optional(__S(548, __c17, 4)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "GetOrganizationInventoryResponseAppsItem" });
     case 15:
-      return S.Array(__S(3118, __c97, 14));
+      return S.Array(__S(3150, __c98, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -35512,7 +35565,7 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "GetOrganizationInventoryResponseAccountsItem" });
     case 17:
-      return S.Array(__S(3120, __c97, 16));
+      return S.Array(__S(3152, __c98, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -35522,16 +35575,17 @@ function __c97(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          links: __S(3106, __c97, 2),
-          appLinks: __S(3108, __c97, 4),
-          apps: __S(3119, __c97, 15),
-          accounts: __S(3121, __c97, 17),
-          accountSetup: __S(3122, __c97, 18),
+          links: __S(3138, __c98, 2),
+          appLinks: __S(3140, __c98, 4),
+          apps: __S(3151, __c98, 15),
+          deploymentsUnread: S.optional(S.Boolean),
+          accounts: __S(3153, __c98, 17),
+          accountSetup: __S(3154, __c98, 18),
         }),
       ).annotate({ identifier: "GetOrganizationInventoryResponse" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35559,11 +35613,11 @@ function __c98(j: number): any {
         }),
       ).annotate({ identifier: "GetToolResponseSchedulesItem" });
     case 2:
-      return S.Array(__S(3137, __c98, 1));
+      return S.Array(__S(3169, __c99, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          schedules: S.optional(__S(3138, __c98, 2)),
+          schedules: S.optional(__S(3170, __c99, 2)),
           name: S.String,
           router: S.optional(S.String),
           tags: S.optional(__S(320, __c10, 0)),
@@ -35573,7 +35627,7 @@ function __c98(j: number): any {
           kindConfirmed: S.optional(S.Boolean),
           title: S.optional(S.String),
           outputSchema: S.optional(S.Unknown),
-          annotations: S.optional(__S(3168, __c99, 0)),
+          annotations: S.optional(__S(3200, __c100, 0)),
           _meta: S.optional(S.Unknown),
           app: S.String,
           version: S.optional(S.String),
@@ -35582,7 +35636,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "GetToolResponse" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35596,7 +35650,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "GetToolResponseAnnotations" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35614,7 +35668,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "GetUserAccountRequirementRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35630,7 +35684,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "GetViewerResponse" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35648,7 +35702,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35670,7 +35724,7 @@ function __c103(j: number): any {
       });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35684,7 +35738,7 @@ function __c104(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organization: S.String.pipe(T.Label()),
-          source: __S(3328, __c104, 0),
+          source: __S(3360, __c105, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -35703,23 +35757,23 @@ function __c104(j: number): any {
         }),
       ).annotate({ identifier: "ImportAppResponseRequirementsDatabaseValueFieldsValue" });
     case 3:
-      return S.Record(S.String, __S(3330, __c104, 2));
+      return S.Record(S.String, __S(3362, __c105, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          fields: __S(3331, __c104, 3),
+          fields: __S(3363, __c105, 3),
           indexes: __S(515, __c16, 3),
         }),
       ).annotate({ identifier: "ImportAppResponseRequirementsDatabaseValue" });
     case 5:
-      return S.Record(S.String, __S(3332, __c104, 4));
+      return S.Record(S.String, __S(3364, __c105, 4));
     case 6:
       return S.Record(S.String, S.Unknown);
     case 7:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          auth: __S(3334, __c104, 6),
+          auth: __S(3366, __c105, 6),
           hosts: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({ identifier: "ImportAppResponseRequirementsAccountsValueDefinition" });
@@ -35728,20 +35782,20 @@ function __c104(j: number): any {
         S.Struct({
           scope: S.optional(S.String),
           provider: S.String,
-          definition: __S(3335, __c104, 7),
+          definition: __S(3367, __c105, 7),
           cardinality: S.String,
           health: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ImportAppResponseRequirementsAccountsValue" });
     case 9:
-      return S.Record(S.String, __S(3336, __c104, 8));
+      return S.Record(S.String, __S(3368, __c105, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           capabilities: S.optional(__S(513, __c16, 1)),
-          database: S.optional(__S(3333, __c104, 5)),
+          database: S.optional(__S(3365, __c105, 5)),
           sql: S.optional(S.Boolean),
-          accounts: __S(3337, __c104, 9),
+          accounts: __S(3369, __c105, 9),
           events: S.optional(__S(517, __c16, 5)),
           icons: S.optional(__S(481, __c15, 1)),
         }),
@@ -35749,6 +35803,7 @@ function __c104(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
+          format: S.optional(__S(2240, __c70, 0)),
           id: S.String,
           slug: S.String,
           code: S.String,
@@ -35758,15 +35813,16 @@ function __c104(j: number): any {
           activeVersion: S.optional(S.String),
           activeDeployment: S.optional(S.String),
           copiedFrom: S.NullOr(__S(512, __c16, 0)),
-          requirements: __S(3338, __c104, 10),
+          requirements: __S(3370, __c105, 10),
           accounts: S.optional(__S(548, __c17, 4)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "ImportAppResponse" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35792,23 +35848,23 @@ function __c105(j: number): any {
         }),
       ).annotate({ identifier: "InstallAppResponseRequirementsDatabaseValueFieldsValue" });
     case 2:
-      return S.Record(S.String, __S(3361, __c105, 1));
+      return S.Record(S.String, __S(3393, __c106, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          fields: __S(3362, __c105, 2),
+          fields: __S(3394, __c106, 2),
           indexes: __S(515, __c16, 3),
         }),
       ).annotate({ identifier: "InstallAppResponseRequirementsDatabaseValue" });
     case 4:
-      return S.Record(S.String, __S(3363, __c105, 3));
+      return S.Record(S.String, __S(3395, __c106, 3));
     case 5:
       return S.Record(S.String, S.Unknown);
     case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          auth: __S(3365, __c105, 5),
+          auth: __S(3397, __c106, 5),
           hosts: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({ identifier: "InstallAppResponseRequirementsAccountsValueDefinition" });
@@ -35817,20 +35873,20 @@ function __c105(j: number): any {
         S.Struct({
           scope: S.optional(S.String),
           provider: S.String,
-          definition: __S(3366, __c105, 6),
+          definition: __S(3398, __c106, 6),
           cardinality: S.String,
           health: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "InstallAppResponseRequirementsAccountsValue" });
     case 8:
-      return S.Record(S.String, __S(3367, __c105, 7));
+      return S.Record(S.String, __S(3399, __c106, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           capabilities: S.optional(__S(513, __c16, 1)),
-          database: S.optional(__S(3364, __c105, 4)),
+          database: S.optional(__S(3396, __c106, 4)),
           sql: S.optional(S.Boolean),
-          accounts: __S(3368, __c105, 8),
+          accounts: __S(3400, __c106, 8),
           events: S.optional(__S(517, __c16, 5)),
           icons: S.optional(__S(481, __c15, 1)),
         }),
@@ -35838,6 +35894,7 @@ function __c105(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
+          format: S.optional(__S(2240, __c70, 0)),
           id: S.String,
           slug: S.String,
           code: S.String,
@@ -35847,15 +35904,16 @@ function __c105(j: number): any {
           activeVersion: S.optional(S.String),
           activeDeployment: S.optional(S.String),
           copiedFrom: S.NullOr(__S(512, __c16, 0)),
-          requirements: __S(3369, __c105, 9),
+          requirements: __S(3401, __c106, 9),
           accounts: S.optional(__S(548, __c17, 4)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "InstallAppResponse" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35880,12 +35938,12 @@ function __c106(j: number): any {
           createdAt: S.String,
           signIn: S.Unknown,
           health: S.optional(__S(1635, __c51, 3)),
-          check: S.optional(__S(3424, __c107, 0)),
+          check: S.optional(__S(3456, __c108, 0)),
         }),
       ).annotate({ identifier: "LinkAppAccountResponse" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35896,7 +35954,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "LinkAppAccountResponseCheck" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35921,12 +35979,12 @@ function __c108(j: number): any {
           createdAt: S.String,
           signIn: S.Unknown,
           health: S.optional(__S(1635, __c51, 3)),
-          check: S.optional(__S(3424, __c107, 0)),
+          check: S.optional(__S(3456, __c108, 0)),
         }),
       ).annotate({ identifier: "LinkUserAccountResponse" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35949,18 +36007,18 @@ function __c109(j: number): any {
           createdAt: S.String,
           signIn: S.Unknown,
           health: S.optional(__S(1635, __c51, 3)),
-          check: S.optional(__S(3424, __c107, 0)),
+          check: S.optional(__S(3456, __c108, 0)),
         }),
       ).annotate({ identifier: "ListAppAccountsResponseBodyItem" });
     case 2:
-      return S.Array(__S(3489, __c109, 1));
+      return S.Array(__S(3521, __c110, 1));
     case 3:
-      return S.suspend(() => __S(3490, __c109, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3522, __c110, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAppAccountsResponse",
       });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35985,14 +36043,14 @@ function __c110(j: number): any {
         }),
       ).annotate({ identifier: "ListAppCommitsResponseBodyItem" });
     case 2:
-      return S.Array(__S(3521, __c110, 1));
+      return S.Array(__S(3553, __c111, 1));
     case 3:
-      return S.suspend(() => __S(3522, __c110, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3554, __c111, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAppCommitsResponse",
       });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36009,17 +36067,17 @@ function __c111(j: number): any {
       ).annotate({ identifier: "ListAppPublicationsRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3616, __c113, 0));
+      return S.Array(__S(3648, __c114, 0));
     case 1:
-      return S.suspend(() => __S(3584, __c112, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3616, __c113, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAppPublicationsResponse",
       });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36033,7 +36091,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "ListAppPublicationsResponseBodyItem" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36074,13 +36132,13 @@ function __c114(j: number): any {
           forUser: S.NullOr(S.String),
           versionStarted: S.NullOr(S.String),
           versionLast: S.NullOr(S.String),
-          error: S.NullOr(__S(2688, __c84, 0)),
+          error: S.NullOr(__S(2720, __c85, 0)),
           trace: S.NullOr(S.String),
-          cleanedUp: S.NullOr(__S(2689, __c84, 1)),
+          cleanedUp: S.NullOr(__S(2721, __c85, 1)),
         }),
       ).annotate({ identifier: "ListAppRunsResponseRunsItem" });
     case 2:
-      return S.Array(__S(3649, __c114, 1));
+      return S.Array(__S(3681, __c115, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -36118,28 +36176,28 @@ function __c114(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          databaseFull: S.NullOr(__S(3651, __c114, 3)),
+          databaseFull: S.NullOr(__S(3683, __c115, 3)),
           unknownMigrations: S.NullOr(__S(1152, __c36, 0)),
           startFailure: S.NullOr(__S(1153, __c36, 1)),
           parkedRuns: S.Unknown,
           failedRecordWrites: S.Unknown,
           lastRecordWriteError: S.NullOr(S.String),
           lastRecordWriteErrorAt: S.NullOr(S.String),
-          usage: __S(3652, __c114, 4),
-          trimmed: __S(3653, __c114, 5),
+          usage: __S(3684, __c115, 4),
+          trimmed: __S(3685, __c115, 5),
         }),
       ).annotate({ identifier: "ListAppRunsResponseHealth" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          runs: __S(3650, __c114, 2),
+          runs: __S(3682, __c115, 2),
           next: S.NullOr(S.String),
-          health: __S(3654, __c114, 6),
+          health: __S(3686, __c115, 6),
         }),
       ).annotate({ identifier: "ListAppRunsResponse" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36159,23 +36217,23 @@ function __c115(j: number): any {
         }),
       ).annotate({ identifier: "ListAppsResponseBodyItemRequirementsDatabaseValueFieldsValue" });
     case 2:
-      return S.Record(S.String, __S(3681, __c115, 1));
+      return S.Record(S.String, __S(3713, __c116, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          fields: __S(3682, __c115, 2),
+          fields: __S(3714, __c116, 2),
           indexes: __S(515, __c16, 3),
         }),
       ).annotate({ identifier: "ListAppsResponseBodyItemRequirementsDatabaseValue" });
     case 4:
-      return S.Record(S.String, __S(3683, __c115, 3));
+      return S.Record(S.String, __S(3715, __c116, 3));
     case 5:
       return S.Record(S.String, S.Unknown);
     case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          auth: __S(3685, __c115, 5),
+          auth: __S(3717, __c116, 5),
           hosts: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({ identifier: "ListAppsResponseBodyItemRequirementsAccountsValueDefinition" });
@@ -36184,20 +36242,20 @@ function __c115(j: number): any {
         S.Struct({
           scope: S.optional(S.String),
           provider: S.String,
-          definition: __S(3686, __c115, 6),
+          definition: __S(3718, __c116, 6),
           cardinality: S.String,
           health: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ListAppsResponseBodyItemRequirementsAccountsValue" });
     case 8:
-      return S.Record(S.String, __S(3687, __c115, 7));
+      return S.Record(S.String, __S(3719, __c116, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           capabilities: S.optional(__S(513, __c16, 1)),
-          database: S.optional(__S(3684, __c115, 4)),
+          database: S.optional(__S(3716, __c116, 4)),
           sql: S.optional(S.Boolean),
-          accounts: __S(3688, __c115, 8),
+          accounts: __S(3720, __c116, 8),
           events: S.optional(__S(517, __c16, 5)),
           icons: S.optional(__S(481, __c15, 1)),
         }),
@@ -36214,21 +36272,22 @@ function __c115(j: number): any {
           activeVersion: S.optional(S.NullOr(S.String)),
           activeDeployment: S.optional(S.NullOr(S.String)),
           copiedFrom: S.NullOr(__S(512, __c16, 0)),
-          requirements: __S(3689, __c115, 9),
+          requirements: __S(3721, __c116, 9),
           accounts: S.optional(__S(548, __c17, 4)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "ListAppsResponseBodyItem" });
     case 11:
-      return S.Array(__S(3690, __c115, 10));
+      return S.Array(__S(3722, __c116, 10));
     case 12:
-      return S.suspend(() => __S(3691, __c115, 11).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3723, __c116, 11).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAppsResponse",
       });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36254,14 +36313,14 @@ function __c116(j: number): any {
         }),
       ).annotate({ identifier: "ListAppVersionsResponseBodyItem" });
     case 2:
-      return S.Array(__S(3713, __c116, 1));
+      return S.Array(__S(3745, __c117, 1));
     case 3:
-      return S.suspend(() => __S(3714, __c116, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3746, __c117, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAppVersionsResponse",
       });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36273,13 +36332,13 @@ function __c117(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          apps: __S(3781, __c118, 5),
+          apps: __S(3813, __c119, 5),
           feed: S.Unknown,
         }),
       ).annotate({ identifier: "ListCatalogResponse" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36290,7 +36349,7 @@ function __c118(j: number): any {
         }),
       ).annotate({ identifier: "ListCatalogResponseAppsItemAuthItem" });
     case 1:
-      return S.Array(__S(3776, __c118, 0));
+      return S.Array(__S(3808, __c119, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -36300,7 +36359,7 @@ function __c118(j: number): any {
         }),
       ).annotate({ identifier: "ListCatalogResponseAppsItemIconsItem" });
     case 3:
-      return S.Array(__S(3778, __c118, 2));
+      return S.Array(__S(3810, __c119, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -36308,16 +36367,16 @@ function __c118(j: number): any {
           package: S.String,
           name: S.String,
           description: S.String,
-          auth: __S(3777, __c118, 1),
+          auth: __S(3809, __c119, 1),
           category: S.optional(S.String),
-          icons: __S(3779, __c118, 3),
+          icons: __S(3811, __c119, 3),
         }),
       ).annotate({ identifier: "ListCatalogResponseAppsItem" });
     case 5:
-      return S.Array(__S(3780, __c118, 4));
+      return S.Array(__S(3812, __c119, 4));
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36340,18 +36399,18 @@ function __c119(j: number): any {
         }),
       ).annotate({ identifier: "ListGroupsResponseMembersItem" });
     case 3:
-      return S.Array(__S(3810, __c119, 2));
+      return S.Array(__S(3842, __c120, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          groups: __S(3809, __c119, 1),
-          members: __S(3811, __c119, 3),
+          groups: __S(3841, __c120, 1),
+          members: __S(3843, __c120, 3),
           canManage: S.Boolean,
         }),
       ).annotate({ identifier: "ListGroupsResponse" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36371,17 +36430,17 @@ function __c120(j: number): any {
       return S.suspend(() =>
         S.Struct({
           app: S.String,
-          runsAs: __S(3841, __c120, 1),
+          runsAs: __S(3873, __c121, 1),
           tools: S.Unknown,
           events: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "ListMcpConnectionsResponseBodyItemPolicyAppsItem" });
     case 3:
-      return S.Array(__S(3842, __c120, 2));
+      return S.Array(__S(3874, __c121, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          apps: __S(3843, __c120, 3),
+          apps: __S(3875, __c121, 3),
         }),
       ).annotate({ identifier: "ListMcpConnectionsResponseBodyItemPolicy" });
     case 5:
@@ -36389,7 +36448,7 @@ function __c120(j: number): any {
         S.Struct({
           id: S.String,
           name: S.String,
-          policy: __S(3844, __c120, 4),
+          policy: __S(3876, __c121, 4),
           toolMode: S.optional(S.String),
           createdAt: S.String,
           updatedAt: S.String,
@@ -36397,14 +36456,14 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "ListMcpConnectionsResponseBodyItem" });
     case 6:
-      return S.Array(__S(3845, __c120, 5));
+      return S.Array(__S(3877, __c121, 5));
     case 7:
-      return S.suspend(() => __S(3846, __c120, 6).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3878, __c121, 6).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListMcpConnectionsResponse",
       });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36432,12 +36491,12 @@ function __c121(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          client: __S(3904, __c122, 0),
-          access: __S(3873, __c121, 1),
+          client: __S(3936, __c123, 0),
+          access: __S(3905, __c122, 1),
         }),
       ).annotate({ identifier: "ListOauthClientsResponseClientsItem" });
     case 3:
-      return S.Array(__S(3874, __c121, 2));
+      return S.Array(__S(3906, __c122, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -36446,28 +36505,28 @@ function __c121(j: number): any {
         }),
       ).annotate({ identifier: "ListOauthClientsResponseServicesItemProvidersItem" });
     case 5:
-      return S.Array(__S(3876, __c121, 4));
+      return S.Array(__S(3908, __c122, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           issuer: S.String,
-          providers: __S(3877, __c121, 5),
+          providers: __S(3909, __c122, 5),
         }),
       ).annotate({ identifier: "ListOauthClientsResponseServicesItem" });
     case 7:
-      return S.Array(__S(3878, __c121, 6));
+      return S.Array(__S(3910, __c122, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          clients: __S(3875, __c121, 3),
-          services: __S(3879, __c121, 7),
-          unresolved: __S(3877, __c121, 5),
+          clients: __S(3907, __c122, 3),
+          services: __S(3911, __c122, 7),
+          unresolved: __S(3909, __c122, 5),
           redirectUri: S.String,
         }),
       ).annotate({ identifier: "ListOauthClientsResponse" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36483,7 +36542,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "AccountsOauthSetupResponseBodyCase0ClientsItem" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36499,7 +36558,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "ListPublishedAppsRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36533,14 +36592,14 @@ function __c124(j: number): any {
         }),
       ).annotate({ identifier: "ListSchedulesResponseBodyItem" });
     case 2:
-      return S.Array(__S(3969, __c124, 1));
+      return S.Array(__S(4001, __c125, 1));
     case 3:
-      return S.suspend(() => __S(3970, __c124, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4002, __c125, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSchedulesResponse",
       });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36570,20 +36629,20 @@ function __c125(j: number): any {
         }),
       ).annotate({ identifier: "ListSkillsResponseSkillsItem" });
     case 2:
-      return S.Array(__S(4001, __c125, 1));
+      return S.Array(__S(4033, __c126, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           revision: S.String,
-          app: __S(4032, __c126, 0),
+          app: __S(4064, __c127, 0),
           version: S.optional(S.String),
           deployment: S.optional(S.String),
-          skills: __S(4002, __c125, 2),
+          skills: __S(4034, __c126, 2),
         }),
       ).annotate({ identifier: "ListSkillsResponse" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36595,7 +36654,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "ListSkillsResponseApp" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36653,13 +36712,13 @@ function __c127(j: number): any {
         }),
       ).annotate({ identifier: "ListToolCallsResponseItemsItemAccountsItem" });
     case 5:
-      return S.Array(__S(4068, __c127, 4));
+      return S.Array(__S(4100, __c128, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           decision: S.String,
           expiresAt: S.String,
-          decidedBy: S.NullOr(__S(4065, __c127, 1)),
+          decidedBy: S.NullOr(__S(4097, __c128, 1)),
           decidedAt: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListToolCallsResponseItemsItemApproval" });
@@ -36668,25 +36727,25 @@ function __c127(j: number): any {
         S.Struct({
           id: S.String,
           startedAt: S.String,
-          member: S.NullOr(__S(4065, __c127, 1)),
-          source: __S(4066, __c127, 2),
-          connection: S.NullOr(__S(4096, __c128, 0)),
+          member: S.NullOr(__S(4097, __c128, 1)),
+          source: __S(4098, __c128, 2),
+          connection: S.NullOr(__S(4128, __c129, 0)),
           session: S.NullOr(S.String),
-          run: S.NullOr(__S(4067, __c127, 3)),
-          app: __S(4096, __c128, 0),
+          run: S.NullOr(__S(4099, __c128, 3)),
+          app: __S(4128, __c129, 0),
           tool: S.NullOr(S.String),
           kind: S.NullOr(S.String),
-          accounts: __S(4069, __c127, 5),
+          accounts: __S(4101, __c128, 5),
           status: S.String,
           errorType: S.NullOr(S.String),
           statusCode: S.NullOr(S.Number),
-          approval: S.NullOr(__S(4070, __c127, 6)),
+          approval: S.NullOr(__S(4102, __c128, 6)),
           durationMs: S.NullOr(S.Number),
           version: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListToolCallsResponseItemsItem" });
     case 8:
-      return S.Array(__S(4071, __c127, 7));
+      return S.Array(__S(4103, __c128, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -36699,23 +36758,23 @@ function __c127(j: number): any {
         identifier: "ListToolCallsResponseAppsItemRequirementsDatabaseValueFieldsValue",
       });
     case 10:
-      return S.Record(S.String, __S(4073, __c127, 9));
+      return S.Record(S.String, __S(4105, __c128, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          fields: __S(4074, __c127, 10),
+          fields: __S(4106, __c128, 10),
           indexes: __S(515, __c16, 3),
         }),
       ).annotate({ identifier: "ListToolCallsResponseAppsItemRequirementsDatabaseValue" });
     case 12:
-      return S.Record(S.String, __S(4075, __c127, 11));
+      return S.Record(S.String, __S(4107, __c128, 11));
     case 13:
       return S.Record(S.String, S.Unknown);
     case 14:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          auth: __S(4077, __c127, 13),
+          auth: __S(4109, __c128, 13),
           hosts: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({
@@ -36726,20 +36785,20 @@ function __c127(j: number): any {
         S.Struct({
           scope: S.optional(S.String),
           provider: S.String,
-          definition: __S(4078, __c127, 14),
+          definition: __S(4110, __c128, 14),
           cardinality: S.String,
           health: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ListToolCallsResponseAppsItemRequirementsAccountsValue" });
     case 16:
-      return S.Record(S.String, __S(4079, __c127, 15));
+      return S.Record(S.String, __S(4111, __c128, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           capabilities: S.optional(__S(513, __c16, 1)),
-          database: S.optional(__S(4076, __c127, 12)),
+          database: S.optional(__S(4108, __c128, 12)),
           sql: S.optional(S.Boolean),
-          accounts: __S(4080, __c127, 16),
+          accounts: __S(4112, __c128, 16),
           events: S.optional(__S(517, __c16, 5)),
           icons: S.optional(__S(481, __c15, 1)),
         }),
@@ -36756,28 +36815,29 @@ function __c127(j: number): any {
           activeVersion: S.optional(S.NullOr(S.String)),
           activeDeployment: S.optional(S.NullOr(S.String)),
           copiedFrom: S.NullOr(__S(512, __c16, 0)),
-          requirements: __S(4081, __c127, 17),
+          requirements: __S(4113, __c128, 17),
           accounts: S.optional(__S(548, __c17, 4)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "ListToolCallsResponseAppsItem" });
     case 19:
-      return S.Array(__S(4082, __c127, 18));
+      return S.Array(__S(4114, __c128, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          items: __S(4072, __c127, 8),
+          items: __S(4104, __c128, 8),
           next: S.optional(S.NullOr(S.String)),
           searchedTo: S.optional(S.NullOr(S.String)),
           total: S.Number,
           totalCapped: S.Boolean,
-          apps: __S(4083, __c127, 19),
+          apps: __S(4115, __c128, 19),
         }),
       ).annotate({ identifier: "ListToolCallsResponse" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36788,7 +36848,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "ListToolCallsResponseItemsItemConnection" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36816,11 +36876,11 @@ function __c129(j: number): any {
         }),
       ).annotate({ identifier: "ListToolsResponseItemsItemSchedulesItem" });
     case 2:
-      return S.Array(__S(4129, __c129, 1));
+      return S.Array(__S(4161, __c130, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          schedules: S.optional(__S(4130, __c129, 2)),
+          schedules: S.optional(__S(4162, __c130, 2)),
           name: S.String,
           router: S.optional(S.String),
           tags: S.optional(__S(320, __c10, 0)),
@@ -36830,7 +36890,7 @@ function __c129(j: number): any {
           kindConfirmed: S.optional(S.Boolean),
           title: S.optional(S.String),
           outputSchema: S.optional(S.Unknown),
-          annotations: S.optional(__S(3168, __c99, 0)),
+          annotations: S.optional(__S(3200, __c100, 0)),
           _meta: S.optional(S.Unknown),
           app: S.String,
           version: S.optional(S.String),
@@ -36838,7 +36898,7 @@ function __c129(j: number): any {
         }),
       ).annotate({ identifier: "ListToolsResponseItemsItem" });
     case 4:
-      return S.Array(__S(4131, __c129, 3));
+      return S.Array(__S(4163, __c130, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -36852,34 +36912,34 @@ function __c129(j: number): any {
         }),
       ).annotate({ identifier: "ListToolsResponseRoutersItem" });
     case 6:
-      return S.Array(__S(4133, __c129, 5));
+      return S.Array(__S(4165, __c130, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
           deployment: S.optional(S.String),
-          accounts: __S(4161, __c130, 1),
-          items: __S(4132, __c129, 4),
-          routers: __S(4134, __c129, 6),
+          accounts: __S(4193, __c131, 1),
+          items: __S(4164, __c130, 4),
+          routers: __S(4166, __c130, 6),
           next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListToolsResponse" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, __S(320, __c10, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          app: __S(4160, __c130, 0),
-          user: S.optional(__S(4160, __c130, 0)),
+          app: __S(4192, __c131, 0),
+          user: S.optional(__S(4192, __c131, 0)),
         }),
       ).annotate({ identifier: "ListToolsResponseAccounts" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36902,18 +36962,18 @@ function __c131(j: number): any {
           createdAt: S.String,
           signIn: S.Unknown,
           health: S.optional(__S(1635, __c51, 3)),
-          check: S.optional(__S(3424, __c107, 0)),
+          check: S.optional(__S(3456, __c108, 0)),
         }),
       ).annotate({ identifier: "ListUserAccountsResponseBodyItem" });
     case 2:
-      return S.Array(__S(4193, __c131, 1));
+      return S.Array(__S(4225, __c132, 1));
     case 3:
-      return S.suspend(() => __S(4194, __c131, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4226, __c132, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListUserAccountsResponse",
       });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36931,12 +36991,12 @@ function __c132(j: number): any {
     case 1:
       return S.Array(__S(1760, __c55, 0));
     case 2:
-      return S.suspend(() => __S(4225, __c132, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4257, __c133, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListWebhooksResponse",
       });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36949,7 +37009,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "AppNotFoundEncoded" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36973,13 +37033,13 @@ function __c134(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(4289, __c134, 1),
+          items: __S(4321, __c135, 1),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkflowsResponse" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37003,14 +37063,14 @@ function __c135(j: number): any {
         }),
       ).annotate({ identifier: "McpConnectionsAgentsResponseBodyItem" });
     case 2:
-      return S.Array(__S(4321, __c135, 1));
+      return S.Array(__S(4353, __c136, 1));
     case 3:
-      return S.suspend(() => __S(4322, __c135, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4354, __c136, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "McpConnectionsAgentsResponse",
       });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37027,7 +37087,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "McpConnectionsRevokeAgentRequest" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37048,7 +37108,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "MutateAppDataRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37068,7 +37128,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "OauthCallbackResolveResponse" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37086,7 +37146,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "PublishAppRequest" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37116,7 +37176,7 @@ function __c140(j: number): any {
           metadata: S.optional(__S(800, __c25, 0)),
           allowed_tools: S.optional(S.String.pipe(T.Body("allowed-tools"))),
           revision: S.String,
-          app: __S(4032, __c126, 0),
+          app: __S(4064, __c127, 0),
           version: S.optional(S.String),
           deployment: S.optional(S.String),
           file: S.String,
@@ -37126,7 +37186,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "ReadSkillResponse" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37148,7 +37208,7 @@ function __c141(j: number): any {
       });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37180,13 +37240,13 @@ function __c142(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          client: __S(3904, __c122, 0),
-          access: __S(4545, __c142, 1),
+          client: __S(3936, __c123, 0),
+          access: __S(4577, __c143, 1),
         }),
       ).annotate({ identifier: "RegisterOauthClientResponse" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37210,7 +37270,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "RemoveGroupRequest" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37233,7 +37293,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "RemoveOauthClientResponse" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37270,7 +37330,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "RemoveScheduleResponse" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37288,7 +37348,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "RemoveWebhookRequest" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37306,7 +37366,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "RemoveWebhookSetupRequest" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37332,23 +37392,23 @@ function __c148(j: number): any {
         }),
       ).annotate({ identifier: "RenameAppResponseRequirementsDatabaseValueFieldsValue" });
     case 2:
-      return S.Record(S.String, __S(4737, __c148, 1));
+      return S.Record(S.String, __S(4769, __c149, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          fields: __S(4738, __c148, 2),
+          fields: __S(4770, __c149, 2),
           indexes: __S(515, __c16, 3),
         }),
       ).annotate({ identifier: "RenameAppResponseRequirementsDatabaseValue" });
     case 4:
-      return S.Record(S.String, __S(4739, __c148, 3));
+      return S.Record(S.String, __S(4771, __c149, 3));
     case 5:
       return S.Record(S.String, S.Unknown);
     case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          auth: __S(4741, __c148, 5),
+          auth: __S(4773, __c149, 5),
           hosts: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({ identifier: "RenameAppResponseRequirementsAccountsValueDefinition" });
@@ -37357,20 +37417,20 @@ function __c148(j: number): any {
         S.Struct({
           scope: S.optional(S.String),
           provider: S.String,
-          definition: __S(4742, __c148, 6),
+          definition: __S(4774, __c149, 6),
           cardinality: S.String,
           health: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RenameAppResponseRequirementsAccountsValue" });
     case 8:
-      return S.Record(S.String, __S(4743, __c148, 7));
+      return S.Record(S.String, __S(4775, __c149, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           capabilities: S.optional(__S(513, __c16, 1)),
-          database: S.optional(__S(4740, __c148, 4)),
+          database: S.optional(__S(4772, __c149, 4)),
           sql: S.optional(S.Boolean),
-          accounts: __S(4744, __c148, 8),
+          accounts: __S(4776, __c149, 8),
           events: S.optional(__S(517, __c16, 5)),
           icons: S.optional(__S(481, __c15, 1)),
         }),
@@ -37387,15 +37447,16 @@ function __c148(j: number): any {
           activeVersion: S.optional(S.NullOr(S.String)),
           activeDeployment: S.optional(S.NullOr(S.String)),
           copiedFrom: S.NullOr(__S(512, __c16, 0)),
-          requirements: __S(4745, __c148, 9),
+          requirements: __S(4777, __c149, 9),
           accounts: S.optional(__S(548, __c17, 4)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "RenameAppResponse" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37423,7 +37484,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "ResourceAccessAppResponse" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37447,25 +37508,25 @@ function __c150(j: number): any {
           "ResourceAccessDirectoryResponseAppsItemAppRequirementsDatabaseValueFieldsValue",
       });
     case 2:
-      return S.Record(S.String, __S(4801, __c150, 1));
+      return S.Record(S.String, __S(4833, __c151, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          fields: __S(4802, __c150, 2),
+          fields: __S(4834, __c151, 2),
           indexes: __S(515, __c16, 3),
         }),
       ).annotate({
         identifier: "ResourceAccessDirectoryResponseAppsItemAppRequirementsDatabaseValue",
       });
     case 4:
-      return S.Record(S.String, __S(4803, __c150, 3));
+      return S.Record(S.String, __S(4835, __c151, 3));
     case 5:
       return S.Record(S.String, S.Unknown);
     case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          auth: __S(4805, __c150, 5),
+          auth: __S(4837, __c151, 5),
           hosts: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({
@@ -37476,7 +37537,7 @@ function __c150(j: number): any {
         S.Struct({
           scope: S.optional(S.String),
           provider: S.String,
-          definition: __S(4806, __c150, 6),
+          definition: __S(4838, __c151, 6),
           cardinality: S.String,
           health: S.optional(S.Boolean),
         }),
@@ -37484,14 +37545,14 @@ function __c150(j: number): any {
         identifier: "ResourceAccessDirectoryResponseAppsItemAppRequirementsAccountsValue",
       });
     case 8:
-      return S.Record(S.String, __S(4807, __c150, 7));
+      return S.Record(S.String, __S(4839, __c151, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           capabilities: S.optional(__S(513, __c16, 1)),
-          database: S.optional(__S(4804, __c150, 4)),
+          database: S.optional(__S(4836, __c151, 4)),
           sql: S.optional(S.Boolean),
-          accounts: __S(4808, __c150, 8),
+          accounts: __S(4840, __c151, 8),
           events: S.optional(__S(517, __c16, 5)),
           icons: S.optional(__S(481, __c15, 1)),
         }),
@@ -37508,9 +37569,10 @@ function __c150(j: number): any {
           activeVersion: S.optional(S.NullOr(S.String)),
           activeDeployment: S.optional(S.NullOr(S.String)),
           copiedFrom: S.NullOr(__S(512, __c16, 0)),
-          requirements: __S(4809, __c150, 9),
+          requirements: __S(4841, __c151, 9),
           accounts: S.optional(__S(548, __c17, 4)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "ResourceAccessDirectoryResponseAppsItemApp" });
@@ -37535,25 +37597,25 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "ResourceAccessDirectoryResponseAppsItemAppLinksItem" });
     case 13:
-      return S.Array(__S(4812, __c150, 12));
+      return S.Array(__S(4844, __c151, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          app: __S(4810, __c150, 10),
-          access: __S(4811, __c150, 11),
+          app: __S(4842, __c151, 10),
+          access: __S(4843, __c151, 11),
           linkedAccounts: __S(320, __c10, 0),
-          appLinks: __S(4813, __c150, 13),
+          appLinks: __S(4845, __c151, 13),
         }),
       ).annotate({ identifier: "ResourceAccessDirectoryResponseAppsItem" });
     case 15:
-      return S.Array(__S(4814, __c150, 14));
+      return S.Array(__S(4846, __c151, 14));
     case 16:
       return S.Record(S.String, S.Unknown);
     case 17:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          auth: __S(4816, __c150, 16),
+          auth: __S(4848, __c151, 16),
           hosts: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({ identifier: "ResourceAccessDirectoryResponseAccountsItemProviderDefinition" });
@@ -37561,31 +37623,32 @@ function __c150(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          definition: __S(4817, __c150, 17),
+          definition: __S(4849, __c151, 17),
         }),
       ).annotate({ identifier: "ResourceAccessDirectoryResponseAccountsItemProvider" });
     case 19:
       return S.suspend(() =>
         S.Struct({
           account: __S(256, __c8, 0),
-          provider: __S(4818, __c150, 18),
+          provider: __S(4850, __c151, 18),
           signIn: S.Unknown,
           health: S.optional(__S(1635, __c51, 3)),
         }),
       ).annotate({ identifier: "ResourceAccessDirectoryResponseAccountsItem" });
     case 20:
-      return S.Array(__S(4819, __c150, 19));
+      return S.Array(__S(4851, __c151, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
           pendingApp: S.Boolean,
-          apps: __S(4815, __c150, 15),
-          accounts: __S(4820, __c150, 20),
+          deploymentsUnread: S.optional(S.Boolean),
+          apps: __S(4847, __c151, 15),
+          accounts: __S(4852, __c151, 20),
         }),
       ).annotate({ identifier: "ResourceAccessDirectoryResponse" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37615,7 +37678,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "ResourceAccessShareAppResponse" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37623,7 +37686,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "RevokeContextRequest" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37640,7 +37703,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "RevokeMcpConnectionRequest" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37666,7 +37729,7 @@ function __c154(j: number): any {
       });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37684,7 +37747,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "SchedulesAnswerRequest" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37705,7 +37768,7 @@ function __c156(j: number): any {
       });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37744,7 +37807,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "SchedulesConfigureResponse" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37786,18 +37849,18 @@ function __c158(j: number): any {
           input: S.Unknown,
           app: S.String,
           tool: S.String,
-          settings: S.NullOr(__S(5057, __c158, 1)),
+          settings: S.NullOr(__S(5089, __c159, 1)),
         }),
       ).annotate({ identifier: "SchedulesDefinitionsResponseBodyItem" });
     case 3:
-      return S.Array(__S(5058, __c158, 2));
+      return S.Array(__S(5090, __c159, 2));
     case 4:
-      return S.suspend(() => __S(5059, __c158, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(5091, __c159, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "SchedulesDefinitionsResponse",
       });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37833,7 +37896,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "SchedulesRunNowResponse" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37870,14 +37933,14 @@ function __c160(j: number): any {
         }),
       ).annotate({ identifier: "SchedulesRunsResponseBodyItem" });
     case 2:
-      return S.Array(__S(5121, __c160, 1));
+      return S.Array(__S(5153, __c161, 1));
     case 3:
-      return S.suspend(() => __S(5122, __c160, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(5154, __c161, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "SchedulesRunsResponse",
       });
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37890,12 +37953,12 @@ function __c161(j: number): any {
         ),
       ).annotate({ identifier: "SearchCatalogRequest" });
     case 1:
-      return S.suspend(() => __S(3781, __c118, 5).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3813, __c119, 5).pipe(T.RawResponseRoot())).annotate({
         identifier: "SearchCatalogResponse",
       });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37923,18 +37986,18 @@ function __c162(j: number): any {
         }),
       ).annotate({ identifier: "SearchFrameworkResponseItemsItem" });
     case 2:
-      return S.Array(__S(5185, __c162, 1));
+      return S.Array(__S(5217, __c163, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          reference: __S(6368, __c199, 0),
-          items: __S(5186, __c162, 2),
+          reference: __S(6400, __c200, 0),
+          items: __S(5218, __c163, 2),
           remaining: S.Number,
         }),
       ).annotate({ identifier: "SearchFrameworkResponse" });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37961,24 +38024,24 @@ function __c163(j: number): any {
           compatibility: S.optional(S.String),
           metadata: S.optional(__S(800, __c25, 0)),
           allowed_tools: S.optional(S.String.pipe(T.Body("allowed-tools"))),
-          files: __S(2305, __c72, 1),
+          files: __S(2337, __c73, 1),
         }),
       ).annotate({ identifier: "SkillsBundleResponseSkillsItem" });
     case 2:
-      return S.Array(__S(5217, __c163, 1));
+      return S.Array(__S(5249, __c164, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           revision: S.String,
-          app: __S(4032, __c126, 0),
+          app: __S(4064, __c127, 0),
           version: S.optional(S.String),
           deployment: S.optional(S.String),
-          skills: __S(5218, __c163, 2),
+          skills: __S(5250, __c164, 2),
         }),
       ).annotate({ identifier: "SkillsBundleResponse" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38004,7 +38067,7 @@ function __c164(j: number): any {
       });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38024,7 +38087,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "SubmitAccountRequest" });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38037,7 +38100,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "SubmitFeedbackRequest" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38058,7 +38121,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "SubscribeAppDataRequest" });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38080,7 +38143,7 @@ function __c168(j: number): any {
       });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38105,9 +38168,9 @@ function __c169(j: number): any {
         }),
       ).annotate({ identifier: "ToolCallsFiltersResponseMembersItem" });
     case 2:
-      return S.Array(__S(5409, __c169, 1));
+      return S.Array(__S(5441, __c170, 1));
     case 3:
-      return S.Array(__S(4096, __c128, 0));
+      return S.Array(__S(4128, __c129, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -38118,7 +38181,7 @@ function __c169(j: number): any {
         }),
       ).annotate({ identifier: "ToolCallsFiltersResponseAgentsItem" });
     case 5:
-      return S.Array(__S(5412, __c169, 4));
+      return S.Array(__S(5444, __c170, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -38131,23 +38194,23 @@ function __c169(j: number): any {
         identifier: "ToolCallsFiltersResponseAppRecordsItemRequirementsDatabaseValueFieldsValue",
       });
     case 7:
-      return S.Record(S.String, __S(5414, __c169, 6));
+      return S.Record(S.String, __S(5446, __c170, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          fields: __S(5415, __c169, 7),
+          fields: __S(5447, __c170, 7),
           indexes: __S(515, __c16, 3),
         }),
       ).annotate({ identifier: "ToolCallsFiltersResponseAppRecordsItemRequirementsDatabaseValue" });
     case 9:
-      return S.Record(S.String, __S(5416, __c169, 8));
+      return S.Record(S.String, __S(5448, __c170, 8));
     case 10:
       return S.Record(S.String, S.Unknown);
     case 11:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          auth: __S(5418, __c169, 10),
+          auth: __S(5450, __c170, 10),
           hosts: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({
@@ -38158,20 +38221,20 @@ function __c169(j: number): any {
         S.Struct({
           scope: S.optional(S.String),
           provider: S.String,
-          definition: __S(5419, __c169, 11),
+          definition: __S(5451, __c170, 11),
           cardinality: S.String,
           health: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ToolCallsFiltersResponseAppRecordsItemRequirementsAccountsValue" });
     case 13:
-      return S.Record(S.String, __S(5420, __c169, 12));
+      return S.Record(S.String, __S(5452, __c170, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           capabilities: S.optional(__S(513, __c16, 1)),
-          database: S.optional(__S(5417, __c169, 9)),
+          database: S.optional(__S(5449, __c170, 9)),
           sql: S.optional(S.Boolean),
-          accounts: __S(5421, __c169, 13),
+          accounts: __S(5453, __c170, 13),
           events: S.optional(__S(517, __c16, 5)),
           icons: S.optional(__S(481, __c15, 1)),
         }),
@@ -38188,27 +38251,28 @@ function __c169(j: number): any {
           activeVersion: S.optional(S.NullOr(S.String)),
           activeDeployment: S.optional(S.NullOr(S.String)),
           copiedFrom: S.NullOr(__S(512, __c16, 0)),
-          requirements: __S(5422, __c169, 14),
+          requirements: __S(5454, __c170, 14),
           accounts: S.optional(__S(548, __c17, 4)),
           hostDeployment: S.optional(S.String),
+          deleting: S.optional(S.Boolean),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "ToolCallsFiltersResponseAppRecordsItem" });
     case 16:
-      return S.Array(__S(5423, __c169, 15));
+      return S.Array(__S(5455, __c170, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          members: __S(5410, __c169, 2),
-          apps: __S(5411, __c169, 3),
-          agents: __S(5413, __c169, 5),
-          connections: __S(5411, __c169, 3),
-          appRecords: __S(5424, __c169, 16),
+          members: __S(5442, __c170, 2),
+          apps: __S(5443, __c170, 3),
+          agents: __S(5445, __c170, 5),
+          connections: __S(5443, __c170, 3),
+          appRecords: __S(5456, __c170, 16),
         }),
       ).annotate({ identifier: "ToolCallsFiltersResponse" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38231,7 +38295,7 @@ function __c170(j: number): any {
       });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38253,7 +38317,7 @@ function __c171(j: number): any {
       });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38275,7 +38339,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "ToolsCallRequest" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38302,11 +38366,11 @@ function __c173(j: number): any {
         }),
       ).annotate({ identifier: "ToolsIndexResponseItemsItemSchedulesItem" });
     case 2:
-      return S.Array(__S(5537, __c173, 1));
+      return S.Array(__S(5569, __c174, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          schedules: S.optional(__S(5538, __c173, 2)),
+          schedules: S.optional(__S(5570, __c174, 2)),
           name: S.String,
           router: S.optional(S.String),
           tags: S.optional(__S(320, __c10, 0)),
@@ -38314,14 +38378,14 @@ function __c173(j: number): any {
           readOnly: S.optional(S.Boolean),
           kindConfirmed: S.optional(S.Boolean),
           title: S.optional(S.String),
-          annotations: S.optional(__S(3168, __c99, 0)),
+          annotations: S.optional(__S(3200, __c100, 0)),
           app: S.String,
           version: S.optional(S.String),
           deployment: S.optional(S.String),
         }),
       ).annotate({ identifier: "ToolsIndexResponseItemsItem" });
     case 4:
-      return S.Array(__S(5539, __c173, 3));
+      return S.Array(__S(5571, __c174, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -38335,20 +38399,20 @@ function __c173(j: number): any {
         }),
       ).annotate({ identifier: "ToolsIndexResponseRoutersItem" });
     case 6:
-      return S.Array(__S(5541, __c173, 5));
+      return S.Array(__S(5573, __c174, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
           deployment: S.optional(S.String),
-          accounts: __S(4161, __c130, 1),
-          items: __S(5540, __c173, 4),
-          routers: __S(5542, __c173, 6),
+          accounts: __S(4193, __c131, 1),
+          items: __S(5572, __c174, 4),
+          routers: __S(5574, __c174, 6),
         }),
       ).annotate({ identifier: "ToolsIndexResponse" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38367,7 +38431,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "UnlinkAppAccountRequest" });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38378,7 +38442,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "UnlinkAppAccountResponse" });
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38397,7 +38461,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "UnlinkUserAccountRequest" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38420,7 +38484,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "UnpublishAppResponse" });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38439,7 +38503,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "UpdateAccountRequest" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38460,7 +38524,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "UpdateGroupRequest" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -38468,20 +38532,20 @@ function __c180(j: number): any {
       return S.suspend(() =>
         S.Struct({
           app: S.String,
-          runsAs: __S(5760, __c180, 0),
+          runsAs: __S(5792, __c181, 0),
           tools: S.Unknown,
           events: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "UpdateMcpConnectionRequestAppsItem" });
     case 2:
-      return S.Array(__S(5761, __c180, 1));
+      return S.Array(__S(5793, __c181, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           organization: S.String.pipe(T.Label()),
           connection: S.String.pipe(T.Label()),
           name: S.String,
-          apps: __S(5762, __c180, 2),
+          apps: __S(5794, __c181, 2),
           toolMode: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -38497,17 +38561,17 @@ function __c180(j: number): any {
       return S.suspend(() =>
         S.Struct({
           app: S.String,
-          runsAs: __S(5764, __c180, 4),
+          runsAs: __S(5796, __c181, 4),
           tools: S.Unknown,
           events: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "UpdateMcpConnectionResponsePolicyAppsItem" });
     case 6:
-      return S.Array(__S(5765, __c180, 5));
+      return S.Array(__S(5797, __c181, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          apps: __S(5766, __c180, 6),
+          apps: __S(5798, __c181, 6),
         }),
       ).annotate({ identifier: "UpdateMcpConnectionResponsePolicy" });
     case 8:
@@ -38515,7 +38579,7 @@ function __c180(j: number): any {
         S.Struct({
           id: S.String,
           name: S.String,
-          policy: __S(5767, __c180, 7),
+          policy: __S(5799, __c181, 7),
           toolMode: S.optional(S.String),
           createdAt: S.String,
           updatedAt: S.String,
@@ -38524,7 +38588,7 @@ function __c180(j: number): any {
       ).annotate({ identifier: "UpdateMcpConnectionResponse" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38557,13 +38621,13 @@ function __c181(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          client: __S(3904, __c122, 0),
-          access: __S(5793, __c181, 1),
+          client: __S(3936, __c123, 0),
+          access: __S(5825, __c182, 1),
         }),
       ).annotate({ identifier: "UpdateOauthClientResponse" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38602,7 +38666,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "UpdateScheduleResponse" });
   }
 }
-function __c183(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38621,7 +38685,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "UploadOrganizationIconResponse" });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38657,7 +38721,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "WebhooksConfigureSourceResponse" });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38675,7 +38739,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "WebhooksConfirmRemovalRequest" });
   }
 }
-function __c186(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38704,18 +38768,18 @@ function __c186(j: number): any {
           name: S.String,
           account: S.String,
           configSchema: S.Unknown,
-          setup: S.optional(__S(5953, __c186, 1)),
+          setup: S.optional(__S(5985, __c187, 1)),
         }),
       ).annotate({ identifier: "WebhooksDefinitionsResponseBodyItem" });
     case 3:
-      return S.Array(__S(5954, __c186, 2));
+      return S.Array(__S(5986, __c187, 2));
     case 4:
-      return S.suspend(() => __S(5955, __c186, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(5987, __c187, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "WebhooksDefinitionsResponse",
       });
   }
 }
-function __c187(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38733,7 +38797,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "WebhookSetupConfirmRemovalRequest" });
   }
 }
-function __c188(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38751,7 +38815,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "WebhooksReconcileRequest" });
   }
 }
-function __c189(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38778,14 +38842,14 @@ function __c189(j: number): any {
         }),
       ).annotate({ identifier: "WebhooksSavedDeliveriesResponseBodyItem" });
     case 2:
-      return S.Array(__S(6049, __c189, 1));
+      return S.Array(__S(6081, __c190, 1));
     case 3:
-      return S.suspend(() => __S(6050, __c189, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(6082, __c190, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "WebhooksSavedDeliveriesResponse",
       });
   }
 }
-function __c190(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38809,7 +38873,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "WebhooksSetupLinkResponse" });
   }
 }
-function __c191(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38844,14 +38908,14 @@ function __c191(j: number): any {
         }),
       ).annotate({ identifier: "WebhooksSourcesResponseBodyItem" });
     case 2:
-      return S.Array(__S(6113, __c191, 1));
+      return S.Array(__S(6145, __c192, 1));
     case 3:
-      return S.suspend(() => __S(6114, __c191, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(6146, __c192, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "WebhooksSourcesResponse",
       });
   }
 }
-function __c192(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38878,14 +38942,14 @@ function __c192(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowsDefinitionsResponseBodyItem" });
     case 2:
-      return S.Array(__S(6145, __c192, 1));
+      return S.Array(__S(6177, __c193, 1));
     case 3:
-      return S.suspend(() => __S(6146, __c192, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(6178, __c193, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "WorkflowsDefinitionsResponse",
       });
   }
 }
-function __c193(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38897,7 +38961,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "CatalogFeedUnavailableEncoded" });
   }
 }
-function __c194(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38908,7 +38972,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "ScheduleInvalidEncoded" });
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38920,7 +38984,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "ConnectedAgentNotFoundEncoded" });
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38932,7 +38996,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "ConnectionNotFoundEncoded" });
   }
 }
-function __c197(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38945,7 +39009,7 @@ function __c197(j: number): any {
       ).annotate({ identifier: "DeployLimitReachedEncoded" });
   }
 }
-function __c198(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38956,7 +39020,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "FeedbackDisabledEncoded" });
   }
 }
-function __c199(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38969,13 +39033,13 @@ function __c199(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _tag: S.String,
-          served: __S(6368, __c199, 0),
+          served: __S(6400, __c200, 0),
           message: S.String,
         }),
       ).annotate({ identifier: "FrameworkVersionMismatchEncoded" });
   }
 }
-function __c200(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38989,7 +39053,7 @@ function __c200(j: number): any {
       ).annotate({ identifier: "AccountConnectionRefusedEncoded" });
   }
 }
-function __c201(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39002,7 +39066,7 @@ function __c201(j: number): any {
       ).annotate({ identifier: "ProviderNotFoundEncoded" });
   }
 }
-function __c202(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39019,7 +39083,7 @@ function __c202(j: number): any {
           _tag: S.String,
           account: S.String,
           reason: S.String,
-          cause: S.optional(S.NullOr(__S(6464, __c202, 0))),
+          cause: S.optional(S.NullOr(__S(6496, __c203, 0))),
           retryAfter: S.optional(S.NullOr(S.String)),
           message: S.String,
           recovery: __S(64, __c2, 0),
@@ -39027,7 +39091,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "OAuthRenewalFailedEncoded" });
   }
 }
-function __c203(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39037,20 +39101,20 @@ function __c203(j: number): any {
         }),
       ).annotate({ identifier: "RequestInvalidEncodedIssuesItem" });
     case 1:
-      return S.Array(__S(6496, __c203, 0));
+      return S.Array(__S(6528, __c204, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           _tag: S.String,
           part: S.optional(S.String),
-          issues: S.optional(__S(6497, __c203, 1)),
+          issues: S.optional(__S(6529, __c204, 1)),
           message: S.String,
           recovery: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "RequestInvalidEncoded" });
   }
 }
-function __c204(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39066,7 +39130,7 @@ function __c204(j: number): any {
       ).annotate({ identifier: "RequirementMismatchEncoded" });
   }
 }
-function __c205(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39079,7 +39143,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "AccountNotFoundEncoded" });
   }
 }
-function __c206(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39093,7 +39157,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "StorageErrorEncoded" });
   }
 }
-function __c207(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

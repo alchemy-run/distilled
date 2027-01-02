@@ -6,8 +6,9 @@
  * `core/protocol-rest`:
  *
  *   request:  credentials -> `Authorization: Bearer <apiKey>` + base URL
- *             (default https://sentry.io), resolved from the
- *             calling fiber on every request. Paths already include `/api/0`.
+ *             (default https://sentry.io) + `/api/0`, resolved from the
+ *             calling fiber on every request. The spec's server URL ends in
+ *             `/api/0` and its paths leave it out.
  *
  *   response: 2xx JSON is the payload (sensitive members delivered as
  *             `Redacted`); non-2xx `{ detail?, code?, message }` bodies map to
@@ -39,7 +40,8 @@ export const SentryProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
-  baseUrl: (creds) => creds.apiBaseUrl,
+  baseUrl: (creds) =>
+    creds.apiBaseUrl.endsWith("/api/0") ? creds.apiBaseUrl : `${creds.apiBaseUrl}/api/0`,
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),

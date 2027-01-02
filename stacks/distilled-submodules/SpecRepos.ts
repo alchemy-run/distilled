@@ -94,6 +94,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "confluence" },
   { package: "convex" },
   { package: "coolify" },
+  { package: "cubicle" },
   { package: "customerio" },
   { package: "datadog" },
   { package: "daytona" },

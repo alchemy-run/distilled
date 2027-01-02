@@ -152,10 +152,10 @@ export interface UpdateNotificationSettingAccountsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The specific fields that should be updated. The only editable field is notification_setting. */
-  updateMask?: string | undefined;
   /** Required. The resource name this setting is for. This is of the form `accounts/{account_id}/notificationSetting`. */
   name: string;
+  /** Required. The specific fields that should be updated. The only editable field is notification_setting. */
+  updateMask?: string | undefined;
 }
 export type GetNotificationSettingAccountsError = NotFound | Forbidden | GcpOpError;
 /** Returns the pubsub notification settings for the account. */
@@ -238,8 +238,8 @@ function __c2(j: number): any {
           __S(3, __c1, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({

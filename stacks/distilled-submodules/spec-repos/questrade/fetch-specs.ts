@@ -29,9 +29,10 @@
  *
  * Since 2026-12 the site's Cloudflare bot filter answers 403 to Node's fetch
  * and plain curl from GitHub-hosted runners, whatever the headers. Requests
- * pass when they carry Chrome's TLS handshake, so the script fetches through a
- * pinned curl-impersonate build, retries the 403s it still gets now and then,
- * and keeps a user agent that names the mirror.
+ * pass when they carry a browser's TLS handshake, so the script fetches through
+ * a pinned curl-impersonate build, retries the 403s it still gets now and then,
+ * and keeps a user agent that names the mirror. On runners the Firefox
+ * handshake passed 96 of 96 requests and Chrome's about 60%.
  */
 
 import { execFile } from "node:child_process";
@@ -54,7 +55,7 @@ const USER_AGENT =
 const MIN_OPERATION_PAGES = 15;
 
 const CURL_IMPERSONATE_VERSION = "v2.5.0";
-const CURL_IMPERSONATE_TARGET = "chrome154";
+const CURL_IMPERSONATE_TARGET = "firefox160";
 /** Release assets of github.com/lexiforest/curl-impersonate, by `${platform}-${arch}`. */
 const CURL_IMPERSONATE_BUILDS: Record<string, { asset: string; sha256: string }> = {
   "linux-x64": {
@@ -404,7 +405,8 @@ const listJson = async (dir: string): Promise<string[]> => {
     .map((e) => join(e.parentPath, e.name));
 };
 
-const entries = sidebar(await fetchHtml(INDEX_URL));
+const indexHtml = await fetchHtml(INDEX_URL);
+const entries = sidebar(indexHtml);
 const operations = entries.filter((e) => e.path.includes("/rest-operations/"));
 if (operations.length < MIN_OPERATION_PAGES) {
   throw new Error(
@@ -416,7 +418,7 @@ if (operations.length < MIN_OPERATION_PAGES) {
 const pages = new Map<string, Page>();
 for (const entry of entries) {
   const url = `${ORIGIN}${entry.path}`;
-  const page = parsePage(await fetchHtml(url), url);
+  const page = parsePage(url === INDEX_URL ? indexHtml : await fetchHtml(url), url);
   if (entry.path.includes("/rest-operations/") && !page.blocks.some((b) => b.type === "table")) {
     throw new Error(`${url}: an operation page with no table — the page layout changed`);
   }

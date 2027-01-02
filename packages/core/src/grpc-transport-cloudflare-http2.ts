@@ -22,10 +22,17 @@
  * `Stream` that reads frames off the socket in the caller's fiber and closes
  * it when the stream ends or the reader stops, and the trailers settle when
  * it ends.
+ *
+ * A `Stream` request body is sent as it is produced while the response is
+ * read: one fiber reads the socket and another writes the body, and both stop
+ * when the socket closes. A body that fails, or a call let go early, closes
+ * the socket without ending the HTTP/2 stream, so the server never takes a
+ * broken body for a complete one.
  */
 
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import type * as Fiber from "effect/Fiber";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientError from "effect/http/HttpClientError";
 import type * as HttpClientRequest from "effect/http/HttpClientRequest";
@@ -39,6 +46,7 @@ import {
   hasNoBody,
   resetTrailers,
   respond,
+  sendsWhileReceiving,
   type Trailers,
 } from "./grpc-transport.ts";
 import { encode, type HeaderField, makeDecoder, MAX_HEADER_LIST_SIZE } from "./hpack.ts";
@@ -197,14 +205,19 @@ const transportError = (request: HttpClientRequest.HttpClientRequest, cause: unk
 
 /**
  * Close `socket` once, from whichever comes first: the body ends, its reader
- * stops, the exchange fails, or `signal` aborts.
+ * stops, the exchange fails, or `signal` aborts. It stops `fibers` too.
  */
-const closer = (socket: Socket, signal: AbortSignal): Effect.Effect<void> => {
+const closer = (
+  socket: Socket,
+  signal: AbortSignal,
+  fibers: ReadonlyArray<Fiber.Fiber<void, unknown>>,
+): Effect.Effect<void> => {
   let closed = false;
   const markClosed = () => {
     if (closed) return false;
     closed = true;
     signal.removeEventListener("abort", onAbort);
+    for (const fiber of fibers) fiber.interruptUnsafe();
     return true;
   };
   const onAbort = () => {
@@ -227,9 +240,9 @@ const closer = (socket: Socket, signal: AbortSignal): Effect.Effect<void> => {
 /** Send `request` and read the response head; the body streams afterwards. */
 const send = (request: HttpClientRequest.HttpClientRequest, url: URL, signal: AbortSignal) =>
   Effect.gen(function* () {
-    // A gRPC request is one frame of octets. Any other body would be left
-    // behind, so it is refused before a connection is opened.
-    if (request.body._tag !== "Uint8Array" && request.body._tag !== "Empty") {
+    // A gRPC request is octets, whole or as a stream. Any other body would be
+    // left behind, so it is refused before a connection is opened.
+    if (!["Uint8Array", "Stream", "Empty"].includes(request.body._tag)) {
       return yield* Effect.fail(
         new ProtocolViolation(`a ${request.body._tag} request body cannot be sent`),
       );
@@ -244,9 +257,10 @@ const send = (request: HttpClientRequest.HttpClientRequest, url: URL, signal: Ab
         ),
       catch: (cause) => cause,
     });
-    const close = closer(socket, signal);
+    const fibers: Array<Fiber.Fiber<void, unknown>> = [];
+    const close = closer(socket, signal, fibers);
     // A call that fails before it returns a body leaves no one else to close the socket.
-    return yield* exchange(request, url, socket, close).pipe(
+    return yield* exchange(request, url, socket, close, fibers).pipe(
       Effect.flatMap((reply) => respond(request, reply)),
       Effect.onError(() => close),
     );
@@ -258,6 +272,7 @@ const exchange = (
   url: URL,
   socket: Socket,
   close: Effect.Effect<void>,
+  fibers: Array<Fiber.Fiber<void, unknown>>,
 ): Effect.Effect<Reply, unknown> =>
   Effect.suspend(() => {
     const tls = url.protocol === "https:";
@@ -475,6 +490,52 @@ const exchange = (
     });
 
     const body = request.body._tag === "Uint8Array" ? request.body.body : new Uint8Array(0);
+    const bodyStream = request.body._tag === "Stream" ? request.body.stream : undefined;
+
+    const endOnFailure = Effect.catch((cause: unknown) =>
+      Effect.sync(() => {
+        if (ended) return;
+        failure = { cause };
+        ended = true;
+      }),
+    );
+
+    // With a streamed body a fiber of its own reads the socket, so that the
+    // server's windows reach the writer while nobody reads the reply. What it
+    // keeps is bounded by RECEIVE_WINDOW.
+    let changed = Deferred.makeUnsafe<void>();
+    const notify = () => {
+      const before = changed;
+      changed = Deferred.makeUnsafe<void>();
+      Deferred.doneUnsafe(before, Effect.void);
+    };
+    /** Waits for the server. Take it before the check it waits on, or a change in between is lost. */
+    const more = (): Effect.Effect<void, unknown> =>
+      bodyStream === undefined ? step : Deferred.await(changed);
+
+    /** With a streamed body, a write that fails leaves it to the reader to say how the call ended. */
+    const writeData = (bytes: Uint8Array): Effect.Effect<void, unknown> =>
+      bodyStream === undefined ? write(bytes) : Effect.catch(write(bytes), () => Effect.never);
+
+    /** Sends octets as far as the server's windows allow; a full window waits for its WINDOW_UPDATE. */
+    const sendData = (octets: Uint8Array, endStream: boolean): Effect.Effect<void, unknown> =>
+      Effect.gen(function* () {
+        for (let at = 0; at < octets.length && !ended;) {
+          const wait = more();
+          const size = Math.min(sendWindow, streamSendWindow, peerMaxFrame, octets.length - at);
+          if (size <= 0) {
+            yield* wait;
+            continue;
+          }
+          const last = endStream && at + size === octets.length;
+          yield* writeData(
+            frame(DATA, last ? END_STREAM : 0, STREAM, octets.subarray(at, at + size)),
+          );
+          sendWindow -= size;
+          streamSendWindow -= size;
+          at += size;
+        }
+      });
     const fields: HeaderField[] = [
       [":method", request.method],
       [":scheme", tls ? "https" : "http"],
@@ -494,44 +555,52 @@ const exchange = (
             [SETTINGS_MAX_HEADER_LIST_SIZE, MAX_HEADER_LIST_SIZE],
           ]),
           frame(WINDOW_UPDATE, 0, 0, uint32Payload(RECEIVE_WINDOW - DEFAULT_WINDOW)),
-          ...headerFrames(encode(fields), body.length === 0),
+          ...headerFrames(encode(fields), body.length === 0 && bodyStream === undefined),
         ]),
       );
 
-      // The body goes out as far as the server's windows allow; a full window
-      // waits for the server's WINDOW_UPDATE.
-      for (let at = 0; at < body.length && !ended;) {
-        const size = Math.min(sendWindow, streamSendWindow, peerMaxFrame, body.length - at);
-        if (size <= 0) {
-          yield* step;
-          continue;
-        }
-        const last = at + size === body.length;
-        yield* write(frame(DATA, last ? END_STREAM : 0, STREAM, body.subarray(at, at + size)));
-        sendWindow -= size;
-        streamSendWindow -= size;
-        at += size;
+      if (bodyStream === undefined) {
+        yield* sendData(body, true);
+      } else {
+        const writer = yield* Stream.runForEach(bodyStream, (octets) =>
+          sendData(octets, false),
+        ).pipe(
+          Effect.andThen(
+            Effect.suspend(() =>
+              ended ? Effect.void : writeData(frame(DATA, END_STREAM, STREAM, new Uint8Array(0))),
+            ),
+          ),
+          endOnFailure,
+          Effect.ensuring(Effect.sync(notify)),
+          Effect.forkDetach,
+        );
+        const reader = yield* Effect.gen(function* () {
+          while (!ended) {
+            yield* step.pipe(endOnFailure);
+            notify();
+          }
+          // The call is over, so the server wants no more of the body.
+          writer.interruptUnsafe();
+        }).pipe(Effect.forkDetach);
+        fibers.push(writer, reader);
       }
 
-      while (responseHeaders === undefined) {
+      for (;;) {
+        const wait = more();
+        if (responseHeaders !== undefined) break;
         // Before its headers a stream only ends by failing.
         if (failure !== undefined) return yield* Effect.fail(failure.cause);
-        yield* step;
+        yield* wait;
       }
       const head = responseHeaders;
       // A stream that already ended, or a reply with no body, needs the socket no more.
       if (ended || hasNoBody(status)) yield* close;
 
       const trailersDone = yield* Deferred.make<Trailers, unknown>();
-      const endOnFailure = Effect.catch((cause: unknown) =>
-        Effect.sync(() => {
-          failure = { cause };
-          ended = true;
-        }),
-      );
       /** The next reply octets, or `undefined` once the stream has ended. */
       const next: Effect.Effect<Uint8Array[] | undefined, unknown> = Effect.gen(function* () {
         for (;;) {
+          const wait = more();
           if (unacknowledged >= WINDOW_STEP && !ended) {
             const increment = uint32Payload(unacknowledged);
             unacknowledged = 0;
@@ -549,7 +618,7 @@ const exchange = (
             yield* Deferred.succeed(trailersDone, trailers);
             return undefined;
           }
-          yield* step.pipe(endOnFailure);
+          yield* wait.pipe(endOnFailure);
         }
       });
       const stream = Stream.unfold(undefined, () =>
@@ -579,10 +648,12 @@ const exchange = (
   });
 
 /** An `HttpClient` that sends each request as an HTTP/2 stream on its own `cloudflare:sockets` socket. */
-export const client: HttpClient.HttpClient = /*@__PURE__*/ HttpClient.make((request, url, signal) =>
-  Effect.andThen(
-    checkHeaders(request),
-    Effect.mapError(send(request, url, signal), (cause) => transportError(request, cause)),
+export const client: HttpClient.HttpClient = /*@__PURE__*/ sendsWhileReceiving(
+  HttpClient.make((request, url, signal) =>
+    Effect.andThen(
+      checkHeaders(request),
+      Effect.mapError(send(request, url, signal), (cause) => transportError(request, cause)),
+    ),
   ),
 );
 

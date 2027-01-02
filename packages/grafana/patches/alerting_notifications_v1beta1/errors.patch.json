@@ -1,0 +1,433 @@
+{
+  "description": "The spec lists no errors for these operations, so every refusal was a bare `Conflict` or `BadRequest`. Grafana's `Status` body names the cause in `details.uid`, always under `alerting.notifications.` (left out here). Each answer below was seen on Grafana 13.4.0 (OSS, Docker) on 2027-01-02, through the SDK. `AlreadyExists`: a taken `metadata.name` answers 409 `receivers.uidExists`, `time-intervals.uidExists`, `templates.uidExists` or `routes.exists`, and 400 `inhibition-rules.nameExists`. A taken title answers 409 `receivers.exists` on create but 400 `receivers.invalid`, `Invalid receiver: 'name \"one\" already exists'`, on replace and update; a taken time interval or template name answers 400 `time-intervals.nameExists` or `templates.nameExists` on all three. `receivers.invalid` is also the answer to a bad setting (`Invalid receiver: 'unknown integration type: nope'`) and to an integration `uid` that is taken (`Invalid receiver: 'integration with UID \"i1\" already exists'`), which says nothing about this receiver's name, so that matcher reads the message too and both stay `BadRequest`. `InUse`: `DELETE …/receivers/{name}` answers 409 `receivers.used` (`Receiver is used by one or more routes`, `Receiver is used by 1 rule(s)`), and `DELETE …/timeintervals/{name}` 409 `time-intervals.used`. `VersionMismatch`: a stale `metadata.resourceVersion` answers 409 `receivers.conflict`, `routes.conflict`, or plain `conflict` for the other three. Replacing a receiver or a routing tree without one answers the same as a stale one: `Provided version '' of receiver 'two' does not match current version …`. The org's alerting setup is one document to Grafana, so a create, replace, update or delete of any of the five that overlaps another write answers 409 `alertmanager.versionConflict`, `The Alertmanager configuration has changed since it was last loaded. Reload and try again.`; 24 at once of each operation gave it every time. `ReferenceNotFound`: a routing tree that names a missing receiver or time interval answers 400 `routes.invalidFormat`, `Invalid format of the submitted route: receiver 'gone' does not exist. Correct the payload and try again.` The matcher starts at the beginning of the message, because the same uid answers a repeated label: `duplicated label \"does not exist\" in group_by`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#AlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "distilled.errors#categories": ["AlreadyExistsError"],
+          "smithy.api#documentation": "An object with this name or title already exists.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/details/uid": "alerting.notifications.receivers.uidExists"
+              }
+            },
+            {
+              "status": 409,
+              "body": {
+                "/details/uid": "alerting.notifications.receivers.exists"
+              }
+            },
+            {
+              "status": 400,
+              "message": {
+                "matches": "^Invalid receiver: 'name \".*\" already exists'$"
+              },
+              "body": {
+                "/details/uid": "alerting.notifications.receivers.invalid"
+              }
+            },
+            {
+              "status": 409,
+              "body": {
+                "/details/uid": "alerting.notifications.routes.exists"
+              }
+            },
+            {
+              "status": 409,
+              "body": {
+                "/details/uid": "alerting.notifications.time-intervals.uidExists"
+              }
+            },
+            {
+              "status": 400,
+              "body": {
+                "/details/uid": "alerting.notifications.time-intervals.nameExists"
+              }
+            },
+            {
+              "status": 409,
+              "body": {
+                "/details/uid": "alerting.notifications.templates.uidExists"
+              }
+            },
+            {
+              "status": 400,
+              "body": {
+                "/details/uid": "alerting.notifications.templates.nameExists"
+              }
+            },
+            {
+              "status": 400,
+              "body": {
+                "/details/uid": "alerting.notifications.inhibition-rules.nameExists"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#InUse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "distilled.errors#categories": ["DependencyViolationError"],
+          "smithy.api#documentation": "A routing tree or an alert rule still uses it.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/details/uid": "alerting.notifications.receivers.used"
+              }
+            },
+            {
+              "status": 409,
+              "body": {
+                "/details/uid": "alerting.notifications.time-intervals.used"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#VersionMismatch",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The object changed since the `resourceVersion` sent, or another write to the organization's alerting setup came between; read it again and retry.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/details/uid": "alerting.notifications.receivers.conflict"
+              }
+            },
+            {
+              "status": 409,
+              "body": {
+                "/details/uid": "alerting.notifications.routes.conflict"
+              }
+            },
+            {
+              "status": 409,
+              "body": {
+                "/details/uid": "alerting.notifications.conflict"
+              }
+            },
+            {
+              "status": 409,
+              "body": {
+                "/details/uid": "alerting.notifications.alertmanager.versionConflict"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReferenceNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The routing tree names a receiver or a time interval that does not exist.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "matches": "^Invalid format of the submitted route: (receiver|(mute|active) time interval) '[\\s\\S]*' does not exist"
+              },
+              "body": {
+                "/details/uid": "alerting.notifications.routes.invalidFormat"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#CreateReceiver/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#AlreadyExists"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReplaceReceiver/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#AlreadyExists"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#UpdateReceiver/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#AlreadyExists"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#DeleteReceiver/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#InUse"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#CreateRoutingTree/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#AlreadyExists"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#ReferenceNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReplaceRoutingTree/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#ReferenceNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#UpdateRoutingTree/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#ReferenceNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#DeleteRoutingTree/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#CreateTimeInterval/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#AlreadyExists"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReplaceTimeInterval/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#AlreadyExists"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#UpdateTimeInterval/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#AlreadyExists"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#DeleteTimeInterval/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#InUse"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#CreateTemplateGroup/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#AlreadyExists"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReplaceTemplateGroup/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#AlreadyExists"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#UpdateTemplateGroup/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#AlreadyExists"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#DeleteTemplateGroup/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#CreateInhibitionRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#AlreadyExists"
+        },
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReplaceInhibitionRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#UpdateInhibitionRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#DeleteInhibitionRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.notifications.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    }
+  ]
+}
