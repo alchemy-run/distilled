@@ -1,14 +1,20 @@
 #!/usr/bin/env node
 /**
- * Mirrors the control API description of Rex's latest stable release into
- * ../specs/. Rex publishes no schema file: a running server describes itself.
+ * Mirrors the control API description of a Rex stable release into ../specs/.
+ * Rex publishes no schema file: a running server describes itself.
  *
- * This downloads the release archive, checks its SHA-256, starts the server in
- * a temporary home directory, and reads from it:
+ * This downloads the archive of the release that `REX` names, checks it against
+ * the SHA-256 written here, starts the server in a temporary home directory,
+ * and reads from it:
  *   - `GET /api/help`, every method with its JSON Schemas
  *   - `GET /llms.txt`, the API reference, the only description of the events
  *     on the control connection
  *   - `block_creator.list`, the events of each block type
+ *
+ * The mirror's job holds the key that files issues in alchemy-run/distilled,
+ * so it runs only an archive whose hash is reviewed here. When Rex's stable
+ * channel moves to another release, the fetch fails until `REX` names it: copy
+ * `version`, `commit` and the two `sha256` values from `RELEASE_URL`.
  *
  * Needs Linux on x64 or arm64, and `tar`.
  *
@@ -30,6 +36,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const RELEASE_URL = "https://blob.superlogical.com/api/releases/rex/stable";
+const REX = {
+  version: "1.0.1",
+  commit: "fd6318a2a8b1aeb29f554dc25d55aaaa8febbdb0",
+  sha256: {
+    "rex-linux-amd64.tar.gz": "5edbd023e837b88cc376b547ac0c8408091930ba61cb941e5b429da1e22a19ac",
+    "rex-linux-arm64.tar.gz": "8668f9a895c444e18c6df83094e290cdb920c5ae7cbc92eb4d3e12fc10d05cea",
+  },
+} as const;
 const SPECS_DIR = "../specs";
 const TIMEOUT_MS = 120_000;
 
@@ -77,15 +91,19 @@ const writeJson = (file: string, value: unknown) =>
   write(file, `${JSON.stringify(value, null, 2)}\n`);
 
 async function main() {
-  const filename = `rex-linux-${process.arch === "arm64" ? "arm64" : "amd64"}.tar.gz`;
+  const filename = `rex-linux-${process.arch === "arm64" ? "arm64" : "amd64"}.tar.gz` as const;
   const release = (await (await download(RELEASE_URL)).json()) as Json;
-  const artifact = release.artifacts?.find((item: Json) => item.filename === filename);
-  if (artifact === undefined) throw new Error(`${RELEASE_URL} lists no ${filename}`);
+  if (release.version !== REX.version || release.commit !== REX.commit) {
+    throw new Error(
+      `Rex stable is ${release.version} (${release.commit}), this script pins ${REX.version} (${REX.commit}): update REX in fetch-specs.ts`,
+    );
+  }
 
-  const archive = Buffer.from(await (await download(artifact.downloadUrl)).arrayBuffer());
+  const url = `https://blob.superlogical.com/download/rex/stable/${REX.commit}/${filename}`;
+  const archive = Buffer.from(await (await download(url)).arrayBuffer());
   const sha256 = createHash("sha256").update(archive).digest("hex");
-  if (sha256 !== artifact.sha256) {
-    throw new Error(`${filename} has SHA-256 ${sha256}, the release lists ${artifact.sha256}`);
+  if (sha256 !== REX.sha256[filename]) {
+    throw new Error(`${url} has SHA-256 ${sha256}, expected ${REX.sha256[filename]}`);
   }
 
   const home = mkdtempSync(join(tmpdir(), "rex-"));
