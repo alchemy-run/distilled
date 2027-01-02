@@ -30165,11 +30165,11 @@ export interface ReplicationCommonIndexSchema {
   number_of_replicas?: number | undefined;
 }
 export interface ReplicationUpdateSettingsRequestSettings {
+  index?: ReplicationCommonIndexSchema | undefined;
   /** The number of shards for the index. */
   index_number_of_shards?: number | undefined;
   /** The number of replicas for the index. */
   index_number_of_replicas?: number | undefined;
-  index?: ReplicationCommonIndexSchema | undefined;
 }
 export interface ReplicationUpdateSettingsRequest {
   /** The name of the data stream, index, or index alias to perform bulk actions on. */
@@ -66711,9 +66711,9 @@ function __c547(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          index: S.optional(__S(17504, __c547, 0)),
           index_number_of_shards: S.optional(S.Number.pipe(T.Body("index.number_of_shards"))),
           index_number_of_replicas: S.optional(S.Number.pipe(T.Body("index.number_of_replicas"))),
-          index: S.optional(__S(17504, __c547, 0)),
         }),
       ).annotate({ identifier: "ReplicationUpdateSettingsRequestSettings" });
     case 2:
