@@ -20,6 +20,7 @@ import { markIdempotencyKeyHeaders } from "./idempotency.ts";
 import { MESSAGE_TRAIT } from "./message-trait.ts";
 import { diffModels } from "./model-diff.ts";
 import { listModels, modelText, readModelText, writeModelText } from "./models.ts";
+import { isPrelude } from "./naming.ts";
 import {
   applyDeferredRename,
   RENAME_METADATA_KEY,
@@ -242,7 +243,7 @@ export const danglingTargets = (model: { shapes?: Record<string, any> }): string
     if (node === null || typeof node !== "object") return;
     for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
       if (key === "target" && typeof value === "string") {
-        if (!value.startsWith("smithy.") && !ids.has(value)) {
+        if (!isPrelude(value) && !ids.has(value)) {
           out.push(`${owner} → ${value}`);
         }
       } else {

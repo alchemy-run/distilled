@@ -45,6 +45,7 @@ import { MESSAGE_TRAIT } from "./message-trait.ts";
 import {
   camel as _camel,
   identifierOrThrow,
+  isPrelude,
   local,
   lowerFirst,
   oneLine,
@@ -1048,6 +1049,16 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   const reachable = reachableFrom(shapes, roots, shapeDeps);
   const order = topoOrder(shapes, reachable, shapeDeps);
   const indexOf = orderIndex(order);
+  const resolvedOrThrow = (owner: string, target: unknown): void => {
+    if (typeof target === "string" && (isPrelude(target) || Object.hasOwn(shapes, target))) return;
+    throw new Error(`${owner}: target ${q(String(target))} is not a shape of the model`);
+  };
+  for (const op of selected) {
+    resolvedOrThrow(op.id, op.def.__input);
+    resolvedOrThrow(op.id, op.def.__output);
+  }
+  for (const id of new Set([...collectOpErrorIds(selected, shapes), ...order]))
+    for (const dep of shapeDeps(shapes[id])) resolvedOrThrow(id, dep);
 
   /**
    * Shape id → the id whose emitted body it shares.
