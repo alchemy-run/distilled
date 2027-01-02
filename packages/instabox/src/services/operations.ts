@@ -483,12 +483,14 @@ export interface Machine {
   spec: MachineSpec;
   state: MachineState;
   storage: Storage;
-  /** false: the sandbox cannot be paused, since its hosts keep no memory of a running sandbox (macOS). Stop the sandbox instead; its files are kept. Absent: it can. */
+  /** false: the sandbox cannot be paused, since its hosts keep no memory of a running sandbox (macOS, some GPU sandboxes). Stop the sandbox instead; its files are kept. Absent: it can. */
   suspendable?: boolean | undefined;
   template: TemplateRef;
   updatedAt: string;
   /** Whether legacy Vault delivery is enabled. Independent of org Secret selections and delivery status at the sandbox's /secrets endpoint. */
   vault: boolean;
+  /** true: the GPU sandbox stopped for being idle, and its next use (exec, SSH, a public URL) starts it. Absent: a stopped sandbox starts only when asked to. */
+  wakesOnUse?: boolean | undefined;
 }
 /** `succeeded` and `failed` are terminal. */
 export type OperationState = "queued" | "running" | "succeeded" | "failed";
@@ -809,6 +811,7 @@ function __c1(j: number): any {
           template: __S(45, __c1, 13),
           updatedAt: S.String,
           vault: S.Boolean,
+          wakesOnUse: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Machine" });
     case 15:

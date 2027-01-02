@@ -665,12 +665,14 @@ export interface Machine {
   spec: MachineSpec;
   state: MachineState;
   storage: Storage;
-  /** false: the sandbox cannot be paused, since its hosts keep no memory of a running sandbox (macOS). Stop the sandbox instead; its files are kept. Absent: it can. */
+  /** false: the sandbox cannot be paused, since its hosts keep no memory of a running sandbox (macOS, some GPU sandboxes). Stop the sandbox instead; its files are kept. Absent: it can. */
   suspendable?: boolean | undefined;
   template: TemplateRef;
   updatedAt: string;
   /** Whether legacy Vault delivery is enabled. Independent of org Secret selections and delivery status at the sandbox's /secrets endpoint. */
   vault: boolean;
+  /** true: the GPU sandbox stopped for being idle, and its next use (exec, SSH, a public URL) starts it. Absent: a stopped sandbox starts only when asked to. */
+  wakesOnUse?: boolean | undefined;
 }
 /** `succeeded` and `failed` are terminal. */
 export type OperationState = "queued" | "running" | "succeeded" | "failed";
@@ -2053,7 +2055,7 @@ export const putActivityLease: API.OperationMethod<
 }));
 
 export type RestoreMachineError = BadRequest | Forbidden | NotFound | Conflict | InstaboxOpError;
-/** Put a sandbox's disks back to a snapshot's, in place. Replaces the sandbox's root disk and `/data` with snapshot `snapshotId`'s (absent: the snapshot the sandbox was created from, else `400`). The sandbox keeps its ID, name, hostname, public port URLs and SSH configuration; everything on its disks since the snapshot is gone, including running programs. Its SSH host keys are new afterwards. The reply is a `restore` operation: a running sandbox is stopped first, the snapshot's disks are put on its host, and it boots them unless `desiredState` is `stopped`. Works on a running, stopped, paused or failed sandbox; `409 operation_conflict` while another operation runs, while a stopped sandbox's last changes are still uploading (retry). A snapshot in another host pool is refused (`409 spec_not_allowed`), unless the server's operator has turned on copying it into the sandbox's pool first (never for a GPU, macOS or Windows sandbox). One saved root-only, or whose `/data` is larger than the sandbox's disk, is refused too (`400`, `409 spec_not_allowed`: grow the disk first). Booting the restored sandbox counts as a start for the plan's start limit and needs what a start needs (`402`, `429`). A server whose operator has not turned restores on yet answers `400 feature_disabled`; a sandbox whose host runs a node-agent that cannot restore in place `409 restore_unavailable` (nothing changed). API keys: needs one of the scopes `machines:write`. */
+/** Put a sandbox's disks back to a snapshot's, in place. Replaces the sandbox's root disk and `/data` with snapshot `snapshotId`'s (absent: the snapshot the sandbox was created from, else `400`). The sandbox keeps its ID, name, hostname, public port URLs and SSH configuration; everything on its disks since the snapshot is gone, including running programs. Its SSH host keys are new afterwards. The reply is a `restore` operation: a running sandbox is stopped first, the snapshot's disks are put on its host, and it boots them unless `desiredState` is `stopped`. Works on a running, stopped, paused or failed sandbox; `409 operation_conflict` while another operation runs, while a stopped sandbox's last changes are still uploading, and while a snapshot of the sandbox is being saved or a fork of it is being made (retry). A snapshot in another host pool is refused (`409 spec_not_allowed`), unless the server's operator has turned on copying it into the sandbox's pool first (never for a GPU, macOS or Windows sandbox). One saved root-only, or whose `/data` is larger than the sandbox's disk, is refused too (`400`, `409 spec_not_allowed`: grow the disk first). Booting the restored sandbox counts as a start for the plan's start limit and needs what a start needs (`402`, `429`). A server whose operator has not turned restores on yet answers `400 feature_disabled`; a sandbox whose host runs a node-agent that cannot restore in place `409 restore_unavailable` (nothing changed). API keys: needs one of the scopes `machines:write`. */
 export const restoreMachine: API.OperationMethod<
   RestoreMachineRequest,
   Operation,
@@ -2071,7 +2073,7 @@ export const restoreMachine: API.OperationMethod<
 }));
 
 export type ResumeMachineError = BadRequest | Forbidden | NotFound | Conflict | InstaboxOpError;
-/** Resume a paused sandbox where it left off. The body is optional: `{"vault": false}` disables legacy Vault delivery without changing org Secret selections (docs/org-secrets.md). API keys: needs one of the scopes `machines:write`. */
+/** Resume a paused sandbox where it left off. The body is optional: `{"vault": false}` disables legacy Vault delivery without changing org Secret selections (docs/org-secrets.md). API keys: needs one of the scopes `machines:write`. A GPU sandbox whose pause stopped it is started: the operation's `type` is `start`. */
 export const resumeMachine: API.OperationMethod<
   ResumeMachineRequest,
   Operation,
@@ -2161,7 +2163,7 @@ export const stopMachine: API.OperationMethod<
 }));
 
 export type SuspendMachineError = BadRequest | Forbidden | NotFound | Conflict | InstaboxOpError;
-/** Pause a running sandbox, keeping its running programs. The body is optional and takes no fields: `{}` or none; any key is `400 unknown_field`. API keys: needs one of the scopes `machines:write`. */
+/** Pause a running sandbox, keeping its running programs (a GPU sandbox may keep its files only). The body is optional and takes no fields: `{}` or none; any key is `400 unknown_field`. API keys: needs one of the scopes `machines:write`. A GPU sandbox whose GPU memory is not saved is stopped instead: the operation's `type` is `stop`, the sandbox ends `stopped`, its files are kept and its running processes end. A resume then starts it. */
 export const suspendMachine: API.OperationMethod<
   SuspendMachineRequest2,
   Operation,
@@ -3404,6 +3406,7 @@ function __c44(j: number): any {
           template: __S(714, __c44, 10),
           updatedAt: S.String,
           vault: S.Boolean,
+          wakesOnUse: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Machine" });
   }
