@@ -10,6 +10,8 @@
  *   account email as the username: `Basic base64(email:apiToken)`;
  * - an access token, sent as `Bearer <token>`: a repository, project or
  *   workspace access token, or an OAuth 2.0 access token.
+ *   `BitbucketOAuth.credentials` (`@distilled.cloud/bitbucket/OAuth`) signs a
+ *   user in and refreshes their token.
  *
  * App passwords are deprecated in favour of API tokens and have no layer here.
  *
@@ -20,6 +22,7 @@
 import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -37,8 +40,9 @@ export interface Config {
   readonly baseUrl: string;
 }
 
+/** `BitbucketOAuth` layers fail with `TokenError` when they can't get or refresh a token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
     "BitbucketCredentials",
   ) {}
 
