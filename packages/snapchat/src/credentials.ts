@@ -8,13 +8,14 @@
  * Details > Conversions API Tokens), which does not expire; the Test Events
  * endpoints (`/events/validate*`) also take an OAuth access token.
  *
- * `SNAPCHAT_ACCESS_TOKEN` holds the token. A caller that refreshes an OAuth
- * token provides its own `Credentials` layer, whose effect runs on every
- * request.
+ * `SNAPCHAT_ACCESS_TOKEN` holds the token. An OAuth access token expires
+ * (after 60 minutes): `SnapchatOAuth.credentials`
+ * (`@distilled.cloud/snapchat/OAuth`) refreshes it.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -25,8 +26,9 @@ export interface Config {
   readonly accessToken: Redacted.Redacted<string>;
 }
 
+/** `SnapchatOAuth.credentials` fails with `TokenError` when it can't get or refresh the user's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
     "SnapchatCredentials",
   ) {}
 
