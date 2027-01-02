@@ -9,12 +9,14 @@
  *
  * The token is a user access token or an app access token
  * (https://dev.twitch.tv/docs/authentication/#access-tokens); each operation's
- * documentation lists which it accepts and the scopes it needs. Getting and
- * refreshing a token is up to the caller.
+ * documentation lists which it accepts and the scopes it needs.
+ * `TwitchOAuth.credentials` (`@distilled.cloud/twitch/OAuth`) signs a user in
+ * and refreshes their token; `TwitchOAuth.appCredentials` gets an app token.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -31,8 +33,9 @@ export interface Config {
   readonly apiBaseUrl: string;
 }
 
+/** `TwitchOAuth.credentials` fails with `TokenError` when it can't get or refresh the user's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
     "TwitchCredentials",
   ) {}
 
