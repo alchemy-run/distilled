@@ -46,8 +46,8 @@ export interface Provider {
   readonly name: string;
   readonly authorizationEndpoint: string;
   readonly tokenEndpoint: string;
-  /** RFC 7009. */
-  readonly revocationEndpoint: string;
+  /** RFC 7009. Without one, `revoke` only deletes the stored token. */
+  readonly revocationEndpoint?: string;
   /**
    * How the token requests authenticate a confidential client: HTTP Basic
    * (`client_secret_basic`, the default) or `client_id` and `client_secret`
@@ -60,6 +60,21 @@ export interface Provider {
   readonly clientCredentialsEndpoint?: string;
   /** RFC 8628. `deviceLogin` fails with `SdkError` for a provider without one. */
   readonly deviceAuthorizationEndpoint?: string;
+  /** `json` sends token, device and revoke requests as a JSON body. Defaults to a form body. */
+  readonly requestBody?: "form" | "json";
+  /**
+   * Reads the error of a token response that is not shaped like RFC 6749 §5.2
+   * (`{ error, error_description }`). A defined result fails the request,
+   * even on a 2xx; `undefined` falls back to the RFC shape.
+   */
+  readonly readError?: (
+    status: number,
+    body: Readonly<Record<string, unknown>>,
+  ) => { readonly code?: string; readonly message?: string } | undefined;
+  /** Error codes besides `invalid_grant` that mean the code or refresh token is dead. */
+  readonly invalidGrantCodes?: ReadonlyArray<string>;
+  /** String fields of the token response to keep in `Token.extra`, e.g. Questrade's `api_server`. */
+  readonly extraFields?: ReadonlyArray<string>;
 }
 
 /** What `login` saves until the callback arrives. */
@@ -83,6 +98,8 @@ export interface Token {
   /** Epoch milliseconds; absent when the provider did not say. */
   readonly expiresAt?: number;
   readonly scopes: ReadonlyArray<string>;
+  /** The token response's fields named in `Provider.extraFields`. A refresh keeps the old ones it doesn't resend. */
+  readonly extra?: Readonly<Record<string, string>>;
 }
 
 /** The store failed to read or write. Store implementations fail with it. */
@@ -306,14 +323,18 @@ export const make = <TS, KS, CS>(
       const form: Record<string, string> =
         basic && clientSecret !== undefined ? params : { ...params, client_id: clientId };
       if (secretValue !== undefined && !basic) form.client_secret = Redacted.value(secretValue);
+      const request = HttpClientRequest.post(endpoint).pipe(
+        HttpClientRequest.acceptJson,
+        basic ? HttpClientRequest.basicAuth(clientId, secretValue) : (r) => r,
+      );
+      const withBody =
+        provider.requestBody === "json"
+          ? yield* HttpClientRequest.bodyJson(request, form).pipe(
+              Effect.mapError(() => failed("the request body could not be encoded as JSON")),
+            )
+          : HttpClientRequest.bodyUrlParams(request, form);
       const response = yield* client
-        .execute(
-          HttpClientRequest.post(endpoint).pipe(
-            HttpClientRequest.acceptJson,
-            basic ? HttpClientRequest.basicAuth(clientId, secretValue) : (r) => r,
-            HttpClientRequest.bodyUrlParams(form),
-          ),
-        )
+        .execute(withBody)
         .pipe(Effect.mapError((cause) => failed(cause.message)));
       const json = yield* response.json.pipe(
         Effect.mapError(() => failed("the response is not JSON", response.status)),
@@ -321,11 +342,18 @@ export const make = <TS, KS, CS>(
       const body: Record<string, unknown> =
         json !== null && typeof json === "object" ? (json as Record<string, unknown>) : {};
       const error = field(body, "error");
-      if (response.status < 200 || response.status >= 300 || error !== undefined) {
-        const message = field(body, "error_description") ?? error ?? `HTTP ${response.status}`;
-        return yield* error === "invalid_grant"
+      const failure =
+        provider.readError?.(response.status, body) ??
+        (response.status < 200 || response.status >= 300 || error !== undefined
+          ? { code: error, message: field(body, "error_description") }
+          : undefined);
+      if (failure !== undefined) {
+        const code = failure.code;
+        const message = failure.message ?? code ?? `HTTP ${response.status}`;
+        return yield* code === "invalid_grant" ||
+        (code !== undefined && provider.invalidGrantCodes?.includes(code) === true)
           ? new InvalidGrant({ message })
-          : failed(message, response.status, error);
+          : failed(message, response.status, code);
       }
       return { status: response.status, body };
     });
@@ -336,6 +364,7 @@ export const make = <TS, KS, CS>(
     previous: {
       readonly scopes: ReadonlyArray<string>;
       readonly refreshToken?: Redacted.Redacted<string>;
+      readonly extra?: Readonly<Record<string, string>>;
     },
     endpoint: string = provider.tokenEndpoint,
     clientSecret?: Redacted.Redacted<string>,
@@ -351,6 +380,11 @@ export const make = <TS, KS, CS>(
       const scope = field(body, "scope");
       const expiresIn = typeof body.expires_in === "number" ? body.expires_in : undefined;
       const next = refreshToken !== undefined ? Redacted.make(refreshToken) : previous.refreshToken;
+      const extra: Record<string, string> = { ...previous.extra };
+      for (const name of provider.extraFields ?? []) {
+        const value = field(body, name);
+        if (value !== undefined) extra[name] = value;
+      }
       return {
         clientId,
         accessToken: Redacted.make(accessToken),
@@ -358,6 +392,7 @@ export const make = <TS, KS, CS>(
         ...(expiresIn !== undefined ? { expiresAt: Date.now() + expiresIn * 1000 } : {}),
         scopes:
           scope !== undefined ? scope.split(separator).filter((s) => s !== "") : previous.scopes,
+        ...(Object.keys(extra).length > 0 ? { extra } : {}),
       };
     });
 
@@ -506,7 +541,8 @@ export const make = <TS, KS, CS>(
    * Signs `key` out: revokes its refresh token and its access token at the
    * provider, then deletes them from the `TokenStore`. A key with no token
    * succeeds. When the provider can't be reached the token stays in the
-   * store, so the call can run again.
+   * store, so the call can run again. A provider without a revocation
+   * endpoint only deletes the stored token.
    */
   const revoke = (
     key: string,
@@ -516,8 +552,10 @@ export const make = <TS, KS, CS>(
       const stored = yield* store.get(key);
       if (Option.isNone(stored)) return;
       const current = stored.value;
+      const endpoint = provider.revocationEndpoint;
+      if (endpoint === undefined) return yield* store.delete(key);
       const revokeOne = (token: Redacted.Redacted<string>, hint: string) =>
-        post(provider.revocationEndpoint, current.clientId, {
+        post(endpoint, current.clientId, {
           token: Redacted.value(token),
           token_type_hint: hint,
         }).pipe(Effect.catchTag("InvalidGrant", () => Effect.void));
