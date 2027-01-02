@@ -156,6 +156,37 @@ describe("applyGraphQLTelemetry", () => {
     expect(m.telemetry.system).toBe("custom");
     expect(m.telemetry.prefix).toBe("X");
   });
+
+  test("a sensitive argument gets no attribute", () => {
+    const m: any = graphqlModel();
+    m.types.Query.fields.project.args.id.sensitive = true;
+    m.types.Query.fields.environment.args.projectId.sensitive = true;
+    applyGraphQLTelemetry(m, { labelNamespace: "railway" });
+    expect(m.telemetry.fields).toEqual({
+      "query.environment": { id: [{ name: "railway.environment_id" }] },
+    });
+  });
+
+  test("a patched rule that reads a sensitive value throws", () => {
+    const patched = (fields: object) => {
+      const m: any = { ...graphqlModel(), telemetry: { system: "s", prefix: "X", fields } };
+      m.types.Mutation.fields.projectDelete.args.id.sensitive = true;
+      m.types.ProjectsInput = {
+        inputFields: { name: { type: "String" }, auth: { type: "[Auth!]" } },
+      };
+      m.types.Auth = { inputFields: { password: { type: "String!", sensitive: true } } };
+      return () => applyGraphQLTelemetry(m, {});
+    };
+    expect(patched({ "mutation.projectDelete": { id: [{ name: "x.id" }] } })).toThrow(
+      "x.id reads sensitive mutation.projectDelete(id)",
+    );
+    const input = (field: string) =>
+      patched({ "query.projects": { input: [{ name: "x.v", field }] } });
+    expect(input("auth.password")).toThrow(
+      "x.v reads sensitive query.projects(input.auth.password)",
+    );
+    expect(input("name")).not.toThrow();
+  });
 });
 
 test("Cloudflare R2 members also record the names the S3 SDK path uses", () => {
