@@ -7,11 +7,14 @@
  * Forgejo is self-hosted, so -- unlike a single-tenant SaaS -- there is no
  * default API root: the instance URL is part of the credential. The token is
  * an access token generated under Settings -> Applications -> Access Tokens on
- * the instance (a `write:admin`-scoped one for the `/admin` endpoints).
+ * the instance (a `write:admin`-scoped one for the `/admin` endpoints). For a
+ * user who signed in with OAuth, `ForgejoOAuth` (`@distilled.cloud/forgejo/OAuth`)
+ * gives credentials that refresh the user's token.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -42,8 +45,9 @@ export interface Config {
   readonly apiBaseUrl: string;
 }
 
+/** `ForgejoOAuth` credentials fail with `TokenError` when they can't get or refresh the user's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
     "ForgejoCredentials",
   ) {}
 
