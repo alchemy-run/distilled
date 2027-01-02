@@ -115,7 +115,6 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type StringMap = { [key: string]: string | undefined };
 export type StringList = Array<string>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface GoogleTypeExpr {
@@ -130,10 +129,10 @@ export interface GoogleTypeExpr {
 }
 /** A deny rule in an IAM deny policy. */
 export interface GoogleIamV2betaDenyRule {
-  /** Specifies the permissions that this rule excludes from the set of denied permissions given by `denied_permissions`. If a permission appears in `denied_permissions` _and_ in `exception_permissions` then it will _not_ be denied. The excluded permissions can be specified using the same syntax as `denied_permissions`. */
-  exceptionPermissions?: StringList | undefined;
   /** The permissions that are explicitly denied by this rule. Each permission uses the format `{service_fqdn}/{resource}.{verb}`, where `{service_fqdn}` is the fully qualified domain name for the service. For example, `iam.googleapis.com/roles.list`. */
   deniedPermissions?: StringList | undefined;
+  /** Specifies the permissions that this rule excludes from the set of denied permissions given by `denied_permissions`. If a permission appears in `denied_permissions` _and_ in `exception_permissions` then it will _not_ be denied. The excluded permissions can be specified using the same syntax as `denied_permissions`. */
+  exceptionPermissions?: StringList | undefined;
   /** The condition that determines whether this deny rule applies to a request. If the condition expression evaluates to `true`, then the deny rule is applied; otherwise, the deny rule is not applied. Each deny rule is evaluated independently. If this deny rule does not apply to a request, other deny rules might still apply. The condition can use CEL functions that evaluate [resource tags](https://cloud.google.com/iam/help/conditions/resource-tags). Other functions and operators are not supported. */
   denialCondition?: GoogleTypeExpr | undefined;
   /** The identities that are excluded from the deny rule, even if they are listed in the `denied_principals`. For example, you could add a Google group to the `denied_principals`, then exclude specific users who belong to that group. This field can contain the same values as the `denied_principals` field, excluding `principalSet://goog/public:all`, which represents all users on the internet. */
@@ -149,60 +148,61 @@ export interface GoogleIamV2betaPolicyRule {
   denyRule?: GoogleIamV2betaDenyRule | undefined;
 }
 export type GoogleIamV2betaPolicyRuleList = Array<GoogleIamV2betaPolicyRule>;
+export type StringMap = { [key: string]: string | undefined };
 /** Data for an IAM policy. */
 export interface GoogleIamV2betaPolicy {
-  /** A key-value map to store arbitrary metadata for the `Policy`. Keys can be up to 63 characters. Values can be up to 255 characters. */
-  annotations?: StringMap | undefined;
+  /** Output only. The time when the `Policy` was last updated. */
+  updateTime?: string | undefined;
+  /** A list of rules that specify the behavior of the `Policy`. All of the rules should be of the `kind` specified in the `Policy`. */
+  rules?: GoogleIamV2betaPolicyRuleList | undefined;
   /** Immutable. The resource name of the `Policy`, which must be unique. Format: `policies/{attachment_point}/denypolicies/{policy_id}` The attachment point is identified by its URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For example, `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-deny-policy`. For organizations and folders, use the numeric ID in the full resource name. For projects, requests can use the alphanumeric or the numeric ID. Responses always contain the numeric ID. */
   name?: string | undefined;
-  /** Output only. The time when the `Policy` was created. */
-  createTime?: string | undefined;
-  /** Output only. The time when the `Policy` was deleted. Empty if the policy is not deleted. */
-  deleteTime?: string | undefined;
   /** Immutable. The globally unique ID of the `Policy`. Assigned automatically when the `Policy` is created. */
   uid?: string | undefined;
+  /** Output only. The time when the `Policy` was deleted. Empty if the policy is not deleted. */
+  deleteTime?: string | undefined;
+  /** Output only. The kind of the `Policy`. Always contains the value `DenyPolicy`. */
+  kind?: string | undefined;
+  /** A key-value map to store arbitrary metadata for the `Policy`. Keys can be up to 63 characters. Values can be up to 255 characters. */
+  annotations?: StringMap | undefined;
   /** A user-specified description of the `Policy`. This value can be up to 63 characters. */
   displayName?: string | undefined;
   /** An opaque tag that identifies the current version of the `Policy`. IAM uses this value to help manage concurrent updates, so they do not cause one update to be overwritten by another. If this field is present in a CreatePolicyRequest, the value is ignored. */
   etag?: string | undefined;
-  /** Output only. The kind of the `Policy`. Always contains the value `DenyPolicy`. */
-  kind?: string | undefined;
-  /** A list of rules that specify the behavior of the `Policy`. All of the rules should be of the `kind` specified in the `Policy`. */
-  rules?: GoogleIamV2betaPolicyRuleList | undefined;
-  /** Output only. The time when the `Policy` was last updated. */
-  updateTime?: string | undefined;
+  /** Output only. The time when the `Policy` was created. */
+  createTime?: string | undefined;
 }
 export interface CreatePolicyPoliciesRequest extends GoogleIamV2betaPolicy {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource that the policy is attached to, along with the kind of policy to create. Format: `policies/{attachment_point}/denypolicies` The attachment point is identified by its URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For example, `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies`. For organizations and folders, use the numeric ID in the full resource name. For projects, you can use the alphanumeric or the numeric ID. */
-  parent: string;
   /** The ID to use for this policy, which will become the final component of the policy's resource name. The ID must contain 3 to 63 characters. It can contain lowercase letters and numbers, as well as dashes (`-`) and periods (`.`). The first character must be a lowercase letter. */
   policyId?: string | undefined;
+  /** Required. The resource that the policy is attached to, along with the kind of policy to create. Format: `policies/{attachment_point}/denypolicies` The attachment point is identified by its URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For example, `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies`. For organizations and folders, use the numeric ID in the full resource name. For projects, you can use the alphanumeric or the numeric ID. */
+  parent: string;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface GoogleRpcStatus {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: GoogleRpcStatus | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: GoogleRpcStatus | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 export interface DeletePoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -229,18 +229,18 @@ export interface ListPoliciesPoliciesRequest {
   fields?: string | undefined;
   /** A page token received in a ListPoliciesResponse. Provide this token to retrieve the next page. */
   pageToken?: string | undefined;
-  /** Required. The resource that the policy is attached to, along with the kind of policy to list. Format: `policies/{attachment_point}/denypolicies` The attachment point is identified by its URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For example, `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies`. For organizations and folders, use the numeric ID in the full resource name. For projects, you can use the alphanumeric or the numeric ID. */
-  parent: string;
   /** The maximum number of policies to return. IAM ignores this value and uses the value 1000. */
   pageSize?: number | undefined;
+  /** Required. The resource that the policy is attached to, along with the kind of policy to list. Format: `policies/{attachment_point}/denypolicies` The attachment point is identified by its URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For example, `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies`. For organizations and folders, use the numeric ID in the full resource name. For projects, you can use the alphanumeric or the numeric ID. */
+  parent: string;
 }
 export type GoogleIamV2betaPolicyList = Array<GoogleIamV2betaPolicy>;
 /** Response message for `ListPolicies`. */
 export interface GoogleIamV2betaListPoliciesResponse {
-  /** A page token that you can use in a ListPoliciesRequest to retrieve the next page. If this field is omitted, there are no additional pages. */
-  nextPageToken?: string | undefined;
   /** Metadata for the policies that are attached to the resource. */
   policies?: GoogleIamV2betaPolicyList | undefined;
+  /** A page token that you can use in a ListPoliciesRequest to retrieve the next page. If this field is omitted, there are no additional pages. */
+  nextPageToken?: string | undefined;
 }
 export interface UpdatePoliciesRequest extends Omit<GoogleIamV2betaPolicy, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -367,8 +367,8 @@ function __c0(j: number): any {
           __S(22, __c2, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             policyId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -389,19 +389,19 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          code: S.optional(S.Number),
           message: S.optional(S.String),
           details: S.optional(__S(9, __c1, 1)),
-          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          error: S.optional(__S(10, __c1, 2)),
           metadata: S.optional(__S(8, __c1, 0)),
-          response: S.optional(__S(8, __c1, 0)),
+          error: S.optional(__S(10, __c1, 2)),
+          name: S.optional(S.String),
           done: S.optional(S.Boolean),
+          response: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -409,10 +409,8 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-    case 1:
       return S.Array(S.String);
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
@@ -421,38 +419,40 @@ function __c2(j: number): any {
           title: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleTypeExpr" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          deniedPermissions: S.optional(__S(16, __c2, 0)),
+          exceptionPermissions: S.optional(__S(16, __c2, 0)),
+          denialCondition: S.optional(__S(17, __c2, 1)),
+          exceptionPrincipals: S.optional(__S(16, __c2, 0)),
+          deniedPrincipals: S.optional(__S(16, __c2, 0)),
+        }),
+      ).annotate({ identifier: "GoogleIamV2betaDenyRule" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          exceptionPermissions: S.optional(__S(17, __c2, 1)),
-          deniedPermissions: S.optional(__S(17, __c2, 1)),
-          denialCondition: S.optional(__S(18, __c2, 2)),
-          exceptionPrincipals: S.optional(__S(17, __c2, 1)),
-          deniedPrincipals: S.optional(__S(17, __c2, 1)),
-        }),
-      ).annotate({ identifier: "GoogleIamV2betaDenyRule" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
           description: S.optional(S.String),
-          denyRule: S.optional(__S(19, __c2, 3)),
+          denyRule: S.optional(__S(18, __c2, 2)),
         }),
       ).annotate({ identifier: "GoogleIamV2betaPolicyRule" });
+    case 4:
+      return S.Array(__S(19, __c2, 3));
     case 5:
-      return S.Array(__S(20, __c2, 4));
+      return S.Record(S.String, S.String);
     case 6:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(__S(16, __c2, 0)),
+          updateTime: S.optional(S.String),
+          rules: S.optional(__S(20, __c2, 4)),
           name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          deleteTime: S.optional(S.String),
           uid: S.optional(S.String),
+          deleteTime: S.optional(S.String),
+          kind: S.optional(S.String),
+          annotations: S.optional(__S(21, __c2, 5)),
           displayName: S.optional(S.String),
           etag: S.optional(S.String),
-          kind: S.optional(S.String),
-          rules: S.optional(__S(21, __c2, 5)),
-          updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleIamV2betaPolicy" });
   }
@@ -508,8 +508,8 @@ function __c6(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -523,8 +523,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           policies: S.optional(__S(49, __c6, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleIamV2betaListPoliciesResponse" });
   }
