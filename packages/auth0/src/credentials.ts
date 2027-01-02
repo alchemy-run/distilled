@@ -18,6 +18,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl, invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
@@ -85,13 +86,17 @@ export interface Config {
   readonly apiBaseUrl: string;
 }
 
+/** How resolving the credentials can fail at run time. */
+export type CredentialsError = TokenRequestFailed | TokenError;
+
 /**
- * Resolves the current credentials on every request. Only a
- * client-credentials layer can fail it, with {@link TokenRequestFailed},
- * when the token exchange it makes at run time fails.
+ * Resolves the current credentials on every request. A client-credentials
+ * layer fails it with {@link TokenRequestFailed} when the token exchange it
+ * makes at run time fails; `Auth0OAuth.tenant(...).credentials` fails it
+ * with `TokenError` when it can't get or refresh the user's token.
  */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenRequestFailed>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, CredentialsError>>()(
     "Auth0Credentials",
   ) {}
 
